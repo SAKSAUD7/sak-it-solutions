@@ -400,15 +400,15 @@ export const Home = () => {
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>
       <Helmet>
-        <title>Software, Website & App Development Company in Bangalore | 360 DevRise</title>
+        <title>360DevRise | Software, Website & App Development Company in Bangalore</title>
         <meta name="description" content="360 DevRise is a software development company in Bangalore building websites, mobile apps, CRMs and AI WhatsApp chatbots, plus SEO and Google & Meta Ads. Free quote: +91 74110 91256." />
         <link rel="canonical" href="https://www.360devrise.com/" />
-        <meta property="og:title" content="Software, Website & App Development Company in Bangalore | 360 DevRise" />
+        <meta property="og:title" content="360DevRise | Software, Website & App Development Company in Bangalore" />
         <meta property="og:description" content="360 DevRise is a software development company in Bangalore building websites, mobile apps, CRMs and AI WhatsApp chatbots, plus SEO and Google & Meta Ads. Free quote: +91 74110 91256." />
         <meta property="og:url" content="https://www.360devrise.com/" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="360 DevRise | Software Company Bangalore" />
+        <meta name="twitter:title" content="360DevRise | Software, Website & App Development Company in Bangalore" />
         <meta name="twitter:description" content="Elite software company in Bangalore specializing in custom web applications, native mobile apps, and technical SEO." />
       </Helmet>
       <Hero />

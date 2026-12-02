@@ -1,13 +1,13 @@
 {
   "redirects": [
     {
-      "source": "/:path(.*)",
+      "source": "/:path((?!google[0-9a-f]+\.html|BingSiteAuth\.xml).*)",
       "has": [{ "type": "host", "value": "360devrise.vercel.app" }],
       "destination": "https://www.360devrise.com/:path",
       "permanent": true
     },
     {
-      "source": "/:path(.*)",
+      "source": "/:path((?!google[0-9a-f]+\.html|BingSiteAuth\.xml).*)",
       "has": [{ "type": "host", "value": "sak-it-solutions.vercel.app" }],
       "destination": "https://www.360devrise.com/:path",
       "permanent": true

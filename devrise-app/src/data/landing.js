@@ -14,7 +14,7 @@ export const landings = [
     slug: 'software-development-company-bangalore',
     nav: 'Software Development Company',
     keyword: 'Software development company in Bangalore',
-    title: 'Software Development Company in Bangalore | Custom Software | 360 DevRise',
+    title: 'Software Development Company in Bangalore | Custom Software | 360DevRise',
     description: 'Custom software development company in Bangalore. Web apps, mobile apps, CRMs, booking and billing systems built for your business. Free consultation.',
     intro: [
       '360 DevRise is a software development company in Bangalore that builds custom web applications, mobile apps and business software for startups, SMEs and growing enterprises. We replace spreadsheets, paperwork and expensive off-the-shelf tools with software designed around how your team actually works.',
@@ -42,7 +42,7 @@ export const landings = [
     slug: 'website-development-company-bangalore',
     nav: 'Website Development Bangalore',
     keyword: 'Website development company in Bangalore',
-    title: 'Website Development Company in Bangalore | Web Design | 360 DevRise',
+    title: 'Website Development Company in Bangalore | Web Design | 360DevRise',
     description: 'Website design and development company in Bangalore. Fast, mobile-friendly, SEO-ready business websites that bring in enquiries. Get a free quote.',
     intro: [
       '360 DevRise designs and develops websites for businesses in Bangalore that want more than an online brochure. Every site we build is fast, mobile-first and set up for Google from day one, with clear calls to action, WhatsApp and enquiry forms so visitors become leads.',
@@ -70,7 +70,7 @@ export const landings = [
     slug: 'mobile-app-development-company-bangalore',
     nav: 'App Development Bangalore',
     keyword: 'Mobile app development company in Bangalore',
-    title: 'Mobile App Development Company in Bangalore | iOS & Android | 360 DevRise',
+    title: 'Mobile App Development Company in Bangalore | iOS & Android | 360DevRise',
     description: 'Mobile app development company in Bangalore building iOS and Android apps with React Native and Flutter. From idea to Play Store and App Store.',
     intro: [
       '360 DevRise builds mobile apps for startups and businesses in Bangalore — from on-demand service apps and booking apps to healthcare and internal business apps. We use React Native and Flutter to ship to both iPhone and Android from one codebase, which keeps cost and timelines down.',
@@ -98,7 +98,7 @@ export const landings = [
     slug: 'digital-marketing-agency-bangalore',
     nav: 'Digital Marketing Bangalore',
     keyword: 'Digital marketing agency in Bangalore',
-    title: 'Digital Marketing Agency in Bangalore | SEO, Google & Meta Ads | 360 DevRise',
+    title: 'Digital Marketing Agency in Bangalore | SEO, Google & Meta Ads | 360DevRise',
     description: 'Results-focused digital marketing agency in Bangalore. SEO, Google Ads, Meta Ads, Instagram marketing and landing pages that generate leads.',
     intro: [
       '360 DevRise is a digital marketing agency in Bangalore focused on one thing: leads and sales you can measure. We combine SEO, Google Ads, Meta (Facebook & Instagram) Ads and social media with landing pages we build ourselves, so the traffic we bring actually converts.',
@@ -126,7 +126,7 @@ export const landings = [
     slug: 'seo-services-bangalore',
     nav: 'SEO Services Bangalore',
     keyword: 'SEO services in Bangalore',
-    title: 'SEO Services in Bangalore | SEO Company for Local & National Rankings | 360 DevRise',
+    title: 'SEO Services in Bangalore | SEO Company for Local & National Rankings | 360DevRise',
     description: 'SEO company in Bangalore offering technical SEO, local SEO, Google Business Profile and content to rank your business higher on Google.',
     intro: [
       'Our SEO services help Bangalore businesses get found on Google by customers who are already looking for them. We start with a technical audit, fix what holds your site back, then build rankings with local SEO, content and authority.',
@@ -154,7 +154,7 @@ export const landings = [
     slug: 'ecommerce-website-development-bangalore',
     nav: 'E-commerce Development',
     keyword: 'E-commerce website development in Bangalore',
-    title: 'E-commerce Website Development in Bangalore | Online Store | 360 DevRise',
+    title: 'E-commerce Website Development in Bangalore | Online Store | 360DevRise',
     description: 'E-commerce website development in Bangalore. Shopify, WooCommerce and custom online stores with payments, inventory and WhatsApp orders.',
     intro: [
       'We build online stores that are fast, easy to manage and designed to sell. Whether you want a Shopify store up quickly, a WooCommerce site you fully control, or a custom e-commerce platform, 360 DevRise sets it up end to end.',
@@ -182,7 +182,7 @@ export const landings = [
     slug: 'whatsapp-chatbot-development-india',
     nav: 'WhatsApp Chatbot Development',
     keyword: 'WhatsApp chatbot development in India',
-    title: 'WhatsApp Chatbot Development in India | AI Chatbot for Business | 360 DevRise',
+    title: 'WhatsApp Chatbot Development in India | AI Chatbot for Business | 360DevRise',
     description: 'AI WhatsApp chatbot development for businesses in India. Automate enquiries, bookings, orders and support 24/7 with the WhatsApp Business API.',
     intro: [
       'Your customers already use WhatsApp. 360 DevRise builds AI-powered WhatsApp chatbots on the official WhatsApp Business API that answer questions, capture leads, take bookings and send updates automatically — 24 hours a day.',
@@ -210,7 +210,7 @@ export const landings = [
     slug: 'crm-booking-software-development-india',
     nav: 'CRM & Booking Software',
     keyword: 'Custom CRM and booking software development',
-    title: 'Custom CRM & Booking Software Development in India | 360 DevRise',
+    title: 'Custom CRM & Booking Software Development in India | 360DevRise',
     description: 'Custom CRM, booking system and business dashboard development in India. Replace spreadsheets with software built for your workflow.',
     intro: [
       'Off-the-shelf CRMs and booking tools often charge per user and never quite fit. 360 DevRise builds custom CRMs, booking systems and business dashboards around your exact workflow — with no per-seat fees and full ownership of your data.',

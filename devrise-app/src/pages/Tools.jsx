@@ -13,10 +13,10 @@ const SITE = 'https://www.360devrise.com';
 
 // Single source for tool routes, used by the hub, home section and pages.
 export const tools = [
-  { path: '/tools/service-finder', icon: '🧭', name: 'Service Finder', desc: 'Answer 5 questions, get the services and examples that fit your business.', title: 'Service Finder Quiz | Which Digital Service Do You Need? | 360 DevRise', Component: ServiceFinder },
-  { path: '/tools/project-estimator', icon: '🧮', name: 'Project Estimator', desc: 'Get a complexity rating and timeline for your website or app in 2 minutes.', title: 'Website & App Project Estimator | Timeline & Scope | 360 DevRise', Component: ProjectEstimator },
-  { path: '/tools/roi-calculator', icon: '📈', name: 'ROI Calculator', desc: 'See what your ads or SEO could return — cost per lead, CAC and ROI.', title: 'Marketing ROI Calculator | Cost per Lead, CAC & ROI | 360 DevRise', Component: RoiCalculator },
-  { path: '/book-a-call', icon: '📅', name: 'Book a Strategy Call', desc: 'Pick a free 30-minute slot to plan your project with our team.', title: 'Book a Free Strategy Call | 360 DevRise Bangalore', Component: BookCall },
+  { path: '/tools/service-finder', icon: '🧭', name: 'Service Finder', desc: 'Answer 5 questions, get the services and examples that fit your business.', title: 'Service Finder Quiz | Which Digital Service Do You Need? | 360DevRise', Component: ServiceFinder },
+  { path: '/tools/project-estimator', icon: '🧮', name: 'Project Estimator', desc: 'Get a complexity rating and timeline for your website or app in 2 minutes.', title: 'Website & App Project Estimator | Timeline & Scope | 360DevRise', Component: ProjectEstimator },
+  { path: '/tools/roi-calculator', icon: '📈', name: 'ROI Calculator', desc: 'See what your ads or SEO could return — cost per lead, CAC and ROI.', title: 'Marketing ROI Calculator | Cost per Lead, CAC & ROI | 360DevRise', Component: RoiCalculator },
+  { path: '/book-a-call', icon: '📅', name: 'Book a Strategy Call', desc: 'Pick a free 30-minute slot to plan your project with our team.', title: 'Book a Free Strategy Call | 360DevRise Bangalore', Component: BookCall },
 ];
 
 const Page = ({ title, description, path, children }) => (
@@ -62,7 +62,7 @@ export const ToolLinks = ({ exclude, heading }) => (
 );
 
 export const ToolsHub = () => (
-  <Page title="Free Business Growth Tools | 360 DevRise" description="Free tools to plan your website, app or marketing: service finder, project estimator, ROI calculator and strategy call booking." path="/tools">
+  <Page title="Free Business Growth Tools | 360DevRise" description="Free tools to plan your website, app or marketing: service finder, project estimator, ROI calculator and strategy call booking." path="/tools">
     <div className="px-6 pb-10 pt-12 text-center">
       <div className="mb-4 inline-block rounded-full border border-primary/30 bg-primary/10 px-4 py-1 text-xs font-bold uppercase tracking-wider text-primary">Free tools</div>
       <h1 className="font-heading text-5xl font-black uppercase tracking-tight sm:text-7xl">Plan your <span className="text-gradient">growth</span></h1>

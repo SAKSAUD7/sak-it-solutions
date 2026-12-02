@@ -35,9 +35,9 @@ const faqLd = (faqs) => jsonLd({
   '@type': 'FAQPage',
   mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 });
-const provider = { '@id': `${SITE}/#business`, '@type': 'ProfessionalService', name: '360 DevRise', url: `${SITE}/`, telephone: '+917411091256' };
+const provider = { '@id': `${SITE}/#business`, '@type': 'ProfessionalService', name: '360DevRise', url: `${SITE}/`, telephone: '+917411091256' };
 const contact = `<p>Call or WhatsApp ${link('https://wa.me/917411091256', '+91 74110 91256')} for a free quote.</p>`;
-const intro = '360 DevRise is a software development and digital marketing agency in Bangalore, India. We build websites, web applications, mobile apps, AI chatbots and business platforms, and run SEO and paid advertising.';
+const intro = '360DevRise (360 DevRise) is a software development and digital marketing agency in Bangalore, India. We build websites, web applications, mobile apps, AI chatbots and business platforms, and run SEO and paid advertising.';
 
 const categories = [...new Set(services.map((s) => s.category))];
 const servicesByCategory = categories
@@ -49,68 +49,68 @@ const pages = [
   {
     route: '/',
     priority: '1.0',
-    body: `<h1>360 DevRise — Software, Website &amp; App Development Company in Bangalore</h1><p>${intro}</p>${contact}<h2>Our services</h2>${servicesByCategory}<h2>Featured work</h2>${projectList}<h2>Frequently asked questions</h2>${faqHtml(homeFaqs)}`,
+    body: `<h1>360DevRise — Software, Website &amp; App Development Company in Bangalore</h1><p>${intro}</p>${contact}<h2>Our services</h2>${servicesByCategory}<h2>Featured work</h2>${projectList}<h2>Frequently asked questions</h2>${faqHtml(homeFaqs)}`,
   },
   {
     route: '/services',
     priority: '0.9',
-    title: 'Our Services | Software Development Agency Bangalore | 360 DevRise',
+    title: 'Services | Software, App & Marketing Agency Bangalore | 360DevRise',
     description: '360 DevRise offers web development, mobile app development, SEO, paid ads, AI chatbots and custom business platforms in Bangalore.',
     body: `<h1>Services</h1><p>${intro}</p>${servicesByCategory}${contact}`,
   },
   {
     route: '/work',
     priority: '0.8',
-    title: 'Our Work | Portfolio | 360 DevRise Bangalore',
+    title: 'Our Work | Portfolio | 360DevRise Bangalore',
     description: 'Websites, web apps and mobile apps built by 360 DevRise, including booking systems, AI platforms, logistics software and healthcare apps.',
     body: `<h1>Our Work</h1><p>Projects designed and built by 360 DevRise.</p>${projectList}${contact}`,
   },
   {
     route: '/about',
     priority: '0.7',
-    title: 'About 360 DevRise | Software Company Bangalore',
+    title: 'About 360DevRise | Software Company in Frazer Town, Bangalore',
     description: '360 DevRise is a Bangalore software and digital marketing agency founded by Saud and Saqeeb, building websites, apps and automation for businesses.',
     body: `<h1>About 360 DevRise</h1><p>${intro}</p><p>Founded by Saud and Saqeeb. Design, engineering, marketing and automation in one team.</p>${contact}`,
   },
   {
     route: '/contact',
     priority: '0.8',
-    title: 'Contact 360 DevRise | Get a Free Quote | Bangalore',
+    title: 'Contact 360DevRise | Free Quote | Bangalore',
     description: 'Contact 360 DevRise in Bangalore for a free quote on websites, apps, SEO and automation. Call or WhatsApp +91 74110 91256.',
-    body: `<h1>Contact 360 DevRise</h1>${contact}<p>Location: Bangalore, India.</p>`,
+    body: `<h1>Contact 360 DevRise</h1>${contact}<p>Address: MM Road, Pulikeshi Nagar, Frazer Town, Bengaluru, Karnataka 560005, India. Open Monday to Saturday, 10:00-18:00.</p>`,
   },
   {
     route: '/tools',
     priority: '0.8',
-    title: 'Free Business Growth Tools | 360 DevRise',
+    title: 'Free Business Growth Tools | 360DevRise',
     description: 'Free tools to plan your website, app or marketing: service finder, project estimator, ROI calculator and strategy call booking.',
     body: `<h1>Free business growth tools</h1>${list([['/tools/service-finder', 'Service Finder quiz'], ['/tools/project-estimator', 'Website & app project estimator'], ['/tools/roi-calculator', 'Marketing ROI calculator'], ['/book-a-call', 'Book a free strategy call']].map(([h, t]) => link(h, t)))}`,
   },
   {
     route: '/tools/service-finder',
     priority: '0.7',
-    title: 'Service Finder Quiz | Which Digital Service Do You Need? | 360 DevRise',
+    title: 'Service Finder Quiz | Which Digital Service Do You Need? | 360DevRise',
     description: 'Answer 5 questions about your goals, business and budget and get recommended web, app, SEO or automation services with real examples.',
     body: '<h1>Service Finder</h1><p>Answer five questions — goal, industry, needs, current situation, budget and timeline — and get recommended services with example projects.</p>' + contact,
   },
   {
     route: '/tools/project-estimator',
     priority: '0.7',
-    title: 'Website & App Project Estimator | Timeline & Scope | 360 DevRise',
+    title: 'Website & App Project Estimator | Timeline & Scope | 360DevRise',
     description: 'Estimate the complexity and timeline of your website, e-commerce store, booking platform, SaaS or mobile app. Preliminary, free and instant.',
     body: '<h1>Project Estimator</h1><p>Choose your industry, project type, pages, design, features, integrations, backend and admin needs to get a complexity rating and timeline. Business websites typically take 2-4 weeks; web and mobile apps 6-16 weeks.</p>' + contact,
   },
   {
     route: '/tools/roi-calculator',
     priority: '0.7',
-    title: 'Marketing ROI Calculator | Cost per Lead, CAC & ROI | 360 DevRise',
+    title: 'Marketing ROI Calculator | Cost per Lead, CAC & ROI | 360DevRise',
     description: 'Calculate cost per lead, customer acquisition cost and ROI for Google Ads, Meta Ads, SEO or social media marketing.',
     body: '<h1>Marketing ROI Calculator</h1><p>Formulas: customers = leads x conversion rate; revenue = customers x average customer value; cost per lead = ad budget / leads; customer acquisition cost = total spend / customers; ROI = (revenue - spend) / spend.</p>' + contact,
   },
   {
     route: '/book-a-call',
     priority: '0.8',
-    title: 'Book a Free Strategy Call | 360 DevRise Bangalore',
+    title: 'Book a Free Strategy Call | 360DevRise Bangalore',
     description: 'Book a free 30-minute strategy call with 360 DevRise to plan your website, app or marketing. Monday to Saturday, IST.',
     body: '<h1>Book a free strategy call</h1><p>30 minutes, Monday to Saturday, 10:00-18:00 IST. We confirm every booking on WhatsApp.</p>' + contact,
   },
@@ -138,7 +138,7 @@ const pages = [
   ...services.map((s) => ({
     route: `/services/${s.id}`,
     priority: '0.8',
-    title: `${s.title} in Bangalore | 360 DevRise`,
+    title: `${s.title} in Bangalore | 360DevRise`,
     description: s.longDesc.slice(0, 157).trim() + '...',
     head: jsonLd({
       '@context': 'https://schema.org',
@@ -161,7 +161,7 @@ const pages = [
   ...projects.map((p) => ({
     route: `/projects/${p.id}`,
     priority: '0.6',
-    title: `${p.title} | Case Study | 360 DevRise`,
+    title: `${p.title} | Case Study | 360DevRise`,
     description: p.short.slice(0, 160),
     image: p.image,
     head: crumbs([['Home', '/'], ['Work', '/work'], [p.title, `/projects/${p.id}`]]),
@@ -213,13 +213,14 @@ const md = (route, text) => `[${text}](${SITE}${route})`;
 fs.writeFileSync(
   path.join(dist, 'llms.txt'),
   [
-    '# 360 DevRise',
+    '# 360DevRise (360 DevRise)',
     '',
     `> ${intro} Founded by Saud and Saqeeb. Works with clients across India and abroad.`,
     '',
     `- Website: ${SITE}/`,
     '- Phone / WhatsApp: +91 74110 91256',
-    '- Location: Bangalore, Karnataka, India',
+    '- Address: MM Road, Pulikeshi Nagar, Frazer Town, Bengaluru, Karnataka 560005, India',
+    '- Instagram: https://www.instagram.com/360devrise/',
     '- Hours: Monday to Saturday, 10:00-18:00 IST',
     '- Free strategy call: ' + SITE + '/book-a-call',
     '',

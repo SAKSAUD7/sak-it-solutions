@@ -195,7 +195,7 @@ const MegaFooter = () => {
             <div className="flex items-center gap-4">
               <a href="https://github.com/SAKSAUD7" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-all"><GitBranch size={18} /></a>
               <a href="https://linkedin.com/in/saud-ali-khan-35b366191" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-all"><Globe size={18} /></a>
-              <a href="https://instagram.com" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-all"><MessageCircle size={18} /></a>
+              <a href="https://www.instagram.com/360devrise/" target="_blank" rel="noreferrer" aria-label="360DevRise on Instagram" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-all"><MessageCircle size={18} /></a>
             </div>
           </div>
 
@@ -236,8 +236,8 @@ const MegaFooter = () => {
             <ul className="space-y-4 mb-6">
               <li className="flex items-start gap-3 group">
                 <MapPin className="text-primary shrink-0 mt-0.5 group-hover:animate-bounce" size={18} />
-                <a href="https://maps.google.com/?q=Bangalore,India" target="_blank" rel="noreferrer" className="text-sm text-gray-400 hover:text-white transition-colors">
-                  Headquarters<br/>Bangalore, India
+                <a href="https://www.google.com/maps/search/?api=1&query=360DevRise+Frazer+Town+Bengaluru" target="_blank" rel="noreferrer" className="text-sm text-gray-400 hover:text-white transition-colors">
+                  MM Road, Frazer Town<br/>Bengaluru 560005, India
                 </a>
               </li>
               <li className="flex items-center gap-3 group">
