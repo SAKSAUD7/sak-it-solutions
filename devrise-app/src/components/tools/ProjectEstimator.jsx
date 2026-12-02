@@ -21,7 +21,7 @@ const steps = [
 ];
 
 // Points add up per answer; tier and timeline come from the config, never hardcoded here.
-export const estimate = (a) => {
+const estimate = (a) => {
   const pick = (key) => [].concat(a[key] || []).map((id) => steps.find((s) => s.key === key).options.find((o) => o.id === id)).filter(Boolean);
   const type = pick('type')[0] || cfg.projectTypes[0];
   const extra = ['pages', 'design', 'features', 'integrations', 'backend', 'admin'].flatMap(pick).reduce((sum, o) => sum + (o.points || 0), 0);

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, CheckCircle2, ArrowRight, Quote, Plus, Minus } from 'lucide-react';
-import Tilt from 'react-parallax-tilt';
+import { HoverTilt as Tilt } from '../components/ui/HoverTilt';
 import CountUpModule from 'react-countup';
 const CountUp = CountUpModule.default || CountUpModule;
 import { services } from '../data/services';
@@ -466,7 +466,7 @@ export const ServiceDetail = () => {
         <div className="max-w-7xl mx-auto">
           <h2 className="text-xs font-black uppercase tracking-[0.2em] text-primary mb-12">Explore More Services</h2>
           <div className="grid sm:grid-cols-3 gap-6">
-            {related.map((s, i) => (
+            {related.map((s) => (
               <Link
                 key={s.id}
                 to={`/services/${s.id}`}

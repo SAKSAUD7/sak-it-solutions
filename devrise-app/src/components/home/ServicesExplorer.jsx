@@ -234,6 +234,8 @@ export const ServicesExplorer = () => {
               >
                 <div className="relative mb-6 overflow-hidden rounded-3xl border border-white/10 bg-[#0a0a12]">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={active.items[0].mediaImage}
                     alt=""
                     loading="lazy"

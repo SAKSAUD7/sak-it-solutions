@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, ExternalLink, X, ChevronLeft, ChevronRight, CheckCircle2, Code2, Database, Globe, Layers, GitBranch } from 'lucide-react';
@@ -241,6 +241,8 @@ export const ProjectDetail = () => {
                 >
                   <div className="relative">
                     <img
+                      loading="lazy"
+                      decoding="async"
                       src={allImages[0]}
                       alt={project.title}
                       className="w-full h-[400px] object-cover object-top group-hover:scale-105 transition-transform duration-700"
@@ -263,6 +265,8 @@ export const ProjectDetail = () => {
                         onClick={() => openLightbox(i + 1)}
                       >
                         <img
+                          loading="lazy"
+                          decoding="async"
                           src={img}
                           alt={`${project.title} screenshot ${i + 2}`}
                           className="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500"
@@ -389,7 +393,7 @@ const RelatedProjects = ({ currentId, category }) => {
             >
               <div className="h-48 overflow-hidden relative">
                 {p.image ? (
-                  <img src={p.image} alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <img loading="lazy" decoding="async" src={p.image} alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center text-6xl bg-gradient-to-br from-[#0f0f1a] to-[#1a1a2e]">{p.emoji}</div>
                 )}

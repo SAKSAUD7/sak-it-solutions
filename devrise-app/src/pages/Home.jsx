@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -8,7 +8,7 @@ import { Autoplay, EffectCoverflow, Pagination } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/effect-coverflow';
 import 'swiper/css/pagination';
-import Tilt from 'react-parallax-tilt';
+import { HoverTilt as Tilt } from '../components/ui/HoverTilt';
 
 import { projects } from '../data/projects';
 import { HowItWorks } from '../components/HowItWorks';
@@ -18,77 +18,93 @@ import { WhyDevRise } from '../components/home/WhyDevRise';
 import { SolutionBuilder3D } from '../components/SolutionBuilder3D';
 import { IndustryExplorer } from '../components/tools/IndustryExplorer';
 import { ToolLinks } from './Tools';
+import { Hero3D } from '../components/hero3d/Hero3D';
+import { supportsWebGL } from '../components/hero3d/support';
+import { HeroErrorBoundary } from '../components/hero3d/HeroErrorBoundary';
 
 const Hero = () => {
   const [isQuoteOpen, setIsQuoteOpen] = useState(false);
-  
+  const sectionRef = useRef(null);
+  // '3d' while the WebGL hero is running; 'fallback' is the classic hero.
+  const [mode, setMode] = useState(() => (supportsWebGL() ? '3d' : 'fallback'));
+  // Reduced motion has no intro: show the content at once. The HTML headline stays
+  // visible until the 3D frame is ready (the 3D letters sit exactly on top of it).
+  const [reducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [revealed, setRevealed] = useState(mode === 'fallback' || reducedMotion);
+  const [engineReady, setEngineReady] = useState(false);
+  const is3d = mode === '3d';
+  const hideHtmlHeadline = is3d && (!reducedMotion || engineReady);
+  const onReady = useCallback(() => setEngineReady(true), []);
+  const useFallback = useCallback(() => { setMode('fallback'); setRevealed(true); }, []);
+  const reveal = useCallback(() => setRevealed(true), []);
+  const delays = is3d ? [0, 0.15, 0.3] : [0.2, 0.4, 0.6];
+  const fadeUp = (i) => ({
+    initial: { opacity: 0, y: 30 },
+    animate: revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 },
+    transition: { duration: 0.8, delay: delays[i], ease: 'easeOut' },
+  });
+
   return (
-    <section className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-6 pt-20 text-center">
-      {/* Animated Aurora Background */}
-      <div className="absolute inset-0 z-0 bg-[#030305] overflow-hidden">
-        {/* Grid */}
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:50px_50px]" />
-        <motion.div
-          animate={{ scale: [1, 1.2, 1], x: [0, 40, 0], y: [0, -30, 0] }}
-          transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute top-[-10%] left-[-10%] w-[800px] h-[800px] rounded-full bg-[radial-gradient(circle,rgba(66,56,255,0.4),transparent_70%)] blur-[100px]"
-        />
-        <motion.div
-          animate={{ scale: [1, 1.15, 1], x: [0, -50, 0], y: [0, 40, 0] }}
-          transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut', delay: 3 }}
-          className="absolute bottom-[-20%] right-[-10%] w-[900px] h-[900px] rounded-full bg-[radial-gradient(circle,rgba(0,150,255,0.3),transparent_70%)] blur-[120px]"
-        />
-        <motion.div
-          animate={{ scale: [1, 1.1, 1], x: [0, 30, 0] }}
-          transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 6 }}
-          className="absolute top-[30%] left-[40%] w-[600px] h-[600px] rounded-full bg-[radial-gradient(circle,rgba(108,99,255,0.2),transparent_70%)] blur-[100px]"
-        />
-      </div>
+    <section ref={sectionRef} className={`relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-6 pt-20 text-center ${is3d ? `bg-[#04030c]${hideHtmlHeadline ? ' hero3d-active' : ''}` : 'hero-fallback'}`}>
+      {is3d ? (
+        <HeroErrorBoundary onError={useFallback}>
+          <Hero3D sectionRef={sectionRef} onReveal={reveal} onFallback={useFallback} onReady={onReady} />
+        </HeroErrorBoundary>
+      ) : (
+        <>
+          {/* Animated Aurora Background (classic hero) */}
+          <div className="absolute inset-0 z-0 bg-[#030305] overflow-hidden">
+            <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:50px_50px]" />
+            <motion.div
+              animate={{ scale: [1, 1.2, 1], x: [0, 40, 0], y: [0, -30, 0] }}
+              transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute top-[-10%] left-[-10%] w-[800px] h-[800px] rounded-full bg-[radial-gradient(circle,rgba(66,56,255,0.4),transparent_70%)] blur-[100px]"
+            />
+            <motion.div
+              animate={{ scale: [1, 1.15, 1], x: [0, -50, 0], y: [0, 40, 0] }}
+              transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut', delay: 3 }}
+              className="absolute bottom-[-20%] right-[-10%] w-[900px] h-[900px] rounded-full bg-[radial-gradient(circle,rgba(0,150,255,0.3),transparent_70%)] blur-[120px]"
+            />
+            <motion.div
+              animate={{ scale: [1, 1.1, 1], x: [0, 30, 0] }}
+              transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 6 }}
+              className="absolute top-[30%] left-[40%] w-[600px] h-[600px] rounded-full bg-[radial-gradient(circle,rgba(108,99,255,0.2),transparent_70%)] blur-[100px]"
+            />
+          </div>
 
-      {/* Massive Background Stroke Text */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full text-center pointer-events-none z-0 overflow-hidden">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.5, ease: 'easeOut' }}
-          className="text-[18vw] font-black tracking-tighter leading-none select-none"
-          style={{ WebkitTextStroke: '1px rgba(255,255,255,0.05)', color: 'transparent' }}
-        >
-          360
-        </motion.div>
-      </div>
+          {/* Massive Background Stroke Text */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full text-center pointer-events-none z-0 overflow-hidden">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1.5, ease: 'easeOut' }}
+              className="text-[18vw] font-black tracking-tighter leading-none select-none"
+              style={{ WebkitTextStroke: '1px rgba(255,255,255,0.05)', color: 'transparent' }}
+            >
+              360
+            </motion.div>
+          </div>
+        </>
+      )}
 
-      <div className="relative z-10 max-w-5xl mt-40 md:mt-20 pb-32 md:pb-0">
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-          className="font-heading text-6xl sm:text-8xl md:text-9xl font-black leading-[0.9] tracking-tighter mb-8 uppercase"
-        >
-          <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-2 font-sans text-[11px] font-bold uppercase leading-normal tracking-[0.18em] text-white backdrop-blur-md sm:text-xs">
+      {/* Content: pointer events pass through to the 3D canvas except on real controls */}
+      <div className="pointer-events-none relative z-10 max-w-5xl mt-40 md:mt-20 pb-32 md:pb-0">
+        {/* Static h1: the 3D letters are measured from these line boxes */}
+        <h1 className="font-heading text-6xl sm:text-8xl md:text-9xl font-black leading-[0.9] tracking-tighter mb-8 uppercase">
+          <motion.span {...fadeUp(0)} className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-2 font-sans text-[11px] font-bold uppercase leading-normal tracking-[0.18em] text-white backdrop-blur-md sm:text-xs">
             <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" /> Web &amp; App Development · Bangalore
-          </span><br/>
-          We Build <br/>
-          <span className="text-white drop-shadow-2xl">Digital</span><br/> 
-          <span className="text-transparent" style={{ WebkitTextStroke: '2px white' }}>Futures</span>
-        </motion.h1>
-        
-        <motion.p
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-          className="mx-auto mb-12 max-w-xl text-lg md:text-xl text-gray-400 font-light leading-relaxed"
-        >
+          </motion.span>
+          <span data-hero-line="0" className="block">We Build</span>
+          <span data-hero-line="1" className="block text-white drop-shadow-2xl">Digital</span>
+          <span data-hero-line="2" className="block text-transparent" style={{ WebkitTextStroke: '2px white' }}>Futures</span>
+        </h1>
+
+        <motion.p {...fadeUp(1)} className="mx-auto mb-12 max-w-xl text-lg md:text-xl text-gray-400 font-light leading-relaxed">
           360 DevRise transforms ideas into high-performance digital products. Web development, UI/UX, and marketing for visionary brands.
         </motion.p>
-        
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6, ease: "easeOut" }}
-          className="flex flex-wrap items-center justify-center gap-6"
-        >
-          <button onClick={() => setIsQuoteOpen(true)} className="group relative rounded-full bg-white text-black px-10 py-5 font-bold uppercase tracking-widest text-sm transition-all hover:scale-105 hover:bg-gray-200 overflow-hidden cursor-pointer">
+
+        <motion.div {...fadeUp(2)} className="flex flex-wrap items-center justify-center gap-6">
+          <button onClick={() => setIsQuoteOpen(true)} className="pointer-events-auto group relative rounded-full bg-white text-black px-10 py-5 font-bold uppercase tracking-widest text-sm transition-all hover:scale-105 hover:bg-gray-200 overflow-hidden cursor-pointer">
             <span className="relative z-10">Start a Project</span>
           </button>
         </motion.div>
@@ -97,7 +113,7 @@ const Hero = () => {
       <QuoteModal isOpen={isQuoteOpen} onClose={() => setIsQuoteOpen(false)} />
       
       {/* Marquee Banner at bottom of hero */}
-      <div className="absolute bottom-0 w-full overflow-hidden border-y border-white/10 bg-black/50 backdrop-blur-md py-4">
+      <div className="absolute bottom-0 z-10 w-full overflow-hidden border-y border-white/10 bg-black/50 backdrop-blur-md py-4">
         <motion.div 
           animate={{ x: ["0%", "-50%"] }}
           transition={{ repeat: Infinity, ease: "linear", duration: 20 }}
@@ -268,7 +284,7 @@ const ProjectsCarousel = () => {
                 <Link to={`/projects/${project.id}`} className="block group rounded-3xl border border-white/10 bg-background overflow-hidden relative shadow-2xl hover:border-blue-500/30 hover:shadow-blue-500/10 transition-all">
                   <div className="h-64 sm:h-80 w-full overflow-hidden relative">
                     {project.image ? (
-                      <img src={project.image} alt={project.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                      <img loading="lazy" decoding="async" src={project.image} alt={project.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-8xl bg-gradient-to-br from-[#0f0f1a] to-[#1a1a2e]">{project.emoji}</div>
                     )}
@@ -412,6 +428,8 @@ export const Home = () => {
         <meta name="twitter:description" content="Elite software company in Bangalore specializing in custom web applications, native mobile apps, and technical SEO." />
       </Helmet>
       <Hero />
+      {/* Below the fold: the browser skips layout/paint until these scroll near. */}
+      <div className="cv-sections">
       <ServicesExplorer />
       <WhyDevRise />
       <IndustryExplorer />
@@ -423,6 +441,7 @@ export const Home = () => {
       <HowItWorks />
       <ProcessSection />
       <FAQSection />
+      </div>
     </motion.div>
   );
 };

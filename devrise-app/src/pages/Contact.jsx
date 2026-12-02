@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, MapPin, Phone, Send, MessageCircle } from 'lucide-react';
+import { MapPin, Phone, Send, MessageCircle } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
 import { MagneticButton } from '../components/ui/MagneticButton';
 import { services } from '../data/services';

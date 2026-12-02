@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Send } from 'lucide-react';
 import { logEvent } from '../lib/analytics';
@@ -28,7 +29,8 @@ export const QuoteModal = ({ isOpen, onClose }) => {
     onClose();
   };
 
-  return (
+  // Rendered into <body> so no parent transform or containment can clip it.
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
         <>
@@ -140,6 +142,7 @@ export const QuoteModal = ({ isOpen, onClose }) => {
           </div>
         </>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 };

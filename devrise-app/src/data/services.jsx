@@ -1,4 +1,3 @@
-import React from 'react';
 import { Code, Smartphone, Globe, PenTool, BarChart, Server, MonitorPlay, Zap, ShieldCheck, Bot, Workflow, Calendar, ShoppingCart, LayoutDashboard } from 'lucide-react';
 
 export const services = [

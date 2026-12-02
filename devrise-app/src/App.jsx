@@ -1,15 +1,16 @@
-import React, { useState, useEffect, lazy, Suspense } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 
 import { Layout } from './components/Layout';
-import { Home } from './pages/Home';
-import { ToolsHub, ToolPage, tools } from './pages/Tools';
+import { ToolsHub, ToolPage } from './pages/Tools';
+import { tools } from './pages/toolList';
 import { landings } from './data/landing';
 import { posts } from './data/blog';
 
-// Pages other than Home load on demand so the first visit downloads less JavaScript.
+// Every page loads on demand, so each visit downloads only the code it needs.
 const page = (load, name) => lazy(() => load().then((m) => ({ default: m[name] })));
+const Home = page(() => import('./pages/Home'), 'Home');
 const ServiceDetail = page(() => import('./pages/ServiceDetail'), 'ServiceDetail');
 const ProjectDetail = page(() => import('./pages/ProjectDetail'), 'ProjectDetail');
 const Contact = page(() => import('./pages/Contact'), 'Contact');
@@ -65,7 +66,7 @@ const Preloader = ({ onComplete }) => {
           className="mb-12 relative"
         >
           <div className="absolute inset-0 bg-primary/20 blur-3xl rounded-full" />
-          <img src="/logo.png" alt="360 DevRise" className="relative z-10 h-20 md:h-28 object-contain mix-blend-screen drop-shadow-[0_0_40px_rgba(255,255,255,0.4)]" />
+          <img src="/logo.webp" alt="360 DevRise" className="relative z-10 h-20 md:h-28 object-contain mix-blend-screen drop-shadow-[0_0_40px_rgba(255,255,255,0.4)]" />
         </motion.div>
 
         {/* Loading Bar */}
@@ -115,7 +116,12 @@ function App() {
   }, []);
 
   // Only show preloader once per browser session
-  const [loading, setLoading] = useState(() => !sessionStorage.getItem('preloaderShown'));
+  // On the home page the 3D hero intro is the loading experience, so skip the
+  // preloader there when WebGL2 is available (otherwise visitors wait twice).
+  const [loading, setLoading] = useState(() => {
+    const homeIntro = window.location.pathname === '/' && 'WebGL2RenderingContext' in window;
+    return !homeIntro && !sessionStorage.getItem('preloaderShown');
+  });
 
   const handlePreloaderComplete = () => {
     sessionStorage.setItem('preloaderShown', 'true');

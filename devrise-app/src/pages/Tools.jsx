@@ -3,21 +3,12 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 
-import { ServiceFinder } from '../components/tools/ServiceFinder';
-import { RoiCalculator } from '../components/tools/RoiCalculator';
-import { ProjectEstimator } from '../components/tools/ProjectEstimator';
 import { IndustryExplorer } from '../components/tools/IndustryExplorer';
-import { BookCall } from '../components/tools/BookCall';
+
+import { tools } from './toolList';
 
 const SITE = 'https://www.360devrise.com';
 
-// Single source for tool routes, used by the hub, home section and pages.
-export const tools = [
-  { path: '/tools/service-finder', icon: '🧭', name: 'Service Finder', desc: 'Answer 5 questions, get the services and examples that fit your business.', title: 'Service Finder Quiz | Which Digital Service Do You Need? | 360DevRise', Component: ServiceFinder },
-  { path: '/tools/project-estimator', icon: '🧮', name: 'Project Estimator', desc: 'Get a complexity rating and timeline for your website or app in 2 minutes.', title: 'Website & App Project Estimator | Timeline & Scope | 360DevRise', Component: ProjectEstimator },
-  { path: '/tools/roi-calculator', icon: '📈', name: 'ROI Calculator', desc: 'See what your ads or SEO could return — cost per lead, CAC and ROI.', title: 'Marketing ROI Calculator | Cost per Lead, CAC & ROI | 360DevRise', Component: RoiCalculator },
-  { path: '/book-a-call', icon: '📅', name: 'Book a Strategy Call', desc: 'Pick a free 30-minute slot to plan your project with our team.', title: 'Book a Free Strategy Call | 360DevRise Bangalore', Component: BookCall },
-];
 
 const Page = ({ title, description, path, children }) => (
   <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }} className="relative min-h-screen overflow-hidden pt-24">

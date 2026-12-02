@@ -1,10 +1,10 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { services } from '../data/services.jsx';
 import { ArrowRight, Sparkles } from 'lucide-react';
-import Tilt from 'react-parallax-tilt';
+import { HoverTilt as Tilt } from '../components/ui/HoverTilt';
 import { logEvent } from '../lib/analytics';
 import { SolutionBuilder3D } from '../components/SolutionBuilder3D';
 

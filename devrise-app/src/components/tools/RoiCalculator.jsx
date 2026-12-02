@@ -17,7 +17,7 @@ const inputs = [
 ];
 
 // Transparent formulas, also shown to the visitor below the results.
-export const calcRoi = ({ budget, other, leads, conversion, value }) => {
+const calcRoi = ({ budget, other, leads, conversion, value }) => {
   const customers = (leads * conversion) / 100;
   const revenue = customers * value;
   const spend = budget + other;

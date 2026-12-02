@@ -60,3 +60,24 @@
 @media (max-width: 767px) {
   input, textarea, select { font-size: 16px !important; }
 }
+
+/* Home hero: when the WebGL hero runs, the HTML headline stays for SEO and
+   screen readers but only the 3D letters are visible. */
+.hero3d-active [data-hero-line] {
+  color: transparent !important;
+  -webkit-text-stroke: 0 !important;
+}
+.hero-fallback [data-hero-line] {
+  animation: hero-line-in 0.8s ease-out 0.2s both;
+}
+@keyframes hero-line-in {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Home sections below the hero: skip layout and paint until they near the
+   viewport. "auto" remembers each section's real height once rendered. */
+.cv-sections > * {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}

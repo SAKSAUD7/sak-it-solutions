@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { landings } from '../data/landing';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
-import { ChevronDown, MessageCircle, MapPin, Phone, Mail, Globe, GitBranch, Menu, X } from 'lucide-react';
+import { ChevronDown, MessageCircle, MapPin, Mail, Globe, GitBranch, Menu, X } from 'lucide-react';
 import { CustomCursor } from './ui/CustomCursor';
 import { MagneticButton } from './ui/MagneticButton';
 import { QuoteModal } from './QuoteModal';
@@ -16,7 +16,6 @@ const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [isQuoteOpen, setIsQuoteOpen] = useState(false);
-  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -24,7 +23,6 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const isHome = location.pathname === '/';
 
 
 
@@ -42,7 +40,7 @@ const Navbar = () => {
         }`}
       >
         <Link to="/" className="flex items-center gap-2">
-          <img src="/logo.png" alt="360 DevRise" className="h-10 md:h-12 object-contain mix-blend-screen drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]" />
+          <img src="/logo.webp" alt="360 DevRise" className="h-10 md:h-12 object-contain mix-blend-screen drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]" />
         </Link>
         
         {/* Desktop Links */}
@@ -124,7 +122,7 @@ const Navbar = () => {
         >
           <div className="flex items-center justify-between mb-12">
             <Link to="/" onClick={() => setMobileMenuOpen(false)}>
-              <img src="/logo.png" alt="360 DevRise" className="h-10 object-contain mix-blend-screen" />
+              <img src="/logo.webp" alt="360 DevRise" loading="lazy" decoding="async" className="h-10 object-contain mix-blend-screen" />
             </Link>
             <button 
               className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white border border-white/10"
@@ -189,7 +187,7 @@ const MegaFooter = () => {
           {/* Brand Col */}
           <div className="lg:col-span-1">
             <Link to="/" className="inline-block mb-6">
-              <img src="/logo.png" alt="360 DevRise" className="h-14 object-contain mix-blend-screen" />
+              <img src="/logo.webp" alt="360 DevRise" loading="lazy" decoding="async" className="h-14 object-contain mix-blend-screen" />
             </Link>
             <p className="text-gray-400 text-sm leading-relaxed mb-8">
               360 DevRise is a software development and digital marketing company in Bangalore. We build websites, mobile apps, CRMs and AI chatbots, and run SEO and ads that bring in leads.
