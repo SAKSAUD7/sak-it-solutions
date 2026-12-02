@@ -24,13 +24,13 @@ Users can access specialized AI bots for diverse tasks ranging from trading card
     roles: ["Full Stack Engineer", "AI Integration Specialist"],
     links: { live: "https://7chats.com/" },
     tags: ["React", "AI", "Social", "React Native", "Python"],
-    image: "/images/gallery/7chats-1.png",
+    image: "/images/gallery/7chats-1.webp",
     gallery: [
-      "/images/gallery/7chats-1.png",
-      "/images/gallery/7chats-2.png",
-      "/images/gallery/7chats-3.png",
-      "/images/gallery/7chats-4.jpg",
-      "/images/gallery/7chats-5.jpg"
+      "/images/gallery/7chats-1.webp",
+      "/images/gallery/7chats-2.webp",
+      "/images/gallery/7chats-3.webp",
+      "/images/gallery/7chats-4.webp",
+      "/images/gallery/7chats-5.webp"
     ],
     emoji: "🤖"
   },
@@ -59,12 +59,12 @@ The result is a highly responsive, luxury digital experience designed to instant
     roles: ["Frontend Engineer", "UI/UX Animator"],
     links: { live: "https://www.stravion.co.uk/" },
     tags: ["React", "GSAP", "Tailwind", "Animation", "Luxury"],
-    image: "/images/gallery/stravion-1.png",
+    image: "/images/gallery/stravion-1.webp",
     gallery: [
-      "/images/gallery/stravion-1.png",
-      "/images/gallery/stravion-2.png",
-      "/images/gallery/stravion-3.png",
-      "/images/gallery/stravion-4.png"
+      "/images/gallery/stravion-1.webp",
+      "/images/gallery/stravion-2.webp",
+      "/images/gallery/stravion-3.webp",
+      "/images/gallery/stravion-4.webp"
     ],
     emoji: "🏗️"
   },
@@ -94,17 +94,17 @@ The platform digitizes the entire customer journey — from session booking and 
     roles: ["Full Stack Developer", "Database Architect", "Deployment Engineer"],
     links: { live: "https://ninjapark-frontend.azurewebsites.net/" },
     tags: ["React", "Django", "PostgreSQL", "Azure", "Razorpay"],
-    image: "/images/gallery/Screenshot 2026-02-05 193653.png",
+    image: "/images/gallery/Screenshot 2026-02-05 193653.webp",
     gallery: [
-      "/images/gallery/Screenshot 2026-02-05 193736.png",
-      "/images/gallery/Screenshot 2026-02-05 193753.png",
-      "/images/gallery/Screenshot 2026-02-05 193818.png",
-      "/images/gallery/Screenshot 2026-02-05 193903.png",
-      "/images/gallery/Screenshot 2026-02-05 193915.png",
-      "/images/gallery/Screenshot 2026-02-05 194015.png",
-      "/images/gallery/Screenshot 2026-02-05 194035.png",
-      "/images/gallery/Screenshot 2026-02-06 031819.png",
-      "/images/gallery/Screenshot 2026-02-06 031838.png"
+      "/images/gallery/Screenshot 2026-02-05 193736.webp",
+      "/images/gallery/Screenshot 2026-02-05 193753.webp",
+      "/images/gallery/Screenshot 2026-02-05 193818.webp",
+      "/images/gallery/Screenshot 2026-02-05 193903.webp",
+      "/images/gallery/Screenshot 2026-02-05 193915.webp",
+      "/images/gallery/Screenshot 2026-02-05 194015.webp",
+      "/images/gallery/Screenshot 2026-02-05 194035.webp",
+      "/images/gallery/Screenshot 2026-02-06 031819.webp",
+      "/images/gallery/Screenshot 2026-02-06 031838.webp"
     ],
     emoji: "🎪"
   },
@@ -132,11 +132,11 @@ This involved ensuring data integrity between on-chain blockchain interactions a
     roles: ["Backend Developer", "API Engineer"],
     links: { live: "https://www.themetakey.com/" },
     tags: ["Node.js", "Python", "Blockchain", "SQL", "NFT"],
-    image: "/images/gallery/Screenshot 2026-02-06 031418.png",
+    image: "/images/gallery/Screenshot 2026-02-06 031418.webp",
     gallery: [
-      "/images/gallery/Screenshot 2026-02-06 031506.png",
-      "/images/gallery/Screenshot 2026-02-06 031520.png",
-      "/images/gallery/Screenshot 2026-02-06 031602.png"
+      "/images/gallery/Screenshot 2026-02-06 031506.webp",
+      "/images/gallery/Screenshot 2026-02-06 031520.webp",
+      "/images/gallery/Screenshot 2026-02-06 031602.webp"
     ],
     emoji: "🔗"
   },
@@ -166,24 +166,24 @@ The platform integrates ticket lifecycle management directly with SLA performanc
     roles: ["Full Stack Developer", "System Architect"],
     links: { live: "https://deployed-project-e7a7.vercel.app/" },
     tags: ["Next.js", "Django", "Enterprise", "SLA", "Support"],
-    image: "/images/gallery/Screenshot 2026-02-05 200645.png",
+    image: "/images/gallery/Screenshot 2026-02-05 200645.webp",
     gallery: [
-      "/images/gallery/Screenshot 2026-02-05 200710.png",
-      "/images/gallery/Screenshot 2026-02-05 200731.png",
-      "/images/gallery/Screenshot 2026-02-05 200752.png",
-      "/images/gallery/Screenshot 2026-02-05 200807.png",
-      "/images/gallery/Screenshot 2026-02-05 200816.png",
-      "/images/gallery/Screenshot 2026-02-05 200854.png",
-      "/images/gallery/Screenshot 2026-02-05 200913.png",
-      "/images/gallery/Screenshot 2026-02-05 200921.png",
-      "/images/gallery/Screenshot 2026-02-05 200941.png",
-      "/images/gallery/Screenshot 2026-02-05 201006.png",
-      "/images/gallery/Screenshot 2026-02-05 201041.png",
-      "/images/gallery/Screenshot 2026-02-05 201051.png",
-      "/images/gallery/Screenshot 2026-02-05 201144.png",
-      "/images/gallery/Screenshot 2026-02-05 201156.png",
-      "/images/gallery/Screenshot 2026-02-05 201218.png",
-      "/images/gallery/Screenshot 2026-02-05 201435.png"
+      "/images/gallery/Screenshot 2026-02-05 200710.webp",
+      "/images/gallery/Screenshot 2026-02-05 200731.webp",
+      "/images/gallery/Screenshot 2026-02-05 200752.webp",
+      "/images/gallery/Screenshot 2026-02-05 200807.webp",
+      "/images/gallery/Screenshot 2026-02-05 200816.webp",
+      "/images/gallery/Screenshot 2026-02-05 200854.webp",
+      "/images/gallery/Screenshot 2026-02-05 200913.webp",
+      "/images/gallery/Screenshot 2026-02-05 200921.webp",
+      "/images/gallery/Screenshot 2026-02-05 200941.webp",
+      "/images/gallery/Screenshot 2026-02-05 201006.webp",
+      "/images/gallery/Screenshot 2026-02-05 201041.webp",
+      "/images/gallery/Screenshot 2026-02-05 201051.webp",
+      "/images/gallery/Screenshot 2026-02-05 201144.webp",
+      "/images/gallery/Screenshot 2026-02-05 201156.webp",
+      "/images/gallery/Screenshot 2026-02-05 201218.webp",
+      "/images/gallery/Screenshot 2026-02-05 201435.webp"
     ],
     emoji: "📋"
   },
@@ -212,8 +212,8 @@ Every Lorry Receipt (LR) and invoice is digitally generated, stored, and tracked
     roles: ["Full Stack Developer", "UI/UX Designer"],
     links: { live: "https://mbslogisticsind.github.io/logistics/MySQL/home%20and%20login/Home.html" },
     tags: ["HTML/CSS", "MySQL", "Billing", "Logistics", "GST"],
-    image: "/images/gallery/mbs.jpeg",
-    gallery: ["/images/gallery/WhatsApp Image 2026-02-05 at 8.51.41 PM.jpeg"],
+    image: "/images/gallery/mbs.webp",
+    gallery: ["/images/gallery/WhatsApp Image 2026-02-05 at 8.51.41 PM.webp"],
     emoji: "🚛"
   },
   {
@@ -241,8 +241,8 @@ Built with React Native and Expo, the app delivers a native-grade experience on 
     roles: ["Mobile Developer", "System Architect"],
     links: {},
     tags: ["React Native", "Expo", "Supabase", "TypeScript", "Healthcare"],
-    image: "/images/gallery/physiocare-main.png",
-    gallery: ["/images/gallery/Screenshot 2026-02-05 201435.png"],
+    image: "/images/gallery/physiocare-main.webp",
+    gallery: ["/images/gallery/Screenshot 2026-02-05 201435.webp"],
     emoji: "🏥"
   },
   {
@@ -270,7 +270,7 @@ Built entirely with Flutter, this dual-sided marketplace features an intelligent
     roles: ["Mobile Developer", "Full Stack Developer"],
     links: {},
     tags: ["Flutter", "Supabase", "Mobile", "PostgreSQL"],
-    image: "/images/gallery/on-demand-service.png",
+    image: "/images/gallery/on-demand-service.webp",
     gallery: [],
     emoji: "🚗"
   },
@@ -299,13 +299,13 @@ The platform leverages a smart hybrid architecture: lightweight operations are h
     roles: ["Full Stack Developer"],
     links: { live: "https://flexipdf-9frt.onrender.com/" },
     tags: ["PDF Tools", "React", "Node.js", "Web App", "File Processing"],
-    image: "/images/gallery/Screenshot 2026-02-05 213011.png",
+    image: "/images/gallery/Screenshot 2026-02-05 213011.webp",
     gallery: [
-      "/images/gallery/Screenshot 2026-02-05 212959.png",
-      "/images/gallery/Screenshot 2026-02-05 213034.png",
-      "/images/gallery/Screenshot 2026-02-05 213046.png",
-      "/images/gallery/Screenshot 2026-02-05 213058.png",
-      "/images/gallery/Screenshot 2026-02-05 213137.png"
+      "/images/gallery/Screenshot 2026-02-05 212959.webp",
+      "/images/gallery/Screenshot 2026-02-05 213034.webp",
+      "/images/gallery/Screenshot 2026-02-05 213046.webp",
+      "/images/gallery/Screenshot 2026-02-05 213058.webp",
+      "/images/gallery/Screenshot 2026-02-05 213137.webp"
     ],
     emoji: "📄"
   },
@@ -333,7 +333,7 @@ The application features a sophisticated search and filtering system — users c
     roles: ["Full Stack Developer"],
     links: { live: "https://crumblee-web-rc8f-git-main-saud-ali-khans-projects.vercel.app/" },
     tags: ["Next.js", "React", "Web App", "Search", "Discovery"],
-    image: "/images/gallery/Screenshot 2026-02-05 203534.png",
+    image: "/images/gallery/Screenshot 2026-02-05 203534.webp",
     gallery: [],
     emoji: "🍕"
   },
@@ -360,7 +360,7 @@ Developed with clean, semantic HTML5, modern CSS3, and JavaScript, the site is o
     roles: ["Frontend Developer", "UI/UX Designer"],
     links: { live: "https://saksaud7.github.io/maelectricals/" },
     tags: ["HTML", "CSS", "JavaScript", "Business Website", "SEO"],
-    image: "/images/gallery/ma-electricals-main.png",
+    image: "/images/gallery/ma-electricals-main.webp",
     gallery: [],
     emoji: "⚡"
   }

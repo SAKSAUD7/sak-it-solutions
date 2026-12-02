@@ -45,7 +45,7 @@ export const About = () => {
             style={{ translateZ: -20 }}
           >
             <img 
-              src="/images/logo_gold.jpg" 
+              src="/images/logo_gold.webp" 
               alt="360 DevRise Gold" 
               className="w-full h-full object-contain mix-blend-screen opacity-100 drop-shadow-[0_0_30px_rgba(255,215,0,0.2)]"
               style={{ filter: 'contrast(2) brightness(0.6)' }}
@@ -68,7 +68,7 @@ export const About = () => {
             style={{ translateZ: 50 }}
           >
             <img 
-              src="/images/logo_neon.jpg" 
+              src="/images/logo_neon.webp" 
               alt="360 DevRise Neon" 
               className="w-full h-full object-contain drop-shadow-[0_0_40px_rgba(59,130,246,0.8)]"
               style={{ filter: 'contrast(1.5) brightness(0.8)' }}
@@ -91,7 +91,7 @@ export const About = () => {
             style={{ translateZ: 20 }}
           >
             <img 
-              src="/images/logo_gold.jpg" 
+              src="/images/logo_gold.webp" 
               alt="Glitch" 
               className="w-full h-full object-contain grayscale opacity-40 brightness-200"
             />
@@ -161,6 +161,7 @@ export const About = () => {
               Our Story
             </div>
             <h1 className="font-heading text-5xl sm:text-7xl lg:text-8xl font-black uppercase mb-8 leading-none">
+              <span className="mb-5 block font-sans text-[11px] font-bold uppercase leading-normal tracking-[0.2em] text-gray-400 sm:text-xs">About 360DevRise · Software Company in Bangalore</span>
               Engineering <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400">The Future</span>
             </h1>

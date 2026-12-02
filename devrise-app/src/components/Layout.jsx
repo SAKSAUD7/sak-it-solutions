@@ -94,6 +94,7 @@ const Navbar = () => {
 
           <Link to="/tools" className="text-xs tracking-widest uppercase font-semibold text-gray-400 hover:text-white transition-colors">Free Tools</Link>
           <Link to="/work" className="text-xs tracking-widest uppercase font-semibold text-gray-400 hover:text-white transition-colors">Work</Link>
+          <Link to="/blog" className="text-xs tracking-widest uppercase font-semibold text-gray-400 hover:text-white transition-colors">Blog</Link>
           <Link to="/contact" className="text-xs tracking-widest uppercase font-semibold text-gray-400 hover:text-white transition-colors">Contact</Link>
         </div>
         <div className="flex items-center gap-4">
@@ -158,6 +159,7 @@ const Navbar = () => {
 
             <Link to="/tools" onClick={() => setMobileMenuOpen(false)} className="text-2xl font-black font-heading uppercase tracking-widest text-white border-b border-white/10 pb-4">Free Tools</Link>
             <Link to="/work" onClick={() => setMobileMenuOpen(false)} className="text-2xl font-black font-heading uppercase tracking-widest text-white border-b border-white/10 pb-4">Work</Link>
+            <Link to="/blog" onClick={() => setMobileMenuOpen(false)} className="text-2xl font-black font-heading uppercase tracking-widest text-white border-b border-white/10 pb-4">Blog</Link>
             <Link to="/contact" onClick={() => setMobileMenuOpen(false)} className="text-2xl font-black font-heading uppercase tracking-widest text-white border-b border-white/10 pb-4">Contact</Link>
             
             <button 
@@ -225,6 +227,7 @@ const MegaFooter = () => {
             <ul className="space-y-3">
               <li><Link to="/about" className="text-sm text-gray-400 hover:text-white transition-colors">About Us</Link></li>
               <li><Link to="/work" className="text-sm text-gray-400 hover:text-white transition-colors">Our Work</Link></li>
+              <li><Link to="/blog" className="text-sm text-gray-400 hover:text-white transition-colors">Blog &amp; Guides</Link></li>
               <li><Link to="/contact" className="text-sm text-gray-400 hover:text-white transition-colors">Contact Us</Link></li>
               <li><Link to="/tools" className="text-sm text-gray-400 hover:text-white transition-colors">Free Tools</Link></li>
             </ul>

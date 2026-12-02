@@ -1,18 +1,25 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 
 import { Layout } from './components/Layout';
 import { Home } from './pages/Home';
-import { ServiceDetail } from './pages/ServiceDetail';
-import { ProjectDetail } from './pages/ProjectDetail';
-import { Contact } from './pages/Contact';
-import { About } from './pages/About';
-import { Work } from './pages/Work';
-import { Services } from './pages/Services';
 import { ToolsHub, ToolPage, tools } from './pages/Tools';
-import { Landing } from './pages/Landing';
 import { landings } from './data/landing';
+import { posts } from './data/blog';
+
+// Pages other than Home load on demand so the first visit downloads less JavaScript.
+const page = (load, name) => lazy(() => load().then((m) => ({ default: m[name] })));
+const ServiceDetail = page(() => import('./pages/ServiceDetail'), 'ServiceDetail');
+const ProjectDetail = page(() => import('./pages/ProjectDetail'), 'ProjectDetail');
+const Contact = page(() => import('./pages/Contact'), 'Contact');
+const About = page(() => import('./pages/About'), 'About');
+const Work = page(() => import('./pages/Work'), 'Work');
+const Services = page(() => import('./pages/Services'), 'Services');
+const Landing = page(() => import('./pages/Landing'), 'Landing');
+const BlogIndex = page(() => import('./pages/Blog'), 'BlogIndex');
+const BlogPost = page(() => import('./pages/Blog'), 'BlogPost');
+const NotFound = page(() => import('./pages/Blog'), 'NotFound');
 import { initGA, logPageView } from './lib/analytics';
 
 const Preloader = ({ onComplete }) => {
@@ -127,6 +134,7 @@ function App() {
         {!loading && (
           <Layout>
             <AnimatePresence mode="wait">
+              <Suspense fallback={<div className="min-h-screen" />}>
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/services" element={<Services />} />
@@ -138,7 +146,11 @@ function App() {
                 <Route path="/tools" element={<ToolsHub />} />
                 {tools.map((t) => <Route key={t.path} path={t.path} element={<ToolPage tool={t} />} />)}
                 {landings.map((l) => <Route key={l.slug} path={`/${l.slug}`} element={<Landing page={l} />} />)}
+                <Route path="/blog" element={<BlogIndex />} />
+                {posts.map((p) => <Route key={p.slug} path={`/blog/${p.slug}`} element={<BlogPost post={p} />} />)}
+                <Route path="*" element={<NotFound />} />
               </Routes>
+              </Suspense>
             </AnimatePresence>
           </Layout>
         )}

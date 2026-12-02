@@ -61,6 +61,7 @@ export const Work = () => {
             transition={{ delay: 0.1 }}
             className="font-heading text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight mb-6"
           >
+            <span className="mb-5 block font-sans text-[11px] font-bold uppercase leading-normal tracking-[0.2em] text-gray-400 sm:text-xs">Websites &amp; Apps We Have Built</span>
             Featured <span className="text-gradient">Work</span>
           </motion.h1>
           <motion.p 

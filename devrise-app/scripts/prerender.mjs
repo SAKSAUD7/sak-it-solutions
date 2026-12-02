@@ -14,6 +14,8 @@ const vite = await createServer({ root, server: { middlewareMode: true }, appTyp
 const { services } = await vite.ssrLoadModule('/src/data/services.jsx');
 const { projects } = await vite.ssrLoadModule('/src/data/projects.js');
 const { landings, landingProcess } = await vite.ssrLoadModule('/src/data/landing.js');
+const { posts } = await vite.ssrLoadModule('/src/data/blog.js');
+const { BLOG_TITLE, BLOG_DESC } = await vite.ssrLoadModule('/src/pages/Blog.jsx');
 await vite.close();
 
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
@@ -135,6 +137,44 @@ const pages = [
         `<h2>Related services</h2>${list(l.services.map((id) => services.find((x) => x.id === id)).filter(Boolean).map((x) => link(`/services/${x.id}`, x.title)))}`,
     };
   }),
+  {
+    route: '/blog',
+    priority: '0.8',
+    title: BLOG_TITLE,
+    description: BLOG_DESC,
+    head: crumbs([['Home', '/'], ['Blog', '/blog']]),
+    body: `<h1>Guides &amp; insights</h1>${list(posts.map((p) => `${link(`/blog/${p.slug}`, p.title)} — ${esc(p.description)}`))}${contact}`,
+  },
+  ...posts.map((p) => {
+    const faqs = p.faqs.map(([q, a]) => ({ q, a }));
+    const related = p.related.map((s) => landings.find((l) => l.slug === s)).filter(Boolean);
+    return {
+      route: `/blog/${p.slug}`,
+      priority: '0.7',
+      title: `${p.title} | 360DevRise`,
+      description: p.description,
+      head:
+        jsonLd({
+          '@context': 'https://schema.org',
+          '@type': 'BlogPosting',
+          headline: p.title,
+          description: p.description,
+          datePublished: p.date,
+          dateModified: p.date,
+          mainEntityOfPage: `${SITE}/blog/${p.slug}`,
+          image: `${SITE}/images/gallery/7chats-1.png`,
+          inLanguage: 'en-IN',
+          keywords: p.keyword,
+          author: { '@type': 'Organization', name: '360DevRise', url: `${SITE}/` },
+          publisher: { '@id': `${SITE}/#business`, '@type': 'Organization', name: '360DevRise', logo: { '@type': 'ImageObject', url: `${SITE}/icon-512.png` } },
+        }) + faqLd(faqs) + crumbs([['Home', '/'], ['Blog', '/blog'], [p.title, `/blog/${p.slug}`]]),
+      body:
+        `<p>${link('/blog', 'Blog')}</p><h1>${esc(p.title)}</h1><p>By the 360DevRise team · ${p.date} · ${p.read} min read</p><p>${esc(p.description)}</p>` +
+        p.sections.map((s) => `<h2>${esc(s.h)}</h2>${(s.p || []).map((x) => `<p>${esc(x)}</p>`).join('')}${s.list ? list(s.list.map(esc)) : ''}`).join('') +
+        `<h2>Frequently asked questions</h2>${faqHtml(faqs)}${contact}` +
+        `<h2>Related services</h2>${list(related.map((l) => link(`/${l.slug}`, l.keyword)))}`,
+    };
+  }),
   ...services.map((s) => ({
     route: `/services/${s.id}`,
     priority: '0.8',
@@ -169,7 +209,7 @@ const pages = [
   })),
 ];
 
-const nav = `<p>${[['/', 'Home'], ['/services', 'Services'], ['/tools', 'Free Tools'], ['/work', 'Work'], ['/about', 'About'], ['/contact', 'Contact']].map(([h, t]) => link(h, t)).join(' · ')}</p>`;
+const nav = `<p>${[['/', 'Home'], ['/services', 'Services'], ['/tools', 'Free Tools'], ['/work', 'Work'], ['/blog', 'Blog'], ['/about', 'About'], ['/contact', 'Contact']].map(([h, t]) => link(h, t)).join(' · ')}</p>`;
 const solutions = `<h2>Solutions</h2>${list(landings.map((l) => link(`/${l.slug}`, l.keyword)))}`;
 const setAttr = (html, selector, value) => html.replace(new RegExp(`(<(?:meta|link)[^>]*${selector}[^>]*(?:content|href)=")[^"]*(")`), `$1${value}$2`);
 
@@ -199,6 +239,17 @@ for (const page of pages) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);
 }
+
+// 404 page: Vercel serves dist/404.html with a real 404 status for unknown URLs,
+// and React renders the NotFound route on top of it.
+fs.writeFileSync(
+  path.join(dist, '404.html'),
+  template
+    .replace(/<title>[^<]*<\/title>/, '<title>Page not found | 360DevRise</title>')
+    .replace(/<link rel="canonical"[^>]*>\s*/, '')
+    .replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex">')
+    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\s*/g, ''),
+);
 
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(
@@ -235,6 +286,10 @@ fs.writeFileSync(
     '## Portfolio',
     '',
     ...projects.map((p) => `- ${md('/projects/' + p.id, p.title)} (${p.category}): ${p.short}`),
+    '',
+    '## Guides',
+    '',
+    ...posts.map((p) => `- ${md('/blog/' + p.slug, p.title)}: ${p.description}`),
     '',
     '## Free tools',
     '',

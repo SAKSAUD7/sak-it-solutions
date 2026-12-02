@@ -206,7 +206,7 @@ export const ServiceDetail = () => {
             >
               <div className={`absolute inset-0 bg-gradient-to-tr ${service.color} opacity-20 mix-blend-overlay z-10 group-hover:opacity-0 transition-opacity duration-500`} />
               <img
-                src={service.mediaImage || "/images/gallery/1.png"}
+                src={service.mediaImage || "/images/gallery/service_web_dynamic.webp"}
                 alt={service.title}
                 className="w-full h-[300px] md:h-[500px] object-cover group-hover:scale-105 transition-transform duration-700"
               />
