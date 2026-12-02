@@ -11,6 +11,8 @@ import { About } from './pages/About';
 import { Work } from './pages/Work';
 import { Services } from './pages/Services';
 import { ToolsHub, ToolPage, tools } from './pages/Tools';
+import { Landing } from './pages/Landing';
+import { landings } from './data/landing';
 import { initGA, logPageView } from './lib/analytics';
 
 const Preloader = ({ onComplete }) => {
@@ -135,6 +137,7 @@ function App() {
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/tools" element={<ToolsHub />} />
                 {tools.map((t) => <Route key={t.path} path={t.path} element={<ToolPage tool={t} />} />)}
+                {landings.map((l) => <Route key={l.slug} path={`/${l.slug}`} element={<Landing page={l} />} />)}
               </Routes>
             </AnimatePresence>
           </Layout>

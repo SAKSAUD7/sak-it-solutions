@@ -13,6 +13,7 @@ const dist = path.join(root, 'dist');
 const vite = await createServer({ root, server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });
 const { services } = await vite.ssrLoadModule('/src/data/services.jsx');
 const { projects } = await vite.ssrLoadModule('/src/data/projects.js');
+const { landings, landingProcess } = await vite.ssrLoadModule('/src/data/landing.js');
 await vite.close();
 
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
@@ -24,6 +25,17 @@ const list = (items) => `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`
 const link = (href, text) => `<a href="${href}" style="color:#a5b4fc">${esc(text)}</a>`;
 const faqHtml = (faqs) => faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('');
 const jsonLd = (data) => `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
+const crumbs = (items) => jsonLd({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map(([name, route], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + route })),
+});
+const faqLd = (faqs) => jsonLd({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+});
+const provider = { '@id': `${SITE}/#business`, '@type': 'ProfessionalService', name: '360 DevRise', url: `${SITE}/`, telephone: '+917411091256' };
 const contact = `<p>Call or WhatsApp ${link('https://wa.me/917411091256', '+91 74110 91256')} for a free quote.</p>`;
 const intro = '360 DevRise is a software development and digital marketing agency in Bangalore, India. We build websites, web applications, mobile apps, AI chatbots and business platforms, and run SEO and paid advertising.';
 
@@ -37,7 +49,7 @@ const pages = [
   {
     route: '/',
     priority: '1.0',
-    body: `<h1>360 DevRise — Software Company in Bangalore</h1><p>${intro}</p>${contact}<h2>Our services</h2>${servicesByCategory}<h2>Featured work</h2>${projectList}<h2>Frequently asked questions</h2>${faqHtml(homeFaqs)}`,
+    body: `<h1>360 DevRise — Software, Website &amp; App Development Company in Bangalore</h1><p>${intro}</p>${contact}<h2>Our services</h2>${servicesByCategory}<h2>Featured work</h2>${projectList}<h2>Frequently asked questions</h2>${faqHtml(homeFaqs)}`,
   },
   {
     route: '/services',
@@ -102,10 +114,31 @@ const pages = [
     description: 'Book a free 30-minute strategy call with 360 DevRise to plan your website, app or marketing. Monday to Saturday, IST.',
     body: '<h1>Book a free strategy call</h1><p>30 minutes, Monday to Saturday, 10:00-18:00 IST. We confirm every booking on WhatsApp.</p>' + contact,
   },
+  ...landings.map((l) => {
+    const faqs = l.faqs.map(([q, a]) => ({ q, a }));
+    return {
+      route: `/${l.slug}`,
+      priority: '0.9',
+      title: l.title,
+      description: l.description,
+      head:
+        jsonLd({ '@context': 'https://schema.org', '@type': 'Service', name: l.keyword, description: l.description, url: `${SITE}/${l.slug}`, areaServed: l.slug.endsWith('india') ? 'IN' : { '@type': 'City', name: 'Bangalore' }, provider }) +
+        faqLd(faqs) +
+        crumbs([['Home', '/'], ['Services', '/services'], [l.nav, `/${l.slug}`]]),
+      body:
+        `<h1>${esc(l.keyword)}</h1>${l.intro.map((x) => `<p>${esc(x)}</p>`).join('')}${contact}` +
+        `<h2>What we deliver</h2>${list(l.offerings.map(([t, d]) => `<strong>${esc(t)}</strong> — ${esc(d)}`))}` +
+        `<h2>Why 360 DevRise</h2>${list(l.why.map(esc))}` +
+        `<h2>How we work</h2><ol>${landingProcess.map(([t, d]) => `<li><strong>${esc(t)}</strong> — ${esc(d)}</li>`).join('')}</ol>` +
+        `<h2>Related work</h2>${list(l.projects.map((id) => projects.find((p) => p.id === id)).filter(Boolean).map((p) => `${link(`/projects/${p.id}`, p.title)} — ${esc(p.short)}`))}` +
+        `<h2>Frequently asked questions</h2>${faqHtml(faqs)}` +
+        `<h2>Related services</h2>${list(l.services.map((id) => services.find((x) => x.id === id)).filter(Boolean).map((x) => link(`/services/${x.id}`, x.title)))}`,
+    };
+  }),
   ...services.map((s) => ({
     route: `/services/${s.id}`,
     priority: '0.8',
-    title: `${s.title} | 360 DevRise Bangalore`,
+    title: `${s.title} in Bangalore | 360 DevRise`,
     description: s.longDesc.slice(0, 157).trim() + '...',
     head: jsonLd({
       '@context': 'https://schema.org',
@@ -115,8 +148,8 @@ const pages = [
       description: s.longDesc,
       url: `${SITE}/services/${s.id}`,
       areaServed: 'IN',
-      provider: { '@type': 'ProfessionalService', name: '360 DevRise', url: `${SITE}/`, telephone: '+917411091256' },
-    }) + (s.faqs?.length
+      provider,
+    }) + crumbs([['Home', '/'], ['Services', '/services'], [s.title, `/services/${s.id}`]]) + (s.faqs?.length
       ? jsonLd({
           '@context': 'https://schema.org',
           '@type': 'FAQPage',
@@ -131,11 +164,13 @@ const pages = [
     title: `${p.title} | Case Study | 360 DevRise`,
     description: p.short.slice(0, 160),
     image: p.image,
+    head: crumbs([['Home', '/'], ['Work', '/work'], [p.title, `/projects/${p.id}`]]),
     body: `<p>${link('/work', 'Work')} / ${esc(p.category)}</p><h1>${esc(p.title)}</h1><p>${esc(p.short)}</p>${esc(p.description).split(/\n\s*\n/).map((x) => `<p>${x}</p>`).join('')}${p.features?.length ? `<h2>Key features</h2>${list(p.features.map(esc))}` : ''}${p.tags?.length ? `<p>Technology: ${p.tags.map(esc).join(', ')}</p>` : ''}${contact}`,
   })),
 ];
 
-const nav = `<p>${[['/', 'Home'], ['/services', 'Services'], ['/work', 'Work'], ['/about', 'About'], ['/contact', 'Contact']].map(([h, t]) => link(h, t)).join(' · ')}</p>`;
+const nav = `<p>${[['/', 'Home'], ['/services', 'Services'], ['/tools', 'Free Tools'], ['/work', 'Work'], ['/about', 'About'], ['/contact', 'Contact']].map(([h, t]) => link(h, t)).join(' · ')}</p>`;
+const solutions = `<h2>Solutions</h2>${list(landings.map((l) => link(`/${l.slug}`, l.keyword)))}`;
 const setAttr = (html, selector, value) => html.replace(new RegExp(`(<(?:meta|link)[^>]*${selector}[^>]*(?:content|href)=")[^"]*(")`), `$1${value}$2`);
 
 for (const page of pages) {
@@ -157,7 +192,7 @@ for (const page of pages) {
   if (page.route !== '/') html = html.replace(/<script type="application\/ld\+json">\s*\{[^<]*"FAQPage"[^<]*\}\s*<\/script>\s*/, '');
   html = html.replace(
     '<div id="root"></div>',
-    `<div id="root"><main style="max-width:820px;margin:0 auto;padding:110px 24px 60px;color:#d1d5db;line-height:1.7">${nav}${page.body}</main></div>`,
+    `<div id="root"><main style="max-width:820px;margin:0 auto;padding:110px 24px 60px;color:#d1d5db;line-height:1.7">${nav}${page.body}${solutions}</main></div>`,
   );
 
   const file = page.route === '/' ? path.join(dist, 'index.html') : path.join(dist, page.route, 'index.html');
@@ -173,4 +208,45 @@ fs.writeFileSync(
     .join('\n')}\n</urlset>\n`,
 );
 
-console.log(`Prerendered ${pages.length} pages and wrote sitemap.xml`);
+// llms.txt: a plain-text summary for AI answer engines (ChatGPT, Perplexity, Claude, Gemini).
+const md = (route, text) => `[${text}](${SITE}${route})`;
+fs.writeFileSync(
+  path.join(dist, 'llms.txt'),
+  [
+    '# 360 DevRise',
+    '',
+    `> ${intro} Founded by Saud and Saqeeb. Works with clients across India and abroad.`,
+    '',
+    `- Website: ${SITE}/`,
+    '- Phone / WhatsApp: +91 74110 91256',
+    '- Location: Bangalore, Karnataka, India',
+    '- Hours: Monday to Saturday, 10:00-18:00 IST',
+    '- Free strategy call: ' + SITE + '/book-a-call',
+    '',
+    '## Solutions',
+    '',
+    ...landings.map((l) => `- ${md('/' + l.slug, l.keyword)}: ${l.description}`),
+    '',
+    '## Services',
+    '',
+    ...services.map((s) => `- ${md('/services/' + s.id, s.title)}: ${s.desc}`),
+    '',
+    '## Portfolio',
+    '',
+    ...projects.map((p) => `- ${md('/projects/' + p.id, p.title)} (${p.category}): ${p.short}`),
+    '',
+    '## Free tools',
+    '',
+    `- ${md('/tools/service-finder', 'Service Finder')}: recommends services for a business in 5 questions.`,
+    `- ${md('/tools/project-estimator', 'Project Estimator')}: complexity and timeline estimate for a website or app.`,
+    `- ${md('/tools/roi-calculator', 'Marketing ROI Calculator')}: cost per lead, CAC and ROI for ads or SEO.`,
+    '',
+    '## Common questions',
+    '',
+    ...homeFaqs.map((f) => `- ${f.q} ${f.a}`),
+    '- Who owns the code? The client owns the source code and intellectual property after completion and final payment.',
+    '',
+  ].join('\n'),
+);
+
+console.log(`Prerendered ${pages.length} pages and wrote sitemap.xml and llms.txt`);

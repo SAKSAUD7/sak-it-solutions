@@ -59,21 +59,15 @@ const Hero = () => {
       </div>
 
       <div className="relative z-10 max-w-5xl mt-40 md:mt-20 pb-32 md:pb-0">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-2 text-xs font-bold uppercase tracking-[0.2em] text-white backdrop-blur-md"
-        >
-          <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" /> 360 DevRise Agency
-        </motion.div>
-        
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
           className="font-heading text-6xl sm:text-8xl md:text-9xl font-black leading-[0.9] tracking-tighter mb-8 uppercase"
         >
+          <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-2 font-sans text-[11px] font-bold uppercase leading-normal tracking-[0.18em] text-white backdrop-blur-md sm:text-xs">
+            <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" /> Web &amp; App Development · Bangalore
+          </span><br/>
           We Build <br/>
           <span className="text-white drop-shadow-2xl">Digital</span><br/> 
           <span className="text-transparent" style={{ WebkitTextStroke: '2px white' }}>Futures</span>
@@ -406,12 +400,11 @@ export const Home = () => {
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>
       <Helmet>
-        <title>360 DevRise | Software Company Bangalore | 360devrise</title>
-        <meta name="description" content="360 DevRise (360devrise) is an elite software company in Bangalore specializing in custom web applications, native mobile apps, and technical SEO. Start your digital dominance today." />
-        <meta name="keywords" content="360devrise, 360 devrise, software company bangalore, web development agency bangalore, app developers bangalore, SEO agency bangalore, react development company, 360devrise bangalore" />
+        <title>Software, Website & App Development Company in Bangalore | 360 DevRise</title>
+        <meta name="description" content="360 DevRise is a software development company in Bangalore building websites, mobile apps, CRMs and AI WhatsApp chatbots, plus SEO and Google & Meta Ads. Free quote: +91 74110 91256." />
         <link rel="canonical" href="https://www.360devrise.com/" />
-        <meta property="og:title" content="360 DevRise | Software Company Bangalore" />
-        <meta property="og:description" content="Elite software company in Bangalore specializing in custom web applications, native mobile apps, and technical SEO." />
+        <meta property="og:title" content="Software, Website & App Development Company in Bangalore | 360 DevRise" />
+        <meta property="og:description" content="360 DevRise is a software development company in Bangalore building websites, mobile apps, CRMs and AI WhatsApp chatbots, plus SEO and Google & Meta Ads. Free quote: +91 74110 91256." />
         <meta property="og:url" content="https://www.360devrise.com/" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { landings } from '../data/landing';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 import { ChevronDown, MessageCircle, MapPin, Phone, Mail, Globe, GitBranch, Menu, X } from 'lucide-react';
@@ -181,7 +182,7 @@ const MegaFooter = () => {
       <div className="absolute -top-[300px] left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/10 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-20">
           
           {/* Brand Col */}
           <div className="lg:col-span-1">
@@ -189,7 +190,7 @@ const MegaFooter = () => {
               <img src="/logo.png" alt="360 DevRise" className="h-14 object-contain mix-blend-screen" />
             </Link>
             <p className="text-gray-400 text-sm leading-relaxed mb-8">
-              360 DevRise engineers digital dominance. We build high-performance web applications, mobile platforms, and enterprise marketing solutions for visionary brands.
+              360 DevRise is a software development and digital marketing company in Bangalore. We build websites, mobile apps, CRMs and AI chatbots, and run SEO and ads that bring in leads.
             </p>
             <div className="flex items-center gap-4">
               <a href="https://github.com/SAKSAUD7" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-all"><GitBranch size={18} /></a>
@@ -210,6 +211,14 @@ const MegaFooter = () => {
             </ul>
           </div>
 
+          {/* Popular searches (internal links to keyword pages) */}
+          <div>
+            <h4 className="text-xs uppercase tracking-widest font-bold text-white mb-6">Solutions</h4>
+            <ul className="space-y-3">
+              {landings.map((l) => <li key={l.slug}><Link to={`/${l.slug}`} className="text-sm text-gray-400 hover:text-primary transition-colors">{l.nav}</Link></li>)}
+            </ul>
+          </div>
+
           {/* Company */}
           <div>
             <h4 className="text-xs uppercase tracking-widest font-bold text-white mb-6">Company</h4>
@@ -217,8 +226,7 @@ const MegaFooter = () => {
               <li><Link to="/about" className="text-sm text-gray-400 hover:text-white transition-colors">About Us</Link></li>
               <li><Link to="/work" className="text-sm text-gray-400 hover:text-white transition-colors">Our Work</Link></li>
               <li><Link to="/contact" className="text-sm text-gray-400 hover:text-white transition-colors">Contact Us</Link></li>
-              <li><Link to="#" className="text-sm text-gray-400 hover:text-white transition-colors">Careers</Link></li>
-              <li><Link to="#" className="text-sm text-gray-400 hover:text-white transition-colors">Privacy Policy</Link></li>
+              <li><Link to="/tools" className="text-sm text-gray-400 hover:text-white transition-colors">Free Tools</Link></li>
             </ul>
           </div>
 
