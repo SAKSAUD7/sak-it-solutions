@@ -16,6 +16,8 @@ import { QuoteModal } from '../components/QuoteModal';
 import { ServicesExplorer } from '../components/home/ServicesExplorer';
 import { WhyDevRise } from '../components/home/WhyDevRise';
 import { SolutionBuilder3D } from '../components/SolutionBuilder3D';
+import { IndustryExplorer } from '../components/tools/IndustryExplorer';
+import { ToolLinks } from './Tools';
 
 const Hero = () => {
   const [isQuoteOpen, setIsQuoteOpen] = useState(false);
@@ -407,10 +409,10 @@ export const Home = () => {
         <title>360 DevRise | Software Company Bangalore | 360devrise</title>
         <meta name="description" content="360 DevRise (360devrise) is an elite software company in Bangalore specializing in custom web applications, native mobile apps, and technical SEO. Start your digital dominance today." />
         <meta name="keywords" content="360devrise, 360 devrise, software company bangalore, web development agency bangalore, app developers bangalore, SEO agency bangalore, react development company, 360devrise bangalore" />
-        <link rel="canonical" href="https://360devrise.vercel.app/" />
+        <link rel="canonical" href="https://360devrise.com/" />
         <meta property="og:title" content="360 DevRise | Software Company Bangalore" />
         <meta property="og:description" content="Elite software company in Bangalore specializing in custom web applications, native mobile apps, and technical SEO." />
-        <meta property="og:url" content="https://360devrise.vercel.app/" />
+        <meta property="og:url" content="https://360devrise.com/" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="360 DevRise | Software Company Bangalore" />
@@ -419,7 +421,9 @@ export const Home = () => {
       <Hero />
       <ServicesExplorer />
       <WhyDevRise />
+      <IndustryExplorer />
       <SolutionBuilder3D />
+      <ToolLinks heading={<h2 className="mb-8 text-center font-heading text-3xl font-black uppercase sm:text-5xl">Free <span className="text-gradient">planning tools</span></h2>} />
       <CapabilitiesSection />
       <ProjectsCarousel />
       <ClientsSection />

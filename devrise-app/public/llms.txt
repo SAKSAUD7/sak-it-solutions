@@ -2,26 +2,26 @@
 
 > 360 DevRise is a software development and digital marketing agency based in Bangalore, India. It builds websites, web applications, mobile apps, AI chatbots and business platforms, and runs SEO and paid advertising for businesses.
 
-- Website: https://360devrise.vercel.app/
+- Website: https://360devrise.com/
 - Phone / WhatsApp: +91 74110 91256
 - Location: Bangalore, India
 
 ## Services
 
-- [Static Websites](https://360devrise.vercel.app/services/web-static): Beautiful, lightning-fast websites for businesses, portfolios and landing pages.
-- [Dynamic Websites & Web Apps](https://360devrise.vercel.app/services/web-dynamic): Interactive websites with logins, dashboards, bookings, and real-time features.
-- [Enterprise Web Platforms](https://360devrise.vercel.app/services/web-enterprise): Scalable, secure SaaS products built for large teams and enterprise workloads.
-- [iOS App Development](https://360devrise.vercel.app/services/app-ios): Premium iPhone & iPad apps built natively with Swift for the Apple ecosystem.
-- [Android App Development](https://360devrise.vercel.app/services/app-android): Powerful Android apps reaching billions of users across all devices.
-- [Cross-Platform Mobile Apps](https://360devrise.vercel.app/services/app-crossplatform): One app, both iPhone & Android — built with React Native or Flutter.
-- [SEO & Search Rankings](https://360devrise.vercel.app/services/marketing-seo): Get your website found on Google and rank above your competitors.
-- [Social Media Marketing](https://360devrise.vercel.app/services/marketing-social): Grow your brand on Instagram, LinkedIn, and TikTok with scroll-stopping content.
-- [Google & Meta Paid Ads](https://360devrise.vercel.app/services/marketing-ads): High-ROI ad campaigns on Google, Facebook, and Instagram that drive real sales.
-- [WhatsApp AI Chatbots](https://360devrise.vercel.app/services/ai-whatsapp): Custom-trained AI agents for 24/7 automated customer support and lead generation.
-- [Business Process Automation](https://360devrise.vercel.app/services/ai-workflow): Connect your apps and eliminate manual tasks using smart automation tools.
-- [Custom Booking Systems](https://360devrise.vercel.app/services/platform-booking): High-performance scheduling platforms for clinics, salons, and consultants.
-- [E-Commerce Stores](https://360devrise.vercel.app/services/platform-ecommerce): Fast, beautiful online stores built on Shopify, WooCommerce or custom backends.
-- [Business Dashboard & CRM](https://360devrise.vercel.app/services/platform-dashboard): Custom management tools that replace expensive off-the-shelf software.
+- [Static Websites](https://360devrise.com/services/web-static): Beautiful, lightning-fast websites for businesses, portfolios and landing pages.
+- [Dynamic Websites & Web Apps](https://360devrise.com/services/web-dynamic): Interactive websites with logins, dashboards, bookings, and real-time features.
+- [Enterprise Web Platforms](https://360devrise.com/services/web-enterprise): Scalable, secure SaaS products built for large teams and enterprise workloads.
+- [iOS App Development](https://360devrise.com/services/app-ios): Premium iPhone & iPad apps built natively with Swift for the Apple ecosystem.
+- [Android App Development](https://360devrise.com/services/app-android): Powerful Android apps reaching billions of users across all devices.
+- [Cross-Platform Mobile Apps](https://360devrise.com/services/app-crossplatform): One app, both iPhone & Android — built with React Native or Flutter.
+- [SEO & Search Rankings](https://360devrise.com/services/marketing-seo): Get your website found on Google and rank above your competitors.
+- [Social Media Marketing](https://360devrise.com/services/marketing-social): Grow your brand on Instagram, LinkedIn, and TikTok with scroll-stopping content.
+- [Google & Meta Paid Ads](https://360devrise.com/services/marketing-ads): High-ROI ad campaigns on Google, Facebook, and Instagram that drive real sales.
+- [WhatsApp AI Chatbots](https://360devrise.com/services/ai-whatsapp): Custom-trained AI agents for 24/7 automated customer support and lead generation.
+- [Business Process Automation](https://360devrise.com/services/ai-workflow): Connect your apps and eliminate manual tasks using smart automation tools.
+- [Custom Booking Systems](https://360devrise.com/services/platform-booking): High-performance scheduling platforms for clinics, salons, and consultants.
+- [E-Commerce Stores](https://360devrise.com/services/platform-ecommerce): Fast, beautiful online stores built on Shopify, WooCommerce or custom backends.
+- [Business Dashboard & CRM](https://360devrise.com/services/platform-dashboard): Custom management tools that replace expensive off-the-shelf software.
 
 ## Common questions
 
@@ -32,7 +32,7 @@
 
 ## Pages
 
-- [All services](https://360devrise.vercel.app/services)
-- [Portfolio](https://360devrise.vercel.app/work)
-- [About](https://360devrise.vercel.app/about)
-- [Contact](https://360devrise.vercel.app/contact)
+- [All services](https://360devrise.com/services)
+- [Portfolio](https://360devrise.com/work)
+- [About](https://360devrise.com/about)
+- [Contact](https://360devrise.com/contact)

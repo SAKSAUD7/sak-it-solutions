@@ -91,6 +91,7 @@ const Navbar = () => {
             </AnimatePresence>
           </div>
 
+          <Link to="/tools" className="text-xs tracking-widest uppercase font-semibold text-gray-400 hover:text-white transition-colors">Free Tools</Link>
           <Link to="/work" className="text-xs tracking-widest uppercase font-semibold text-gray-400 hover:text-white transition-colors">Work</Link>
           <Link to="/contact" className="text-xs tracking-widest uppercase font-semibold text-gray-400 hover:text-white transition-colors">Contact</Link>
         </div>
@@ -154,6 +155,7 @@ const Navbar = () => {
               </div>
             </div>
 
+            <Link to="/tools" onClick={() => setMobileMenuOpen(false)} className="text-2xl font-black font-heading uppercase tracking-widest text-white border-b border-white/10 pb-4">Free Tools</Link>
             <Link to="/work" onClick={() => setMobileMenuOpen(false)} className="text-2xl font-black font-heading uppercase tracking-widest text-white border-b border-white/10 pb-4">Work</Link>
             <Link to="/contact" onClick={() => setMobileMenuOpen(false)} className="text-2xl font-black font-heading uppercase tracking-widest text-white border-b border-white/10 pb-4">Contact</Link>
             

@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 
-const SITE = 'https://360devrise.vercel.app';
+const SITE = 'https://360devrise.com';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 
@@ -66,6 +66,41 @@ const pages = [
     title: 'Contact 360 DevRise | Get a Free Quote | Bangalore',
     description: 'Contact 360 DevRise in Bangalore for a free quote on websites, apps, SEO and automation. Call or WhatsApp +91 74110 91256.',
     body: `<h1>Contact 360 DevRise</h1>${contact}<p>Location: Bangalore, India.</p>`,
+  },
+  {
+    route: '/tools',
+    priority: '0.8',
+    title: 'Free Business Growth Tools | 360 DevRise',
+    description: 'Free tools to plan your website, app or marketing: service finder, project estimator, ROI calculator and strategy call booking.',
+    body: `<h1>Free business growth tools</h1>${list([['/tools/service-finder', 'Service Finder quiz'], ['/tools/project-estimator', 'Website & app project estimator'], ['/tools/roi-calculator', 'Marketing ROI calculator'], ['/book-a-call', 'Book a free strategy call']].map(([h, t]) => link(h, t)))}`,
+  },
+  {
+    route: '/tools/service-finder',
+    priority: '0.7',
+    title: 'Service Finder Quiz | Which Digital Service Do You Need? | 360 DevRise',
+    description: 'Answer 5 questions about your goals, business and budget and get recommended web, app, SEO or automation services with real examples.',
+    body: '<h1>Service Finder</h1><p>Answer five questions — goal, industry, needs, current situation, budget and timeline — and get recommended services with example projects.</p>' + contact,
+  },
+  {
+    route: '/tools/project-estimator',
+    priority: '0.7',
+    title: 'Website & App Project Estimator | Timeline & Scope | 360 DevRise',
+    description: 'Estimate the complexity and timeline of your website, e-commerce store, booking platform, SaaS or mobile app. Preliminary, free and instant.',
+    body: '<h1>Project Estimator</h1><p>Choose your industry, project type, pages, design, features, integrations, backend and admin needs to get a complexity rating and timeline. Business websites typically take 2-4 weeks; web and mobile apps 6-16 weeks.</p>' + contact,
+  },
+  {
+    route: '/tools/roi-calculator',
+    priority: '0.7',
+    title: 'Marketing ROI Calculator | Cost per Lead, CAC & ROI | 360 DevRise',
+    description: 'Calculate cost per lead, customer acquisition cost and ROI for Google Ads, Meta Ads, SEO or social media marketing.',
+    body: '<h1>Marketing ROI Calculator</h1><p>Formulas: customers = leads x conversion rate; revenue = customers x average customer value; cost per lead = ad budget / leads; customer acquisition cost = total spend / customers; ROI = (revenue - spend) / spend.</p>' + contact,
+  },
+  {
+    route: '/book-a-call',
+    priority: '0.8',
+    title: 'Book a Free Strategy Call | 360 DevRise Bangalore',
+    description: 'Book a free 30-minute strategy call with 360 DevRise to plan your website, app or marketing. Monday to Saturday, IST.',
+    body: '<h1>Book a free strategy call</h1><p>30 minutes, Monday to Saturday, 10:00-18:00 IST. We confirm every booking on WhatsApp.</p>' + contact,
   },
   ...services.map((s) => ({
     route: `/services/${s.id}`,
