@@ -37,7 +37,7 @@ const AnimatedLogoVideo = () => {
           style={{ translateZ: -20 }}
         >
           <img
-            loading="lazy"
+            fetchPriority="high"
             decoding="async"
             src="/images/logo_gold.webp" 
             alt="360 DevRise Gold" 

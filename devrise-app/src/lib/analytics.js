@@ -23,7 +23,7 @@ function load() {
 
 const run = (fn) => (ga ? fn(ga) : queue.push(fn));
 
-// Load on the first interaction, or 7 s after the page has loaded.
+// Load on the first interaction, or 10 s after the page has loaded.
 export const initGA = () => {
   if (typeof window === 'undefined') return;
   const events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
@@ -32,7 +32,7 @@ export const initGA = () => {
     load();
   };
   events.forEach((e) => window.addEventListener(e, start, { once: true, passive: true }));
-  const later = () => setTimeout(start, 7000);
+  const later = () => setTimeout(start, 10000);
   if (document.readyState === 'complete') later();
   else window.addEventListener('load', later, { once: true });
 };

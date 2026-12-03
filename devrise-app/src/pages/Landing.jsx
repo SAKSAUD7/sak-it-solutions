@@ -145,3 +145,6 @@ export const Landing = ({ page }) => {
     </motion.div>
   );
 };
+
+// Looks the page up by slug, so the full landing content loads with this chunk.
+export const LandingRoute = ({ slug }) => <Landing page={landings.find((l) => l.slug === slug)} />;

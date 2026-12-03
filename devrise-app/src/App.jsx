@@ -3,12 +3,10 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, LazyMotion, domAnimation } from 'framer-motion';
 
 import { Layout } from './components/Layout';
-import { ToolsHub, ToolPage } from './pages/Tools';
 import { tools } from './pages/toolList';
-import { landings } from './data/landing';
-import { posts } from './data/blog';
+import { landingIndex } from './data/landingIndex';
 
-import { Home, ServiceDetail, ProjectDetail, Contact, About, Work, Services, Landing, BlogIndex, BlogPost, NotFound } from './routes';
+import { Home, ServiceDetail, ProjectDetail, Contact, About, Work, Services, LandingRoute, BlogIndex, BlogPostRoute, NotFound, ToolsHub, ToolPage } from './routes';
 import { initGA, logPageView } from './lib/analytics';
 
 // ScrollToTop component to ensure new routes start at the top
@@ -48,9 +46,9 @@ function App() {
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/tools" element={<ToolsHub />} />
                 {tools.map((t) => <Route key={t.path} path={t.path} element={<ToolPage tool={t} />} />)}
-                {landings.map((l) => <Route key={l.slug} path={`/${l.slug}`} element={<Landing page={l} />} />)}
+                {landingIndex.map((l) => <Route key={l.slug} path={`/${l.slug}`} element={<LandingRoute slug={l.slug} />} />)}
                 <Route path="/blog" element={<BlogIndex />} />
-                {posts.map((p) => <Route key={p.slug} path={`/blog/${p.slug}`} element={<BlogPost post={p} />} />)}
+                <Route path="/blog/:slug" element={<BlogPostRoute />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
               </Suspense>

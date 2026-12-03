@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { m as motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
@@ -28,7 +29,7 @@ const Page = ({ title, description, path, children }) => (
 
 export const ToolPage = ({ tool }) => (
   <Page title={tool.title} description={tool.desc} path={tool.path}>
-    <tool.Component />
+    <Suspense fallback={<div className="min-h-[60vh]" />}><tool.Component /></Suspense>
     <ToolLinks exclude={tool.path} />
   </Page>
 );

@@ -1,6 +1,6 @@
 import { m as motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { ArrowUpRight, Check, ChevronDown, MessageCircle } from 'lucide-react';
 
 import { posts } from '../data/blog';
@@ -123,3 +123,10 @@ export const NotFound = () => (
     </div>
   </div>
 );
+
+// /blog/:slug: posts load with this chunk, not the main bundle.
+export const BlogPostRoute = () => {
+  const { slug } = useParams();
+  const post = posts.find((p) => p.slug === slug);
+  return post ? <BlogPost post={post} /> : <NotFound />;
+};

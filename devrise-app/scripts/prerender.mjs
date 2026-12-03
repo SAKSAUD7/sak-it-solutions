@@ -17,6 +17,11 @@ const { services } = await vite.ssrLoadModule('/src/data/services.jsx');
 const { projects } = await vite.ssrLoadModule('/src/data/projects.js');
 const { landings, landingProcess } = await vite.ssrLoadModule('/src/data/landing.js');
 const { posts } = await vite.ssrLoadModule('/src/data/blog.js');
+const { landingIndex } = await vite.ssrLoadModule('/src/data/landingIndex.js');
+// The router/footer use the small index; make sure it matches the full content.
+if (JSON.stringify(landingIndex.map((l) => [l.slug, l.nav])) !== JSON.stringify(landings.map((l) => [l.slug, l.nav]))) {
+  throw new Error('src/data/landingIndex.js does not match src/data/landing.js (slug/nav)');
+}
 const { BLOG_TITLE, BLOG_DESC } = await vite.ssrLoadModule('/src/pages/Blog.jsx');
 // The home hero is rendered from the same component React uses, so the first
 // paint is the real hero (no swap when React takes over; LCP = first paint).
@@ -82,6 +87,8 @@ const pages = [
   {
     route: '/about',
     priority: '0.7',
+    // The large logo is this page's LCP image: start downloading it right away.
+    head: '<link rel="preload" as="image" href="/images/logo_gold.webp" fetchpriority="high">',
     title: 'About 360DevRise | Software Company in Frazer Town, Bangalore',
     description: '360 DevRise is a Bangalore software and digital marketing agency founded by Saud and Saqeeb, building websites, apps and automation for businesses.',
     body: `<h1>About 360 DevRise</h1><p>${intro}</p><p>Founded by Saud and Saqeeb. Design, engineering, marketing and automation in one team.</p>${contact}`,
@@ -234,6 +241,7 @@ function chunkFor(route) {
   if (route === '/contact') return chunkFile('Contact');
   if (route === '/blog' || route.startsWith('/blog/')) return chunkFile('Blog');
   if (landingRoutes.has(route)) return chunkFile('Landing');
+  if (route === '/tools' || route.startsWith('/tools/') || route === '/book-a-call') return chunkFile('Tools');
   return null;
 }
 

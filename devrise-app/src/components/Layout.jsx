@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { landings } from '../data/landing';
+import { landingIndex } from '../data/landingIndex';
 import { m as motion, AnimatePresence } from 'framer-motion';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 import { ChevronDown, MessageCircle, MapPin, Mail, Globe, GitBranch, Menu, X } from 'lucide-react';
@@ -214,7 +214,7 @@ const MegaFooter = () => {
           <div>
             <h2 className="text-xs uppercase tracking-widest font-bold text-white mb-6">Solutions</h2>
             <ul className="space-y-3">
-              {landings.map((l) => <li key={l.slug}><Link to={`/${l.slug}`} className="text-sm text-gray-400 hover:text-primary transition-colors">{l.nav}</Link></li>)}
+              {landingIndex.map((l) => <li key={l.slug}><Link to={`/${l.slug}`} className="text-sm text-gray-400 hover:text-primary transition-colors">{l.nav}</Link></li>)}
             </ul>
           </div>
 
