@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m as motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, ExternalLink, X, ChevronLeft, ChevronRight, CheckCircle2, Code2, Database, Globe, Layers, GitBranch } from 'lucide-react';
 import { projects } from '../data/projects';
 import { MagneticButton } from '../components/ui/MagneticButton';
@@ -89,7 +89,7 @@ export const ProjectDetail = () => {
 
   return (
     <motion.div
-      initial={{ opacity: 0 }}
+      initial={false}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.4 }}
@@ -393,7 +393,7 @@ const RelatedProjects = ({ currentId, category }) => {
             >
               <div className="h-48 overflow-hidden relative">
                 {p.image ? (
-                  <img loading="lazy" decoding="async" src={p.image} alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <img loading="lazy" decoding="async" width="800" height="450" src={p.image} alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center text-6xl bg-gradient-to-br from-[#0f0f1a] to-[#1a1a2e]">{p.emoji}</div>
                 )}

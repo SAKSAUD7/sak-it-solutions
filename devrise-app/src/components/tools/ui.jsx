@@ -54,12 +54,13 @@ export const ContactForm = ({ cta = 'Send on WhatsApp', note, extra = [], onSubm
   );
 };
 
+// The page title on each tool page, so it is the h1.
 export const ToolHeader = ({ eyebrow, title, accent, children }) => (
   <div className="mb-10 text-center md:mb-14">
     <div className="mb-4 inline-block rounded-full border border-primary/30 bg-primary/10 px-4 py-1 text-xs font-bold uppercase tracking-wider text-primary">{eyebrow}</div>
-    <h2 className="font-heading text-4xl font-black uppercase tracking-tight sm:text-6xl">
+    <h1 className="font-heading text-4xl font-black uppercase tracking-tight sm:text-6xl">
       {title} <span className="text-gradient">{accent}</span>
-    </h2>
+    </h1>
     {children && <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-gray-400">{children}</p>}
   </div>
 );

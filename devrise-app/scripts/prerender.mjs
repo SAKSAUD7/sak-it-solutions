@@ -5,6 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 
 const SITE = 'https://www.360devrise.com';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -16,9 +18,18 @@ const { projects } = await vite.ssrLoadModule('/src/data/projects.js');
 const { landings, landingProcess } = await vite.ssrLoadModule('/src/data/landing.js');
 const { posts } = await vite.ssrLoadModule('/src/data/blog.js');
 const { BLOG_TITLE, BLOG_DESC } = await vite.ssrLoadModule('/src/pages/Blog.jsx');
+// The home hero is rendered from the same component React uses, so the first
+// paint is the real hero (no swap when React takes over; LCP = first paint).
+const { HeroStatic } = await vite.ssrLoadModule('/src/components/hero/HeroClassic.jsx');
+const heroHtml = renderToStaticMarkup(createElement(HeroStatic));
 await vite.close();
 
-const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+// Inline the stylesheet: it is small once compressed (~15 KB) and removes a
+// render-blocking request before the first paint.
+const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8').replace(
+  /<link rel="stylesheet"[^>]*href="\/assets\/([^"]+\.css)"[^>]*>/,
+  (tag, file) => `<style>${fs.readFileSync(path.join(dist, 'assets', file), 'utf8').replace(/<\/style/gi, '<\/style')}</style>`,
+);
 const homeFaqs = JSON.parse(template.match(/<script type="application\/ld\+json">\s*(\{[^<]*"FAQPage"[^<]*\})\s*<\/script>/)[1])
   .mainEntity.map((q) => ({ q: q.name, a: q.acceptedAnswer.text }));
 
@@ -51,7 +62,8 @@ const pages = [
   {
     route: '/',
     priority: '1.0',
-    body: `<h1>360DevRise — Software, Website &amp; App Development Company in Bangalore</h1><p>${intro}</p>${contact}<h2>Our services</h2>${servicesByCategory}<h2>Featured work</h2>${projectList}<h2>Frequently asked questions</h2>${faqHtml(homeFaqs)}`,
+    top: heroHtml,
+    body: `<h2>360DevRise — Software, Website &amp; App Development Company in Bangalore</h2><p>${intro}</p>${contact}<h2>Our services</h2>${servicesByCategory}<h2>Featured work</h2>${projectList}<h2>Frequently asked questions</h2>${faqHtml(homeFaqs)}`,
   },
   {
     route: '/services',
@@ -209,6 +221,22 @@ const pages = [
   })),
 ];
 
+const assetFiles = fs.readdirSync(path.join(dist, 'assets'));
+const chunkFile = (name) => assetFiles.find((f) => f.startsWith(`${name}-`) && f.endsWith(".js"));
+const landingRoutes = new Set(landings.map((l) => `/${l.slug}`));
+function chunkFor(route) {
+  if (route === '/') return chunkFile('Home');
+  if (route === '/services') return chunkFile('Services');
+  if (route.startsWith('/services/')) return chunkFile('ServiceDetail');
+  if (route.startsWith('/projects/')) return chunkFile('ProjectDetail');
+  if (route === '/about') return chunkFile('About');
+  if (route === '/work') return chunkFile('Work');
+  if (route === '/contact') return chunkFile('Contact');
+  if (route === '/blog' || route.startsWith('/blog/')) return chunkFile('Blog');
+  if (landingRoutes.has(route)) return chunkFile('Landing');
+  return null;
+}
+
 const nav = `<p>${[['/', 'Home'], ['/services', 'Services'], ['/tools', 'Free Tools'], ['/work', 'Work'], ['/blog', 'Blog'], ['/about', 'About'], ['/contact', 'Contact']].map(([h, t]) => link(h, t)).join(' · ')}</p>`;
 const solutions = `<h2>Solutions</h2>${list(landings.map((l) => link(`/${l.slug}`, l.keyword)))}`;
 const setAttr = (html, selector, value) => html.replace(new RegExp(`(<(?:meta|link)[^>]*${selector}[^>]*(?:content|href)=")[^"]*(")`), `$1${value}$2`);
@@ -232,8 +260,12 @@ for (const page of pages) {
   if (page.route !== '/') html = html.replace(/<script type="application\/ld\+json">\s*\{[^<]*"FAQPage"[^<]*\}\s*<\/script>\s*/, '');
   html = html.replace(
     '<div id="root"></div>',
-    `<div id="root"><main style="max-width:820px;margin:0 auto;padding:110px 24px 60px;color:#d1d5db;line-height:1.7">${nav}${page.body}${solutions}</main></div>`,
+    `<div id="root">${page.top || ''}<main style="max-width:820px;margin:0 auto;padding:${page.top ? 60 : 110}px 24px 60px;color:#d1d5db;line-height:1.7">${nav}${page.body}${solutions}</main></div>`,
   );
+  // Start downloading this page's code in parallel with the main bundle.
+  const chunk = chunkFor(page.route);
+  if (chunk) html = html.replace('</head>', `  <link rel="modulepreload" crossorigin href="/assets/${chunk}">
+  </head>`);
 
   const file = page.route === '/' ? path.join(dist, 'index.html') : path.join(dist, page.route, 'index.html');
   fs.mkdirSync(path.dirname(file), { recursive: true });

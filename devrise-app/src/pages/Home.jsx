@@ -1,32 +1,32 @@
-import { useState, useRef, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { useState, useRef, useCallback, lazy } from 'react';
+import { m as motion, AnimatePresence } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { Plus, Minus } from 'lucide-react';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay, EffectCoverflow, Pagination } from 'swiper/modules';
-import 'swiper/css';
-import 'swiper/css/effect-coverflow';
-import 'swiper/css/pagination';
-import { HoverTilt as Tilt } from '../components/ui/HoverTilt';
 
-import { projects } from '../data/projects';
-import { HowItWorks } from '../components/HowItWorks';
 import { QuoteModal } from '../components/QuoteModal';
-import { ServicesExplorer } from '../components/home/ServicesExplorer';
-import { WhyDevRise } from '../components/home/WhyDevRise';
-import { SolutionBuilder3D } from '../components/SolutionBuilder3D';
-import { IndustryExplorer } from '../components/tools/IndustryExplorer';
 import { ToolLinks } from './Tools';
 import { Hero3D } from '../components/hero3d/Hero3D';
-import { supportsWebGL } from '../components/hero3d/support';
+import { shouldUse3D } from '../components/hero3d/support';
+import { HeroBackdrop, HeroBadgeContent, HeroLines, HeroMarquee } from '../components/hero/HeroClassic';
+import { HERO_BADGE_CLASS, HERO_CONTENT_CLASS, HERO_CTA_CLASS, HERO_H1_CLASS, HERO_SECTION_CLASS, HERO_SUBTITLE, HERO_SUBTITLE_CLASS } from '../components/hero/heroClasses';
 import { HeroErrorBoundary } from '../components/hero3d/HeroErrorBoundary';
+import { LazySection } from '../components/LazySection';
+
+// Sections below the hero load their code and render only when scrolled near.
+const named = (load, name) => lazy(() => load().then((m) => ({ default: m[name] })));
+const ServicesExplorer = named(() => import('../components/home/ServicesExplorer'), 'ServicesExplorer');
+const WhyDevRise = named(() => import('../components/home/WhyDevRise'), 'WhyDevRise');
+const IndustryExplorer = named(() => import('../components/tools/IndustryExplorer'), 'IndustryExplorer');
+const SolutionBuilder3D = named(() => import('../components/SolutionBuilder3D'), 'SolutionBuilder3D');
+const HowItWorks = named(() => import('../components/HowItWorks'), 'HowItWorks');
+const ProjectsCarousel = named(() => import('../components/home/ProjectsCarousel'), 'ProjectsCarousel');
 
 const Hero = () => {
   const [isQuoteOpen, setIsQuoteOpen] = useState(false);
   const sectionRef = useRef(null);
-  // '3d' while the WebGL hero is running; 'fallback' is the classic hero.
-  const [mode, setMode] = useState(() => (supportsWebGL() ? '3d' : 'fallback'));
+  // '3d' runs the WebGL hero (desktop-class devices); 'fallback' is the classic hero,
+  // which is identical to the prerendered HTML so the first paint is the final hero.
+  const [mode, setMode] = useState(() => (shouldUse3D() ? '3d' : 'fallback'));
   // Reduced motion has no intro: show the content at once. The HTML headline stays
   // visible until the 3D frame is ready (the 3D letters sit exactly on top of it).
   const [reducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -37,106 +37,44 @@ const Hero = () => {
   const onReady = useCallback(() => setEngineReady(true), []);
   const useFallback = useCallback(() => { setMode('fallback'); setRevealed(true); }, []);
   const reveal = useCallback(() => setRevealed(true), []);
-  const delays = is3d ? [0, 0.15, 0.3] : [0.2, 0.4, 0.6];
-  const fadeUp = (i) => ({
-    initial: { opacity: 0, y: 30 },
-    animate: revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 },
-    transition: { duration: 0.8, delay: delays[i], ease: 'easeOut' },
-  });
+  // Only the 3D intro animates the copy in; the classic hero renders it in place.
+  const fadeUp = (i) => (is3d
+    ? {
+      initial: { opacity: 0, y: 30 },
+      animate: revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 },
+      transition: { duration: 0.8, delay: [0, 0.15, 0.3][i], ease: 'easeOut' },
+    }
+    : { initial: false });
 
   return (
-    <section ref={sectionRef} className={`relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-6 pt-20 text-center ${is3d ? `bg-[#04030c]${hideHtmlHeadline ? ' hero3d-active' : ''}` : 'hero-fallback'}`}>
+    <section ref={sectionRef} className={`${HERO_SECTION_CLASS} ${is3d ? `bg-[#04030c]${hideHtmlHeadline ? ' hero3d-active' : ''}` : 'hero-fallback'}`}>
       {is3d ? (
         <HeroErrorBoundary onError={useFallback}>
           <Hero3D sectionRef={sectionRef} onReveal={reveal} onFallback={useFallback} onReady={onReady} />
         </HeroErrorBoundary>
       ) : (
-        <>
-          {/* Animated Aurora Background (classic hero) */}
-          <div className="absolute inset-0 z-0 bg-[#030305] overflow-hidden">
-            <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:50px_50px]" />
-            <motion.div
-              animate={{ scale: [1, 1.2, 1], x: [0, 40, 0], y: [0, -30, 0] }}
-              transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute top-[-10%] left-[-10%] w-[800px] h-[800px] rounded-full bg-[radial-gradient(circle,rgba(66,56,255,0.4),transparent_70%)] blur-[100px]"
-            />
-            <motion.div
-              animate={{ scale: [1, 1.15, 1], x: [0, -50, 0], y: [0, 40, 0] }}
-              transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut', delay: 3 }}
-              className="absolute bottom-[-20%] right-[-10%] w-[900px] h-[900px] rounded-full bg-[radial-gradient(circle,rgba(0,150,255,0.3),transparent_70%)] blur-[120px]"
-            />
-            <motion.div
-              animate={{ scale: [1, 1.1, 1], x: [0, 30, 0] }}
-              transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 6 }}
-              className="absolute top-[30%] left-[40%] w-[600px] h-[600px] rounded-full bg-[radial-gradient(circle,rgba(108,99,255,0.2),transparent_70%)] blur-[100px]"
-            />
-          </div>
-
-          {/* Massive Background Stroke Text */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full text-center pointer-events-none z-0 overflow-hidden">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1.5, ease: 'easeOut' }}
-              className="text-[18vw] font-black tracking-tighter leading-none select-none"
-              style={{ WebkitTextStroke: '1px rgba(255,255,255,0.05)', color: 'transparent' }}
-            >
-              360
-            </motion.div>
-          </div>
-        </>
+        <HeroBackdrop />
       )}
 
       {/* Content: pointer events pass through to the 3D canvas except on real controls */}
-      <div className="pointer-events-none relative z-10 max-w-5xl mt-40 md:mt-20 pb-32 md:pb-0">
+      <div className={HERO_CONTENT_CLASS}>
         {/* Static h1: the 3D letters are measured from these line boxes */}
-        <h1 className="font-heading text-6xl sm:text-8xl md:text-9xl font-black leading-[0.9] tracking-tighter mb-8 uppercase">
-          <motion.span {...fadeUp(0)} className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-2 font-sans text-[11px] font-bold uppercase leading-normal tracking-[0.18em] text-white backdrop-blur-md sm:text-xs">
-            <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" /> Web &amp; App Development · Bangalore
-          </motion.span>
-          <span data-hero-line="0" className="block">We Build</span>
-          <span data-hero-line="1" className="block text-white drop-shadow-2xl">Digital</span>
-          <span data-hero-line="2" className="block text-transparent" style={{ WebkitTextStroke: '2px white' }}>Futures</span>
+        <h1 className={HERO_H1_CLASS}>
+          <motion.span {...fadeUp(0)} className={HERO_BADGE_CLASS}><HeroBadgeContent /></motion.span>
+          <HeroLines />
         </h1>
 
-        <motion.p {...fadeUp(1)} className="mx-auto mb-12 max-w-xl text-lg md:text-xl text-gray-400 font-light leading-relaxed">
-          360 DevRise transforms ideas into high-performance digital products. Web development, UI/UX, and marketing for visionary brands.
-        </motion.p>
+        <motion.p {...fadeUp(1)} className={HERO_SUBTITLE_CLASS}>{HERO_SUBTITLE}</motion.p>
 
         <motion.div {...fadeUp(2)} className="flex flex-wrap items-center justify-center gap-6">
-          <button onClick={() => setIsQuoteOpen(true)} className="pointer-events-auto group relative rounded-full bg-white text-black px-10 py-5 font-bold uppercase tracking-widest text-sm transition-all hover:scale-105 hover:bg-gray-200 overflow-hidden cursor-pointer">
+          <button onClick={() => setIsQuoteOpen(true)} className={HERO_CTA_CLASS}>
             <span className="relative z-10">Start a Project</span>
           </button>
         </motion.div>
       </div>
-      
+
       <QuoteModal isOpen={isQuoteOpen} onClose={() => setIsQuoteOpen(false)} />
-      
-      {/* Marquee Banner at bottom of hero */}
-      <div className="absolute bottom-0 z-10 w-full overflow-hidden border-y border-white/10 bg-black/50 backdrop-blur-md py-4">
-        <motion.div 
-          animate={{ x: ["0%", "-50%"] }}
-          transition={{ repeat: Infinity, ease: "linear", duration: 20 }}
-          className="flex whitespace-nowrap gap-10 text-2xl font-black uppercase tracking-widest text-transparent"
-          style={{ WebkitTextStroke: '1px rgba(255,255,255,0.5)' }}
-        >
-          <span>360 DEVRISE</span>
-          <span className="text-white">•</span>
-          <span>ENTERPRISE WEB</span>
-          <span className="text-white">•</span>
-          <span>NATIVE APPS</span>
-          <span className="text-white">•</span>
-          <span>SEO & MARKETING</span>
-          <span className="text-white">•</span>
-          <span>360 DEVRISE</span>
-          <span className="text-white">•</span>
-          <span>ENTERPRISE WEB</span>
-          <span className="text-white">•</span>
-          <span>NATIVE APPS</span>
-          <span className="text-white">•</span>
-          <span>SEO & MARKETING</span>
-        </motion.div>
-      </div>
+      <HeroMarquee />
     </section>
   );
 };
@@ -192,10 +130,7 @@ const CapabilitiesSection = () => {
               }`}
             >
               {activeTag === tag.name && (
-                <motion.span 
-                  layoutId="activeTagIndicator"
-                  className="w-2 h-2 rounded-full bg-gradient-to-r from-blue-400 to-indigo-500 shadow-[0_0_10px_rgba(59,130,246,0.8)]" 
-                />
+                <span className="w-2 h-2 rounded-full bg-gradient-to-r from-blue-400 to-indigo-500 shadow-[0_0_10px_rgba(59,130,246,0.8)]" />
               )}
               <span className="relative z-10">{tag.name}</span>
               
@@ -229,86 +164,6 @@ const CapabilitiesSection = () => {
             </motion.div>
           </AnimatePresence>
         </div>
-      </div>
-    </section>
-  );
-};
-
-const ProjectsCarousel = () => {
-  return (
-    <section id="work" className="relative py-16 md:py-32 overflow-hidden scroll-mt-24" style={{ background: 'linear-gradient(180deg, #06060f 0%, #080d1a 50%, #06060f 100%)' }}>
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(59,130,246,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(59,130,246,0.03)_1px,transparent_1px)] bg-[size:40px_40px]" />
-      {/* Big blue orb center */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] bg-blue-600/8 rounded-full blur-[120px] pointer-events-none" />
-      
-      <div className="mx-auto max-w-7xl px-6 mb-16 relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-8">
-        <div>
-          <div className="mb-4 inline-block rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-1 text-xs font-bold uppercase tracking-wider text-blue-400">
-            Our Portfolio
-          </div>
-          <h2 className="font-heading text-4xl sm:text-6xl font-black">Featured <span className="text-gradient">Work</span></h2>
-        </div>
-      </div>
-      
-      <div className="relative z-10 pb-20">
-        <Swiper
-          effect={'coverflow'}
-          grabCursor={true}
-          centeredSlides={true}
-          slidesPerView={'auto'}
-          coverflowEffect={{
-            rotate: 20,
-            stretch: 0,
-            depth: 300,
-            modifier: 1,
-            slideShadows: true,
-          }}
-          autoplay={{
-            delay: 3000,
-            disableOnInteraction: false,
-          }}
-          pagination={{ clickable: true }}
-          modules={[EffectCoverflow, Autoplay, Pagination]}
-          className="w-full"
-        >
-          {projects.map((project, i) => (
-            <SwiperSlide key={i} className="max-w-md w-[85vw] sm:w-[500px]">
-              <Tilt
-                tiltMaxAngleX={10}
-                tiltMaxAngleY={10}
-                perspective={1000}
-                scale={1.02}
-                transitionSpeed={1000}
-                gyroscope={true}
-              >
-                <Link to={`/projects/${project.id}`} className="block group rounded-3xl border border-white/10 bg-background overflow-hidden relative shadow-2xl hover:border-blue-500/30 hover:shadow-blue-500/10 transition-all">
-                  <div className="h-64 sm:h-80 w-full overflow-hidden relative">
-                    {project.image ? (
-                      <img loading="lazy" decoding="async" src={project.image} alt={project.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-8xl bg-gradient-to-br from-[#0f0f1a] to-[#1a1a2e]">{project.emoji}</div>
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
-                    <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6">
-                      <div className="mb-1 sm:mb-2 text-[10px] sm:text-xs font-bold uppercase tracking-widest text-blue-400">{project.category}</div>
-                      <h3 className="text-xl sm:text-2xl font-bold font-heading text-white uppercase leading-tight">{project.title}</h3>
-                    </div>
-                  </div>
-                  <div className="p-4 sm:p-6 bg-[#0a0a12] border-t border-white/5">
-                    <p className="mb-4 sm:mb-6 text-xs sm:text-sm text-gray-400 leading-relaxed line-clamp-3">{project.short}</p>
-                    <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                      {project.tags.slice(0, 3).map((tag, j) => (
-                        <span key={j} className="rounded-full bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 sm:px-3 sm:py-1 text-[9px] sm:text-xs font-medium text-blue-300 uppercase tracking-widest leading-none flex items-center justify-center">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </Link>
-              </Tilt>
-            </SwiperSlide>
-          ))}
-        </Swiper>
       </div>
     </section>
   );
@@ -414,7 +269,7 @@ const FAQSection = () => {
 
 export const Home = () => {
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>
+    <motion.div initial={false} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>
       <Helmet>
         <title>360DevRise | Software, Website & App Development Company in Bangalore</title>
         <meta name="description" content="360 DevRise is a software development company in Bangalore building websites, mobile apps, CRMs and AI WhatsApp chatbots, plus SEO and Google & Meta Ads. Free quote: +91 74110 91256." />
@@ -430,17 +285,17 @@ export const Home = () => {
       <Hero />
       {/* Below the fold: the browser skips layout/paint until these scroll near. */}
       <div className="cv-sections">
-      <ServicesExplorer />
-      <WhyDevRise />
-      <IndustryExplorer />
-      <SolutionBuilder3D />
-      <ToolLinks heading={<h2 className="mb-8 text-center font-heading text-3xl font-black uppercase sm:text-5xl">Free <span className="text-gradient">planning tools</span></h2>} />
-      <CapabilitiesSection />
-      <ProjectsCarousel />
-      <ClientsSection />
-      <HowItWorks />
-      <ProcessSection />
-      <FAQSection />
+      <LazySection><ServicesExplorer /></LazySection>
+      <LazySection><WhyDevRise /></LazySection>
+      <LazySection><IndustryExplorer /></LazySection>
+      <LazySection><SolutionBuilder3D /></LazySection>
+      <LazySection><ToolLinks heading={<h2 className="mb-8 text-center font-heading text-3xl font-black uppercase sm:text-5xl">Free <span className="text-gradient">planning tools</span></h2>} /></LazySection>
+      <LazySection><CapabilitiesSection /></LazySection>
+      <LazySection><ProjectsCarousel /></LazySection>
+      <LazySection><ClientsSection /></LazySection>
+      <LazySection><HowItWorks /></LazySection>
+      <LazySection><ProcessSection /></LazySection>
+      <LazySection><FAQSection /></LazySection>
       </div>
     </motion.div>
   );

@@ -1,6 +1,12 @@
 @import "tailwindcss";
 @config "../tailwind.config.js";
 
+/* Slightly lighter dark greys so small text passes WCAG contrast on the near-black background. */
+@theme {
+  --color-gray-500: #8d95a3;
+  --color-gray-600: #737b89;
+}
+
 @layer base {
   body {
     @apply bg-background text-gray-200 antialiased overflow-x-hidden;
@@ -67,12 +73,18 @@
   color: transparent !important;
   -webkit-text-stroke: 0 !important;
 }
-.hero-fallback [data-hero-line] {
-  animation: hero-line-in 0.8s ease-out 0.2s both;
-}
-@keyframes hero-line-in {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: none; }
+/* Classic hero motion runs in CSS (compositor), not JavaScript, so it costs
+   nothing on the main thread and works in the prerendered HTML too. */
+@keyframes hero-blob-1 { 50% { transform: translate(40px, -30px) scale(1.2); } }
+@keyframes hero-blob-2 { 50% { transform: translate(-50px, 40px) scale(1.15); } }
+@keyframes hero-blob-3 { 50% { transform: translate(30px, 0) scale(1.1); } }
+@keyframes hero-marquee { to { transform: translateX(-50%); } }
+.hero-blob-1 { animation: hero-blob-1 12s ease-in-out infinite; }
+.hero-blob-2 { animation: hero-blob-2 15s ease-in-out 3s infinite; }
+.hero-blob-3 { animation: hero-blob-3 10s ease-in-out 6s infinite; }
+.hero-marquee { animation: hero-marquee 20s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-blob-1, .hero-blob-2, .hero-blob-3, .hero-marquee { animation: none; }
 }
 
 /* Home sections below the hero: skip layout and paint until they near the

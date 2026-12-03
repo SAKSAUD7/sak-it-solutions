@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { landings } from '../data/landing';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m as motion, AnimatePresence } from 'framer-motion';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 import { ChevronDown, MessageCircle, MapPin, Mail, Globe, GitBranch, Menu, X } from 'lucide-react';
 import { CustomCursor } from './ui/CustomCursor';
@@ -32,15 +32,12 @@ const Navbar = () => {
     <>
     <div className="flex justify-center w-full fixed top-6 z-50 px-4 md:px-6 pointer-events-none">
       <motion.nav
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ delay: 0.5, duration: 0.8 }}
         className={`pointer-events-auto flex items-center justify-between px-6 py-3 rounded-full transition-all duration-300 relative ${
           scrolled ? "bg-[#0a0a0a]/90 backdrop-blur-xl border border-white/10 shadow-2xl w-full max-w-6xl" : "bg-transparent w-full max-w-7xl"
         }`}
       >
         <Link to="/" className="flex items-center gap-2">
-          <img src="/logo.webp" alt="360 DevRise" className="h-10 md:h-12 object-contain mix-blend-screen drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]" />
+          <img src="/logo.webp" alt="360 DevRise" width="480" height="262" className="w-auto h-10 md:h-12 object-contain mix-blend-screen drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]" />
         </Link>
         
         {/* Desktop Links */}
@@ -69,7 +66,7 @@ const Navbar = () => {
                 >
                   {categories.map(cat => (
                     <div key={cat}>
-                      <h4 className="text-[10px] uppercase tracking-widest font-bold text-primary mb-3">{cat}</h4>
+                      <p className="text-[10px] uppercase tracking-widest font-bold text-primary mb-3">{cat}</p>
                       <ul className="space-y-2">
                         {services.filter(s => s.category === cat).map(service => (
                           <li key={service.id}>
@@ -102,6 +99,7 @@ const Navbar = () => {
           
           {/* Mobile Menu Toggle */}
           <button 
+            aria-label="Open menu"
             className="lg:hidden w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white border border-white/10"
             onClick={() => setMobileMenuOpen(true)}
           >
@@ -122,9 +120,10 @@ const Navbar = () => {
         >
           <div className="flex items-center justify-between mb-12">
             <Link to="/" onClick={() => setMobileMenuOpen(false)}>
-              <img src="/logo.webp" alt="360 DevRise" loading="lazy" decoding="async" className="h-10 object-contain mix-blend-screen" />
+              <img src="/logo.webp" alt="360 DevRise" width="480" height="262" loading="lazy" decoding="async" className="w-auto h-10 object-contain mix-blend-screen" />
             </Link>
             <button 
+              aria-label="Close menu"
               className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white border border-white/10"
               onClick={() => setMobileMenuOpen(false)}
             >
@@ -187,21 +186,21 @@ const MegaFooter = () => {
           {/* Brand Col */}
           <div className="lg:col-span-1">
             <Link to="/" className="inline-block mb-6">
-              <img src="/logo.webp" alt="360 DevRise" loading="lazy" decoding="async" className="h-14 object-contain mix-blend-screen" />
+              <img src="/logo.webp" alt="360 DevRise" width="480" height="262" loading="lazy" decoding="async" className="w-auto h-14 object-contain mix-blend-screen" />
             </Link>
             <p className="text-gray-400 text-sm leading-relaxed mb-8">
               360 DevRise is a software development and digital marketing company in Bangalore. We build websites, mobile apps, CRMs and AI chatbots, and run SEO and ads that bring in leads.
             </p>
             <div className="flex items-center gap-4">
-              <a href="https://github.com/SAKSAUD7" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-all"><GitBranch size={18} /></a>
-              <a href="https://linkedin.com/in/saud-ali-khan-35b366191" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-all"><Globe size={18} /></a>
+              <a href="https://github.com/SAKSAUD7" target="_blank" rel="noreferrer" aria-label="360DevRise on GitHub" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-all"><GitBranch size={18} /></a>
+              <a href="https://linkedin.com/in/saud-ali-khan-35b366191" target="_blank" rel="noreferrer" aria-label="Founder Saud on LinkedIn" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-all"><Globe size={18} /></a>
               <a href="https://www.instagram.com/360devrise/" target="_blank" rel="noreferrer" aria-label="360DevRise on Instagram" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-all"><MessageCircle size={18} /></a>
             </div>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-xs uppercase tracking-widest font-bold text-white mb-6">Capabilities</h4>
+            <h2 className="text-xs uppercase tracking-widest font-bold text-white mb-6">Capabilities</h2>
             <ul className="space-y-3">
               <li><Link to="/services/web-dynamic" className="text-sm text-gray-400 hover:text-primary transition-colors">Web Applications</Link></li>
               <li><Link to="/services/web-enterprise" className="text-sm text-gray-400 hover:text-primary transition-colors">Enterprise SaaS</Link></li>
@@ -213,7 +212,7 @@ const MegaFooter = () => {
 
           {/* Popular searches (internal links to keyword pages) */}
           <div>
-            <h4 className="text-xs uppercase tracking-widest font-bold text-white mb-6">Solutions</h4>
+            <h2 className="text-xs uppercase tracking-widest font-bold text-white mb-6">Solutions</h2>
             <ul className="space-y-3">
               {landings.map((l) => <li key={l.slug}><Link to={`/${l.slug}`} className="text-sm text-gray-400 hover:text-primary transition-colors">{l.nav}</Link></li>)}
             </ul>
@@ -221,7 +220,7 @@ const MegaFooter = () => {
 
           {/* Company */}
           <div>
-            <h4 className="text-xs uppercase tracking-widest font-bold text-white mb-6">Company</h4>
+            <h2 className="text-xs uppercase tracking-widest font-bold text-white mb-6">Company</h2>
             <ul className="space-y-3">
               <li><Link to="/about" className="text-sm text-gray-400 hover:text-white transition-colors">About Us</Link></li>
               <li><Link to="/work" className="text-sm text-gray-400 hover:text-white transition-colors">Our Work</Link></li>
@@ -233,7 +232,7 @@ const MegaFooter = () => {
 
           {/* Contact Direct */}
           <div>
-            <h4 className="text-xs uppercase tracking-widest font-bold text-white mb-6">Direct Contact</h4>
+            <h2 className="text-xs uppercase tracking-widest font-bold text-white mb-6">Direct Contact</h2>
             <ul className="space-y-4 mb-6">
               <li className="flex items-start gap-3 group">
                 <MapPin className="text-primary shrink-0 mt-0.5 group-hover:animate-bounce" size={18} />
@@ -275,7 +274,8 @@ const WhatsAppWidget = () => {
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => logEvent('Lead', 'WhatsApp Click', 'Floating Widget')}
-      initial={{ scale: 0 }}
+      aria-label="Chat with 360DevRise on WhatsApp"
+      initial={false}
       animate={{ scale: 1 }}
       whileHover={{ scale: 1.1 }}
       className="fixed bottom-6 right-6 z-[100] w-14 h-14 bg-[#25D366] rounded-full shadow-[0_4px_20px_rgba(37,211,102,0.4)] flex items-center justify-center text-white overflow-hidden group"

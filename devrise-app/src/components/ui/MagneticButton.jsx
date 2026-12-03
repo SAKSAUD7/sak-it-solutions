@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 
 export const MagneticButton = ({ children, className, onClick, href }) => {
   const ref = useRef(null);

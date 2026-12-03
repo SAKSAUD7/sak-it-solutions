@@ -598,6 +598,30 @@ async function buildScene(canvas, container, opts) {
   // Compile every shader in the background (KHR_parallel_shader_compile) before
   // the first frame, so the page never freezes while the GPU compiles. Programs
   // depend on the render target, so compile for the target each pass draws into.
+  // Like renderer.compileAsync, but robust: three's version throws inside its
+  // polling timer (and never resolves) if a material's program is swapped while
+  // compiling, e.g. when the environment map arrives. Also capped at 8 s.
+  function compileSafe(object, cam, targetScene) {
+    const materials = renderer.compile(object, cam, targetScene);
+    const parallel = renderer.extensions.get('KHR_parallel_shader_compile') !== null;
+    const started = performance.now();
+    return new Promise((resolve) => {
+      const check = () => {
+        try {
+          for (const m of materials) {
+            const program = renderer.properties.get(m).currentProgram;
+            if (!program || program.isReady()) materials.delete(m);
+          }
+        } catch {
+          materials.clear();
+        }
+        if (materials.size === 0 || disposed || performance.now() - started > 8000) resolve();
+        else setTimeout(check, 10);
+      };
+      if (parallel) check(); else setTimeout(check, 10);
+    });
+  }
+
   // Shaders are compiled in the background (KHR_parallel_shader_compile) so the
   // page never freezes. Programs depend on the render target, so each one is
   // compiled for the target it draws into.
@@ -606,7 +630,7 @@ async function buildScene(canvas, container, opts) {
   // then the intro starts.
   async function precompile() {
     if (composer) renderer.setRenderTarget(composer.readBuffer);
-    await renderer.compileAsync(pts, camera, scene);
+    await compileSafe(pts, camera, scene);
     renderer.setRenderTarget(null);
     if (!composer) return;
     const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
@@ -617,7 +641,7 @@ async function buildScene(canvas, container, opts) {
       const tmp = new THREE.Scene();
       mats.forEach((m) => tmp.add(new THREE.Mesh(quad, m)));
       renderer.setRenderTarget(pass.renderToScreen ? null : composer.readBuffer);
-      await renderer.compileAsync(tmp, cam);
+      await compileSafe(tmp, cam);
     }
     renderer.setRenderTarget(null);
     quad.dispose();
@@ -632,7 +656,7 @@ async function buildScene(canvas, container, opts) {
     shown.forEach((o) => { o.visible = true; });
     glass.visible = false;
     if (composer) renderer.setRenderTarget(composer.readBuffer);
-    const done = renderer.compileAsync(scene, camera);
+    const done = compileSafe(scene, camera);
     renderer.setRenderTarget(null);
     shown.forEach((o, i) => { o.visible = before[i]; });
     await done;
@@ -649,7 +673,7 @@ async function buildScene(canvas, container, opts) {
     const room = new RoomEnvironment();
     const warmRT = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType });
     renderer.setRenderTarget(warmRT);
-    await renderer.compileAsync(room, new THREE.PerspectiveCamera(90, 1, 0.1, 100));
+    await compileSafe(room, new THREE.PerspectiveCamera(90, 1, 0.1, 100));
     // PMREM creates its blur/GGX filters lazily, so compileAsync can't see them.
     // Warm them explicitly (guarded: private API of three 0.181).
     if (typeof pmrem._setSize === 'function' && typeof pmrem._allocateTargets === 'function') {
@@ -661,7 +685,7 @@ async function buildScene(canvas, container, opts) {
         const g = new THREE.BufferGeometry();
         filters.forEach((m) => tmp.add(new THREE.Mesh(g, m)));
         renderer.setRenderTarget(warmRT);
-        await renderer.compileAsync(tmp, new THREE.OrthographicCamera());
+        await compileSafe(tmp, new THREE.OrthographicCamera());
         g.dispose();
       }
     }
@@ -673,7 +697,7 @@ async function buildScene(canvas, container, opts) {
     scene.environment = envRT.texture;
     glass.visible = true;
     if (composer) renderer.setRenderTarget(composer.readBuffer);
-    await renderer.compileAsync(glass, camera, scene);
+    await compileSafe(glass, camera, scene);
     renderer.setRenderTarget(null);
     if (disposed) return;
     if (composer) {
@@ -683,8 +707,8 @@ async function buildScene(canvas, container, opts) {
       const probe = new THREE.Mesh(glass.geometry, metalMat);
       queueMicrotask(async () => {
         try {
-          await renderer.compileAsync(scene, camera);
-          await renderer.compileAsync(probe, camera, scene);
+          await compileSafe(scene, camera);
+          await compileSafe(probe, camera, scene);
         } catch { /* not critical */ }
       });
     }

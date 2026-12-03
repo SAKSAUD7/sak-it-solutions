@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence, MotionConfig, useInView } from 'framer-motion';
+import { m as motion, AnimatePresence, MotionConfig, useInView } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import {
   ArrowUpRight, Check, CheckCheck, GitBranch, KeyRound, LifeBuoy,
@@ -189,7 +189,6 @@ const AutomationChat = () => {
         {chatScript.slice(0, count).map((message, i) => (
           <motion.div
             key={i}
-            layout
             initial={{ opacity: 0, y: 12, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, transition: { duration: 0.15 } }}

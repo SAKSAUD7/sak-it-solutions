@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { Copy, Download, RotateCcw, Check } from 'lucide-react';
 
 import { roiChannels } from '../../data/growth';

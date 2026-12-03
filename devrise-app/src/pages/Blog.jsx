@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Check, ChevronDown, MessageCircle } from 'lucide-react';
@@ -25,7 +25,7 @@ export const BLOG_TITLE = 'Blog | Website, App, SEO & WhatsApp Guides | 360DevRi
 export const BLOG_DESC = 'Practical guides from 360DevRise in Bangalore: website and app development costs, choosing a software company, WhatsApp chatbots and local SEO.';
 
 export const BlogIndex = () => (
-  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="relative px-6 pb-24 pt-36">
+  <motion.div initial={false} animate={{ opacity: 1 }} className="relative px-6 pb-24 pt-36">
     <Meta title={BLOG_TITLE} description={BLOG_DESC} path="/blog" />
     <div className="mx-auto max-w-5xl">
       <h1 className="text-center font-heading text-4xl font-black uppercase sm:text-6xl">Guides &amp; <span className="text-gradient">insights</span></h1>
@@ -48,7 +48,7 @@ export const BlogPost = ({ post }) => {
   const wa = `https://wa.me/917411091256?text=${encodeURIComponent(`Hi 360 DevRise, I read "${post.title}" and would like a free quote.`)}`;
   const related = post.related.map((s) => landings.find((l) => l.slug === s)).filter(Boolean);
   return (
-    <motion.article initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="relative px-6 pb-24 pt-36">
+    <motion.article initial={false} animate={{ opacity: 1 }} className="relative px-6 pb-24 pt-36">
       <Meta title={`${post.title} | 360DevRise`} description={post.description} path={path} />
       <div className="mx-auto max-w-3xl">
         <nav aria-label="Breadcrumb" className="mb-6 text-xs uppercase tracking-widest text-gray-500">

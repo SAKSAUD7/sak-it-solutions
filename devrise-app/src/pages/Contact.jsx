@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { MapPin, Phone, Send, MessageCircle } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
 import { MagneticButton } from '../components/ui/MagneticButton';
@@ -27,7 +27,7 @@ export const Contact = () => {
 
   return (
     <motion.div
-      initial={{ opacity: 0 }}
+      initial={false}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.5 }}

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m as motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Check, Globe, Smartphone, TrendingUp, Bot, LayoutDashboard } from 'lucide-react';
 
@@ -188,11 +188,7 @@ export const ServicesExplorer = () => {
                   }`}
                 >
                   {isActive && (
-                    <motion.span
-                      layoutId="serviceCategoryActive"
-                      className="absolute inset-0 rounded-2xl bg-primary/10 shadow-[0_0_30px_rgba(108,99,255,0.18)]"
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    />
+                    <span className="absolute inset-0 rounded-2xl bg-primary/10 shadow-[0_0_30px_rgba(108,99,255,0.18)]" />
                   )}
                   <span className="relative z-10 hidden font-heading text-xs font-black text-gray-600 lg:block">
                     {String(i + 1).padStart(2, '0')}

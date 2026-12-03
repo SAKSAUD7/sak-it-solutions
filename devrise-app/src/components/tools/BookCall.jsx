@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { CalendarCheck, Clock, Globe } from 'lucide-react';
 
 import { booking } from '../../data/growth';

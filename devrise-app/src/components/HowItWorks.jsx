@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import {
   Search, PenSquare, Code2, Database, Plug, TestTube2,
   Globe, Rocket, HeartHandshake, ChevronRight, Check

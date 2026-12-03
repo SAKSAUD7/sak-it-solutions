@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Check, ChevronDown, MessageCircle, CalendarCheck } from 'lucide-react';
@@ -18,7 +18,7 @@ export const Landing = ({ page }) => {
   const work = page.projects.map((id) => projects.find((p) => p.id === id)).filter(Boolean);
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="relative overflow-hidden pt-24">
+    <motion.div initial={false} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="relative overflow-hidden pt-24">
       <Helmet>
         <title>{page.title}</title>
         <meta name="description" content={page.description} />

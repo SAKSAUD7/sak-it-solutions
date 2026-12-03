@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { HowItWorks } from '../components/HowItWorks';
 import { SolutionBuilder3D } from '../components/SolutionBuilder3D';
@@ -134,7 +134,7 @@ export const About = () => {
 
   return (
     <motion.div
-      initial={{ opacity: 0 }}
+      initial={false}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.5 }}
