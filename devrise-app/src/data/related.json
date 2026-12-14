@@ -105,6 +105,102 @@
         "mbs-logistics",
         "bsm-platform"
       ]
+    },
+    {
+      "slug": "ui-ux-design-company-bangalore",
+      "nav": "UI/UX Design Bangalore",
+      "services": [
+        "web-static",
+        "web-dynamic",
+        "app-crossplatform"
+      ],
+      "projects": [
+        "stravion-construction",
+        "crumblee-web",
+        "physio-care"
+      ]
+    },
+    {
+      "slug": "web-development-company-india",
+      "nav": "Web Development India",
+      "services": [
+        "web-static",
+        "web-dynamic",
+        "web-enterprise"
+      ],
+      "projects": [
+        "ma-electricals",
+        "crumblee-web",
+        "flexi-pdf"
+      ]
+    },
+    {
+      "slug": "app-development-company-india",
+      "nav": "App Development India",
+      "services": [
+        "app-crossplatform",
+        "app-android",
+        "app-ios"
+      ],
+      "projects": [
+        "physio-care",
+        "blink-wash",
+        "7chats-platform"
+      ]
+    },
+    {
+      "slug": "website-redesign-services-bangalore",
+      "nav": "Website Redesign",
+      "services": [
+        "web-static",
+        "web-dynamic",
+        "marketing-seo"
+      ],
+      "projects": [
+        "ma-electricals",
+        "stravion-construction",
+        "crumblee-web"
+      ]
+    },
+    {
+      "slug": "healthcare-app-development-india",
+      "nav": "Healthcare Apps & Websites",
+      "services": [
+        "app-crossplatform",
+        "platform-booking",
+        "marketing-seo"
+      ],
+      "projects": [
+        "physio-care",
+        "ninja-park"
+      ]
+    },
+    {
+      "slug": "logistics-software-development-india",
+      "nav": "Logistics Software",
+      "services": [
+        "platform-dashboard",
+        "web-enterprise",
+        "ai-workflow"
+      ],
+      "projects": [
+        "mbs-logistics",
+        "bsm-platform"
+      ]
+    },
+    {
+      "slug": "on-demand-app-development-india",
+      "nav": "On-Demand App Development",
+      "services": [
+        "app-crossplatform",
+        "platform-booking",
+        "app-android"
+      ],
+      "projects": [
+        "blink-wash",
+        "ninja-park",
+        "physio-care"
+      ]
     }
   ],
   "posts": [

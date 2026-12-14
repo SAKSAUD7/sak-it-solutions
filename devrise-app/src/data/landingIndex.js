@@ -11,4 +11,11 @@ export const landingIndex = [
   { slug: 'ecommerce-website-development-bangalore', nav: 'E-commerce Development' },
   { slug: 'whatsapp-chatbot-development-india', nav: 'WhatsApp Chatbot Development' },
   { slug: 'crm-booking-software-development-india', nav: 'CRM & Booking Software' },
+  { slug: 'ui-ux-design-company-bangalore', nav: 'UI/UX Design Bangalore' },
+  { slug: 'web-development-company-india', nav: 'Web Development India' },
+  { slug: 'app-development-company-india', nav: 'App Development India' },
+  { slug: 'website-redesign-services-bangalore', nav: 'Website Redesign' },
+  { slug: 'healthcare-app-development-india', nav: 'Healthcare Apps & Websites' },
+  { slug: 'logistics-software-development-india', nav: 'Logistics Software' },
+  { slug: 'on-demand-app-development-india', nav: 'On-Demand App Development' },
 ];

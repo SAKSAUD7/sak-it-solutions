@@ -53,10 +53,27 @@ await vite.close();
 
 // Inline the stylesheet: it is small once compressed (~15 KB) and removes a
 // render-blocking request before the first paint.
-const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8').replace(
+const baseTemplate = fs.readFileSync(path.join(dist, 'index.html'), 'utf8').replace(
   /<link rel="stylesheet"[^>]*href="\/assets\/([^"]+\.css)"[^>]*>/,
   (tag, file) => `<style>${fs.readFileSync(path.join(dist, 'assets', file), 'utf8').replace(/<\/style/gi, '<\/style')}</style>`,
 );
+// Business schema: add the full service catalogue (every solution and service
+// page) so search engines and AI assistants see everything 360DevRise offers.
+const catalog = {
+  '@type': 'OfferCatalog',
+  name: '360DevRise services',
+  itemListElement: [
+    ...landings.map((l) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: l.keyword, url: `${SITE}/${l.slug}` } })),
+    ...services.map((sv) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: serviceMeta(sv).keyword, url: `${SITE}/services/${sv.id}` } })),
+  ],
+};
+const template = baseTemplate.replace(/(<script type="application\/ld\+json">)(\{"@context"[^<]*?)(<\/script>)/, (m, open, json, close) => {
+  const data = JSON.parse(json);
+  const business = data['@graph'].find((n) => n['@id'] === `${SITE}/#business`);
+  business.hasOfferCatalog = catalog;
+  business.areaServed = [{ '@type': 'City', name: 'Bengaluru' }, { '@type': 'State', name: 'Karnataka' }, { '@type': 'Country', name: 'India' }];
+  return open + JSON.stringify(data) + close;
+});
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const list = (items) => `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
