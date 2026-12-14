@@ -18,6 +18,7 @@ const { projects } = await vite.ssrLoadModule('/src/data/projects.js');
 const { landings, landingProcess } = await vite.ssrLoadModule('/src/data/landing.js');
 const { posts } = await vite.ssrLoadModule('/src/data/blog.js');
 const { landingIndex } = await vite.ssrLoadModule('/src/data/landingIndex.js');
+const { homeFaqs } = await vite.ssrLoadModule('/src/data/homeFaqs.js');
 // The router/footer use the small index; make sure it matches the full content.
 if (JSON.stringify(landingIndex.map((l) => [l.slug, l.nav])) !== JSON.stringify(landings.map((l) => [l.slug, l.nav]))) {
   throw new Error('src/data/landingIndex.js does not match src/data/landing.js (slug/nav)');
@@ -35,8 +36,6 @@ const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8').replace(
   /<link rel="stylesheet"[^>]*href="\/assets\/([^"]+\.css)"[^>]*>/,
   (tag, file) => `<style>${fs.readFileSync(path.join(dist, 'assets', file), 'utf8').replace(/<\/style/gi, '<\/style')}</style>`,
 );
-const homeFaqs = JSON.parse(template.match(/<script type="application\/ld\+json">\s*(\{[^<]*"FAQPage"[^<]*\})\s*<\/script>/)[1])
-  .mainEntity.map((q) => ({ q: q.name, a: q.acceptedAnswer.text }));
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const list = (items) => `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
@@ -53,6 +52,7 @@ const faqLd = (faqs) => jsonLd({
   '@type': 'FAQPage',
   mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 });
+const pageLd = (type, route, name) => jsonLd({ '@context': 'https://schema.org', '@type': type, name, url: SITE + route, about: { '@id': `${SITE}/#business` }, isPartOf: { '@id': `${SITE}/#website` } });
 const provider = { '@id': `${SITE}/#business`, '@type': 'ProfessionalService', name: '360DevRise', url: `${SITE}/`, telephone: '+917411091256' };
 const contact = `<p>Call or WhatsApp ${link('https://wa.me/917411091256', '+91 74110 91256')} for a free quote.</p>`;
 const intro = '360DevRise (360 DevRise) is a software development and digital marketing agency in Bangalore, India. We build websites, web applications, mobile apps, AI chatbots and business platforms, and run SEO and paid advertising.';
@@ -68,6 +68,7 @@ const pages = [
     route: '/',
     priority: '1.0',
     top: heroHtml,
+    head: faqLd(homeFaqs),
     body: `<h2>360DevRise — Software, Website &amp; App Development Company in Bangalore</h2><p>${intro}</p>${contact}<h2>Our services</h2>${servicesByCategory}<h2>Featured work</h2>${projectList}<h2>Frequently asked questions</h2>${faqHtml(homeFaqs)}`,
   },
   {
@@ -88,13 +89,14 @@ const pages = [
     route: '/about',
     priority: '0.7',
     // The large logo is this page's LCP image: start downloading it right away.
-    head: '<link rel="preload" as="image" href="/images/logo_gold.webp" fetchpriority="high">',
+    head: '<link rel="preload" as="image" href="/images/logo_gold.webp" fetchpriority="high">' + pageLd('AboutPage', '/about', 'About 360DevRise'),
     title: 'About 360DevRise | Software Company in Frazer Town, Bangalore',
     description: '360 DevRise is a Bangalore software and digital marketing agency founded by Saud and Saqeeb, building websites, apps and automation for businesses.',
     body: `<h1>About 360 DevRise</h1><p>${intro}</p><p>Founded by Saud and Saqeeb. Design, engineering, marketing and automation in one team.</p>${contact}`,
   },
   {
     route: '/contact',
+    head: pageLd('ContactPage', '/contact', 'Contact 360DevRise'),
     priority: '0.8',
     title: 'Contact 360DevRise | Free Quote | Bangalore',
     description: 'Contact 360 DevRise in Bangalore for a free quote on websites, apps, SEO and automation. Call or WhatsApp +91 74110 91256.',
@@ -169,6 +171,7 @@ const pages = [
     const related = p.related.map((s) => landings.find((l) => l.slug === s)).filter(Boolean);
     return {
       route: `/blog/${p.slug}`,
+      lastmod: p.date,
       priority: '0.7',
       title: `${p.title} | 360DevRise`,
       description: p.description,
@@ -264,8 +267,6 @@ for (const page of pages) {
     for (const sel of ['property="og:image"', 'property="twitter:image"']) html = setAttr(html, sel, SITE + encodeURI(page.image));
   }
   if (page.head) html = html.replace('</head>', `${page.head}\n  </head>`);
-  // Only the home page keeps the home FAQ schema.
-  if (page.route !== '/') html = html.replace(/<script type="application\/ld\+json">\s*\{[^<]*"FAQPage"[^<]*\}\s*<\/script>\s*/, '');
   html = html.replace(
     '<div id="root"></div>',
     `<div id="root">${page.top || ''}<main style="max-width:820px;margin:0 auto;padding:${page.top ? 60 : 110}px 24px 60px;color:#d1d5db;line-height:1.7">${nav}${page.body}${solutions}</main></div>`,
@@ -295,7 +296,7 @@ const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(
   path.join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages
-    .map((p) => `  <url><loc>${SITE}${p.route === '/' ? '/' : p.route}</loc><lastmod>${today}</lastmod><priority>${p.priority}</priority></url>`)
+    .map((p) => `  <url><loc>${SITE}${p.route === '/' ? '/' : p.route}</loc><lastmod>${p.lastmod || today}</lastmod><priority>${p.priority}</priority></url>`)
     .join('\n')}\n</urlset>\n`,
 );
 
@@ -340,9 +341,42 @@ fs.writeFileSync(
     '## Common questions',
     '',
     ...homeFaqs.map((f) => `- ${f.q} ${f.a}`),
-    '- Who owns the code? The client owns the source code and intellectual property after completion and final payment.',
+    '',
+    `Full text of every page: ${SITE}/llms-full.txt`,
     '',
   ].join('\n'),
 );
 
-console.log(`Prerendered ${pages.length} pages and wrote sitemap.xml and llms.txt`);
+// llms-full.txt: the full text of every page as Markdown, so AI assistants can
+// answer questions about 360DevRise from one file without running JavaScript.
+const decode = (s) => s
+  .replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const toMd = (html) => decode(
+  html
+    .replace(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g, (m, href, text) => `[${text}](${href.startsWith('/') ? SITE + href : href})`)
+    .replace(/<h1[^>]*>([\s\S]*?)<\/h1>/g, '\n# $1\n\n')
+    .replace(/<h2[^>]*>([\s\S]*?)<\/h2>/g, '\n## $1\n\n')
+    .replace(/<h3[^>]*>([\s\S]*?)<\/h3>/g, '\n### $1\n\n')
+    .replace(/<li[^>]*>([\s\S]*?)<\/li>/g, '- $1\n')
+    .replace(/<\/(p|ul|ol)>/g, '\n\n')
+    .replace(/<(strong|b)>([\s\S]*?)<\/\1>/g, '**$2**')
+    .replace(/<[^>]+>/g, ''),
+).replace(/\n{3,}/g, '\n\n').trim();
+fs.writeFileSync(
+  path.join(dist, 'llms-full.txt'),
+  [
+    '# 360DevRise (360 DevRise) — full site content',
+    '',
+    `> ${intro} Summary: ${SITE}/llms.txt`,
+    '',
+    ...pages.map((p) => {
+      const url = SITE + (p.route === '/' ? '/' : p.route);
+      // The home page's first heading lives in the hero markup, so add it here.
+      const body = p.route === '/' ? `<h1>360DevRise — Software, Website &amp; App Development Company in Bangalore</h1>${p.body.replace(/^<h2>[^<]*<\/h2>/, '')}` : p.body;
+      return `---\n\nURL: ${url}\n\n${toMd(body)}\n`;
+    }),
+  ].join('\n'),
+);
+
+console.log(`Prerendered ${pages.length} pages and wrote sitemap.xml, llms.txt and llms-full.txt`);

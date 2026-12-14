@@ -11,6 +11,7 @@ import { HeroBackdrop, HeroBadgeContent, HeroLines, HeroMarquee } from '../compo
 import { HERO_BADGE_CLASS, HERO_CONTENT_CLASS, HERO_CTA_CLASS, HERO_H1_CLASS, HERO_SECTION_CLASS, HERO_SUBTITLE, HERO_SUBTITLE_CLASS } from '../components/hero/heroClasses';
 import { HeroErrorBoundary } from '../components/hero3d/HeroErrorBoundary';
 import { LazySection } from '../components/LazySection';
+import { homeFaqs } from '../data/homeFaqs';
 
 // Sections below the hero load their code and render only when scrolled near.
 const named = (load, name) => lazy(() => load().then((m) => ({ default: m[name] })));
@@ -228,13 +229,7 @@ const ProcessSection = () => {
 
 const FAQSection = () => {
   const [open, setOpen] = useState(null);
-  const faqs = [
-    { q: 'What types of projects do you take on?', a: 'We handle the full spectrum — from landing pages and e-commerce stores to complex enterprise SaaS platforms, mobile apps, and AI-powered automation tools. If it involves software, we can build it.' },
-    { q: 'How long does a typical project take?', a: 'A standard marketing website takes 2-4 weeks. A full-scale web application or mobile app typically runs 6-16 weeks, depending on scope. We always establish a clear timeline during our initial discovery call.' },
-    { q: 'Do you provide post-launch support?', a: 'Absolutely. All projects include a 30-day post-launch support window. We also offer ongoing monthly retainer agreements for continuous development, monitoring, and optimization.' },
-    { q: 'How do you handle project communication?', a: 'We use a shared project workspace (Notion/Linear) and hold weekly video calls for progress updates. You will always have full visibility into what is being built and why.' },
-    { q: 'What is your pricing model?', a: 'We offer fixed-price project quotes for well-defined scopes, and time-and-materials billing for ongoing or evolving engagements. Contact us for a free, no-obligation estimate.' },
-  ];
+  const faqs = homeFaqs;
   return (
     <section className="py-16 md:py-32 px-6 border-t border-white/5 relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #030308 0%, #06091a 50%, #030308 100%)' }}>
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-primary/8 blur-[120px] rounded-full pointer-events-none" />
