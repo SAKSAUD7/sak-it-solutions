@@ -340,11 +340,13 @@ fs.writeFileSync(
 const today = new Date().toISOString().slice(0, 10);
 // Real "last modified" dates: each page's content is fingerprinted and the date
 // only moves when the content changes. Commit scripts/lastmod.json after a build.
+// Line endings are normalised so Windows (CRLF) and Vercel (LF) agree.
 const lastmodFile = path.join(root, 'scripts/lastmod.json');
 const lastmodOld = fs.existsSync(lastmodFile) ? JSON.parse(fs.readFileSync(lastmodFile, 'utf8')) : {};
 const lastmod = {};
 for (const p of pages) {
-  const hash = crypto.createHash('sha1').update([p.title, p.description, p.head, p.top, p.body].join('|')).digest('hex').slice(0, 12);
+  const text = [p.title, p.description, p.head, p.top, p.body].join('|').replace(/\r\n/g, '\n');
+  const hash = crypto.createHash('sha1').update(text).digest('hex').slice(0, 12);
   const prev = lastmodOld[p.route];
   const date = prev && prev.hash === hash ? prev.date : p.lastmod && !prev ? p.lastmod : today;
   lastmod[p.route] = { hash, date };
