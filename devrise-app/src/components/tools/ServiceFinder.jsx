@@ -7,6 +7,7 @@ import { finderSteps } from '../../data/growth';
 import { services } from '../../data/services.jsx';
 import { projects } from '../../data/projects';
 import { sendLead, track } from '../../lib/leads';
+import { solutionsForService } from '../../data/relatedLinks';
 import { Panel, Option, ContactForm, ToolHeader } from './ui';
 
 const TOOL = 'Service Finder';
@@ -58,7 +59,7 @@ export const ServiceFinder = () => {
   const result = done ? recommend(answers) : null;
   const labelOf = (key) => {
     const s = finderSteps.find((x) => x.key === key);
-    return [].concat(answers[key] || []).map((id) => s.options.find((o) => o.id === id)?.label).join(', ');
+    return [].concat(answers[key] || []).map((id) => (key === 'need' && id === 'other' && answers.otherNeed ? `Other: ${answers.otherNeed.trim()}` : s.options.find((o) => o.id === id)?.label)).join(', ');
   };
 
   return (
@@ -88,12 +89,26 @@ export const ServiceFinder = () => {
                     <Option key={o.id} icon={o.icon} active={[].concat(answers[current.key] || []).includes(o.id)} onClick={() => choose(o)}>{o.label}</Option>
                   ))}
                 </div>
+                {current.key === 'need' && (answers.need || []).includes('other') && (
+                  <label className="mt-5 block">
+                    <span className="mb-1.5 block text-xs font-bold uppercase tracking-widest text-gray-500">Tell us what you need</span>
+                    <input
+                      type="text"
+                      autoFocus
+                      maxLength={200}
+                      value={answers.otherNeed || ''}
+                      onChange={(e) => setAnswers({ ...answers, otherNeed: e.target.value })}
+                      placeholder="e.g. a school management system, a 3D product configurator..."
+                      className="w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-base text-white placeholder-gray-600 outline-none focus:border-primary"
+                    />
+                  </label>
+                )}
                 <div className="mt-8 flex items-center justify-between">
                   <button type="button" disabled={step === 0} onClick={() => setStep(step - 1)} className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-gray-400 hover:text-white disabled:opacity-30">
                     <ArrowLeft size={16} /> Back
                   </button>
                   {current.multi && (
-                    <button type="button" disabled={!(answers[current.key] || []).length} onClick={next} className="flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold uppercase tracking-widest text-black disabled:opacity-30">
+                    <button type="button" disabled={!(answers[current.key] || []).length || ((answers.need || []).includes('other') && current.key === 'need' && !(answers.otherNeed || '').trim())} onClick={next} className="flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold uppercase tracking-widest text-black disabled:opacity-30">
                       Next <ArrowRight size={16} />
                     </button>
                   )}
@@ -105,6 +120,9 @@ export const ServiceFinder = () => {
               <div className="space-y-6">
                 <Panel>
                   <h3 className="mb-5 font-heading text-2xl font-bold uppercase text-white">Recommended for you</h3>
+                  {result.services.length === 0 && (
+                    <p className="text-sm text-gray-400">Your project is a bit different from our standard services, which is exactly what a free call is for. Send your answers and we will suggest the right approach.</p>
+                  )}
                   <div className="space-y-4">
                     {result.services.map((s, i) => (
                       <Link key={s.id} to={`/services/${s.id}`} className="group flex gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-colors hover:border-primary/50">
@@ -113,6 +131,7 @@ export const ServiceFinder = () => {
                           <span className="flex items-center gap-2 font-bold text-white">{i === 0 && <span className="rounded-full bg-secondary/20 px-2 py-0.5 text-[10px] uppercase tracking-widest text-secondary">Best match</span>}{s.title}</span>
                           <span className="mt-1 block text-sm text-gray-400">{s.desc}</span>
                           <span className="mt-2 block text-xs text-gray-500">Why: you chose {s.reasons.join(' · ')}</span>
+                          {solutionsForService(s.id)[0] && <span className="mt-1 block text-xs font-semibold text-primary">Related: {solutionsForService(s.id)[0].label}</span>}
                         </span>
                         <ArrowUpRight size={18} className="text-gray-500 group-hover:text-white" />
                       </Link>
@@ -137,10 +156,11 @@ export const ServiceFinder = () => {
                 <h3 className="mb-2 font-heading text-xl font-bold uppercase text-white">Next step: free strategy call</h3>
                 <p className="mb-5 text-sm text-gray-400">Send your answers and we'll reply on WhatsApp with a plan, timeline and quote.</p>
                 <ContactForm
+                  extra={['message']}
                   note="Free · no obligation"
                   onSubmit={(c) => sendLead({ source: TOOL, title: 'Service Finder Result', rows: [
                     ['Name', c.name], ['Phone', c.phone], ['Goal', labelOf('goal')], ['Business', labelOf('industry')], ['Needs', labelOf('need')],
-                    ['Situation', labelOf('situation')], ['Budget & timeline', labelOf('plan')], ['Recommended', result.services.map((s) => s.title).join(', ')],
+                    ['Situation', labelOf('situation')], ['Budget & timeline', labelOf('plan')], ['Recommended', result.services.map((s) => s.title).join(', ') || 'To discuss'], ['Message', c.message],
                   ] })}
                 />
                 <button type="button" onClick={restart} className="mt-5 flex w-full items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-white">

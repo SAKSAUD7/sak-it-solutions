@@ -9,7 +9,7 @@ import { Panel, Option, Field, ContactForm, ToolHeader } from './ui';
 const TOOL = 'Project Estimator';
 
 const steps = [
-  { key: 'industry', title: 'Your industry', options: industries.map((i) => ({ id: i.id, label: i.label, icon: i.icon })) },
+  { key: 'industry', title: 'Your industry', options: [...industries.map((i) => ({ id: i.id, label: i.label, icon: i.icon })), { id: 'other', label: 'Other industry', icon: '✨' }] },
   { key: 'type', title: 'What are we building?', options: cfg.projectTypes },
   { key: 'pages', title: 'How many pages / screens?', options: cfg.pages },
   { key: 'design', title: 'Design level', options: cfg.design },
@@ -28,10 +28,16 @@ const estimate = (a) => {
   const points = type.points + extra;
   const tier = cfg.tiers.find((t) => points <= t.max);
   const add = extra * cfg.weeksPerPoint;
-  const weeks = [Math.round(type.weeks[0] + add * 0.5), Math.round(type.weeks[1] + add)];
+  const low = Math.round(type.weeks[0] + add * 0.5);
+  const weeks = [low, Math.max(low + 1, Math.round(type.weeks[1] + add))];
   const scale = 1 + extra * 0.08;
   const price = cfg.showPrices && type.priceINR[1] ? [type.priceINR[0] * scale, type.priceINR[1] * scale] : null;
-  return { type, points, tier, weeks, price, pick };
+  // Honest checks: is the launch date realistic, and does the budget fit the scope?
+  const weeksToLaunch = a.date ? Math.floor((new Date(`${a.date}T00:00:00`) - new Date()) / (7 * 86400000)) : null;
+  const tightDate = weeksToLaunch !== null && weeksToLaunch < weeks[0] ? weeksToLaunch : null;
+  const budgetIdx = cfg.budgets.indexOf(a.budget);
+  const lowBudget = budgetIdx >= 0 && budgetIdx < cfg.budgets.length - 1 && budgetIdx < (cfg.tierMinBudget[tier.label] || 0);
+  return { type, points, tier, weeks, price, pick, tightDate, lowBudget };
 };
 
 export const ProjectEstimator = () => {
@@ -57,10 +63,10 @@ export const ProjectEstimator = () => {
     setStep((x) => x + d);
   };
 
-  const e = done ? estimate(a) : null;
+  const e = done ? estimate({ ...a, date }) : null;
   const names = (key) => (e ? e.pick(key).map((o) => o.label).join(', ') : '');
   const requirements = e && [
-    ['Industry', industries.find((i) => i.id === a.industry)?.label],
+    ['Industry', a.industry === 'other' ? 'Other' : industries.find((i) => i.id === a.industry)?.label],
     ['Project', e.type.label], ['Pages', names('pages')], ['Design', names('design')],
     ['Features', names('features') || 'None'], ['Integrations', names('integrations') || 'None'],
     ['Backend', names('backend')], ['Admin', names('admin')], ['Budget', a.budget], ['Launch by', date],
@@ -86,7 +92,7 @@ export const ProjectEstimator = () => {
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {s.options.map((o) => <Option key={o.id} icon={o.icon} active={[].concat(a[s.key] || []).includes(o.id)} onClick={() => choose(o)}>{o.label}</Option>)}
                 </div>
-                {s.date && <div className="mt-6 max-w-xs"><Field label="Preferred launch date (optional)" type="date" value={date} onChange={(ev) => setDate(ev.target.value)} /></div>}
+                {s.date && <div className="mt-6 max-w-xs"><Field label="Preferred launch date (optional)" type="date" min={new Date().toISOString().slice(0, 10)} value={date} onChange={(ev) => setDate(ev.target.value)} /></div>}
                 <div className="mt-8 flex items-center justify-between">
                   <button type="button" disabled={step === 0} onClick={() => setStep(step - 1)} className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-gray-400 hover:text-white disabled:opacity-30"><ArrowLeft size={16} /> Back</button>
                   {(s.multi || s.date) && (
@@ -117,6 +123,12 @@ export const ProjectEstimator = () => {
                   )}
                 </div>
                 <p className="mt-3 text-sm text-gray-400">{e.tier.note}</p>
+                {(e.tightDate !== null || e.lowBudget) && (
+                  <div className="mt-5 space-y-2 rounded-2xl border border-yellow-400/30 bg-yellow-400/10 p-4 text-sm text-gray-300">
+                    {e.tightDate !== null && <p><strong className="text-white">Tight launch date:</strong> your date is about {Math.max(e.tightDate, 0)} week{e.tightDate === 1 ? '' : 's'} away, and this scope usually needs at least {e.weeks[0]}. We can plan a phased launch with the essentials first.</p>}
+                    {e.lowBudget && <p><strong className="text-white">Budget check:</strong> projects at this complexity usually need a larger budget than the one selected. We can suggest a smaller first version (MVP) that fits it.</p>}
+                  </div>
+                )}
                 <h4 className="mb-3 mt-8 text-xs font-bold uppercase tracking-widest text-gray-500">Requirement summary</h4>
                 <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
                   {requirements.filter(([, v]) => v).map(([k, v]) => (
@@ -134,8 +146,8 @@ export const ProjectEstimator = () => {
               <Panel className="h-fit border-primary/30 bg-gradient-to-br from-primary/15 to-card">
                 <h3 className="mb-2 font-heading text-xl font-bold uppercase text-white">Get your detailed proposal</h3>
                 <p className="mb-5 text-sm text-gray-400">We'll send a fixed quote and plan on WhatsApp.</p>
-                <ContactForm extra={['email', 'company']} onSubmit={(c) => sendLead({ source: TOOL, title: 'Project Estimate Request', rows: [
-                  ['Name', c.name], ['Phone', c.phone], ['Email', c.email], ['Company', c.company], ...requirements,
+                <ContactForm extra={['email', 'company', 'message']} onSubmit={(c) => sendLead({ source: TOOL, title: 'Project Estimate Request', rows: [
+                  ['Name', c.name], ['Phone', c.phone], ['Email', c.email], ['Company', c.company], ...requirements, ['Message', c.message],
                   ['Complexity', e.tier.label], ['Timeline', `${e.weeks[0]}–${e.weeks[1]} weeks`],
                 ] })} />
                 <button type="button" onClick={() => { setStep(0); setA({ features: [], integrations: [] }); setDate(''); }} className="mt-5 w-full text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-white">Start again</button>

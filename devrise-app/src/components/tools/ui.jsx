@@ -32,7 +32,7 @@ export const Field = ({ label, ...props }) => (
 
 // Name + phone (+ optional extras). Includes a hidden honeypot field for bots.
 export const ContactForm = ({ cta = 'Send on WhatsApp', note, extra = [], onSubmit }) => {
-  const [form, setForm] = useState({ name: '', phone: '', email: '', company: '', website: '' });
+  const [form, setForm] = useState({ name: '', phone: '', email: '', company: '', message: '', website: '' });
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
   const submit = (e) => {
     e.preventDefault();
@@ -45,6 +45,7 @@ export const ContactForm = ({ cta = 'Send on WhatsApp', note, extra = [], onSubm
       <Field label="Phone / WhatsApp" required type="tel" pattern="[0-9+\s\-]{8,}" value={form.phone} onChange={set('phone')} autoComplete="tel" />
       {extra.includes('email') && <Field label="Email" type="email" value={form.email} onChange={set('email')} autoComplete="email" />}
       {extra.includes('company') && <Field label="Company" value={form.company} onChange={set('company')} autoComplete="organization" />}
+      {extra.includes('message') && <Field label="Anything else we should know? (optional)" as="textarea" value={form.message} onChange={set('message')} maxLength={500} />}
       <input tabIndex={-1} autoComplete="off" value={form.website} onChange={set('website')} className="hidden" aria-hidden="true" />
       <button type="submit" className="flex w-full items-center justify-center gap-2 rounded-xl bg-white px-6 py-4 text-sm font-bold uppercase tracking-widest text-black transition-colors hover:bg-gray-200">
         {cta} <Send size={15} />

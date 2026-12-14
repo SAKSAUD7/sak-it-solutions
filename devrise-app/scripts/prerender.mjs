@@ -22,6 +22,7 @@ const { landingIndex } = await vite.ssrLoadModule('/src/data/landingIndex.js');
 const { homeFaqs } = await vite.ssrLoadModule('/src/data/homeFaqs.js');
 const { teams } = await vite.ssrLoadModule('/src/data/teams.js');
 const { serviceFaqs, serviceIntro } = await vite.ssrLoadModule('/src/data/serviceSeo.js');
+const { contactFaqs } = await vite.ssrLoadModule('/src/data/contactFaqs.js');
 // Titles/descriptions shared with the React pages (src/data/seo.js).
 const { PAGES, serviceMeta, projectMeta, postMeta, ogImageFor } = await vite.ssrLoadModule('/src/data/seo.js');
 const { tools } = await vite.ssrLoadModule('/src/pages/toolList.js');
@@ -175,11 +176,11 @@ const pages = [
   },
   {
     route: '/contact',
-    head: pageLd('ContactPage', '/contact', 'Contact 360DevRise'),
+    head: pageLd('ContactPage', '/contact', 'Contact 360DevRise') + faqLd(contactFaqs),
     priority: '0.8',
     title: PAGES.contact.title,
     description: PAGES.contact.description,
-    body: `<h1>Contact 360DevRise</h1>${contact}<p>Address: MM Road, Pulikeshi Nagar, Frazer Town, Bengaluru, Karnataka 560005, India. Open Monday to Saturday, 10:00-18:00.</p>`,
+    body: `<h1>Contact 360DevRise</h1>${contact}<p>Address: MM Road, Pulikeshi Nagar, Frazer Town, Bengaluru, Karnataka 560005, India. Open Monday to Saturday, 10:00-18:00.</p><h2>Talk to the right team</h2>${list(teams.map((t) => `<strong>${esc(t.name)}</strong> — ${esc(t.tagline)}`))}<h2>Frequently asked questions</h2>${faqHtml(contactFaqs)}`,
   },
   {
     route: '/tools',

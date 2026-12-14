@@ -24,14 +24,16 @@ export const finderSteps = [
     key: 'industry',
     title: 'What kind of business do you run?',
     options: [
-      { id: 'ecommerce', label: 'E-commerce', icon: '🛍️', projects: ['crumblee-web', 'flexi-pdf'] },
-      { id: 'education', label: 'Education', icon: '🎓', projects: ['bsm-platform', '7chats-platform'] },
-      { id: 'healthcare', label: 'Healthcare', icon: '🩺', projects: ['physio-care', 'ninja-park'] },
-      { id: 'realestate', label: 'Real estate', icon: '🏠', projects: ['stravion-construction', 'ma-electricals'] },
-      { id: 'hospitality', label: 'Hospitality', icon: '🏨', projects: ['ninja-park', 'crumblee-web'] },
-      { id: 'services', label: 'Professional services', icon: '💼', projects: ['bsm-platform', 'mbs-logistics'] },
+      { id: 'ecommerce', label: 'E-commerce & marketplaces', icon: '🛍️', projects: ['junkyards-near-me', 'blink-wash'] },
+      { id: 'education', label: 'Education', icon: '🎓', projects: [] },
+      { id: 'healthcare', label: 'Healthcare', icon: '🩺', projects: ['physio-care'] },
+      { id: 'realestate', label: 'Real estate & construction', icon: '🏠', projects: ['stravion-construction'] },
+      { id: 'hospitality', label: 'Hospitality & food', icon: '🏨', projects: ['ninja-park', 'crumblee-web'] },
+      { id: 'automotive', label: 'Automotive', icon: '🚗', projects: ['junkyards-near-me', 'blink-wash'] },
+      { id: 'logistics', label: 'Logistics & transport', icon: '🚚', projects: ['mbs-logistics'] },
+      { id: 'services', label: 'Professional services', icon: '💼', projects: ['bsm-platform', 'ma-electricals'] },
       { id: 'startup', label: 'Startup', icon: '💡', projects: ['7chats-platform', 'blink-wash'] },
-      { id: 'other', label: 'Other', icon: '✨', projects: ['ma-electricals', 'ninja-park'] },
+      { id: 'other', label: 'Other', icon: '✨', projects: ['junkyards-near-me', 'ninja-park'] },
     ],
   },
   {
@@ -47,7 +49,11 @@ export const finderSteps = [
       { id: 'ads', label: 'Performance marketing', icon: '📈', services: ['marketing-ads'] },
       { id: 'branding', label: 'Branding & social', icon: '🎨', services: ['marketing-social'] },
       { id: 'custom', label: 'Custom software', icon: '🛠️', services: ['platform-dashboard'] },
-      { id: 'automation', label: 'Automation & AI', icon: '🤖', services: ['ai-workflow', 'ai-whatsapp'] },
+      { id: 'automation', label: 'Automation & AI', icon: '🤖', services: ['ai-workflow'] },
+      { id: 'chatbot', label: 'WhatsApp chatbot', icon: '💬', services: ['ai-whatsapp'] },
+      { id: 'booking', label: 'Booking system', icon: '📅', services: ['platform-booking'] },
+      { id: 'local', label: 'Google Maps / local SEO', icon: '📍', services: ['marketing-seo'] },
+      { id: 'other', label: 'Other', icon: '✨', services: [], other: true },
     ],
   },
   {
@@ -55,7 +61,7 @@ export const finderSteps = [
     title: 'Where are you today?',
     options: [
       { id: 'none', label: "I don't have a website", icon: '🌱', services: ['web-static'] },
-      { id: 'improve', label: 'My website needs improvement', icon: '🔧', services: ['web-dynamic'] },
+      { id: 'improve', label: 'My website needs improvement', icon: '🔧', services: ['web-static', 'marketing-seo'] },
       { id: 'transform', label: 'I need a full digital transformation', icon: '🔄', services: ['web-enterprise', 'ai-workflow'] },
       { id: 'customers', label: 'I have a website but need customers', icon: '📊', services: ['marketing-seo', 'marketing-ads'] },
     ],
@@ -182,17 +188,21 @@ export const estimator = {
     { max: Infinity, label: 'Enterprise', color: '#f59e0b', note: 'A large system — best scoped in a discovery workshop.' },
   ],
   weeksPerPoint: 0.6,
-  budgets: ['Under ₹50k', '₹50k–1L', '₹1L–3L', '₹3L–10L', '₹10L+', 'Not sure'],
+  // Same ranges as the enquiry forms (src/data/inquiry.js).
+  budgets: ['Under ₹50,000', '₹50,000 – ₹2 lakh', '₹2 lakh – ₹5 lakh', '₹5 lakh+', 'Not sure yet'],
+  // Typical budget per complexity tier, from the published website cost guide.
+  // Used only to warn when a chosen budget looks too small for the scope.
+  tierMinBudget: { Starter: 0, Growth: 1, Advanced: 2, Enterprise: 2 },
 };
 
 /* ── ROI calculator ─────────────────────────────────────────────────── */
 // Example starting values only — visitors replace them with their own numbers.
 
 export const roiChannels = [
-  { id: 'google', label: 'Google Ads', budget: 30000, other: 10000, leads: 60, conversion: 10, value: 8000 },
-  { id: 'meta', label: 'Meta Ads', budget: 25000, other: 10000, leads: 80, conversion: 6, value: 6000 },
-  { id: 'seo', label: 'SEO', budget: 0, other: 25000, leads: 40, conversion: 12, value: 8000 },
-  { id: 'social', label: 'Social media', budget: 10000, other: 20000, leads: 30, conversion: 8, value: 6000 },
+  { id: 'google', label: 'Google Ads', budget: 30000, other: 10000, leads: 60, conversion: 10, value: 15000, margin: 50 },
+  { id: 'meta', label: 'Meta Ads', budget: 25000, other: 10000, leads: 80, conversion: 8, value: 12000, margin: 50 },
+  { id: 'seo', label: 'SEO', budget: 0, other: 25000, leads: 40, conversion: 12, value: 12000, margin: 50 },
+  { id: 'social', label: 'Social media', budget: 10000, other: 15000, leads: 50, conversion: 10, value: 12000, margin: 50 },
 ];
 
 /* ── Strategy call booking ──────────────────────────────────────────── */
@@ -202,5 +212,6 @@ export const booking = {
   durationMin: 30,
   daysAhead: 14,
   closedWeekdays: [0], // Sunday
-  slots: ['10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00', '18:00'],
+  // 30-minute calls inside opening hours (Mon–Sat 10:00–18:00 IST); the last one ends at 18:00.
+  slots: ['10:00', '10:30', '11:00', '11:30', '12:00', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00', '17:30'],
 };

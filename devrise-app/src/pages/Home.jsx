@@ -3,7 +3,7 @@ import { m as motion, AnimatePresence } from 'framer-motion';
 import { Plus, Minus } from 'lucide-react';
 
 import { QuoteModal } from '../components/QuoteModal';
-import { ToolLinks } from './Tools';
+import { ToolsShowcase } from './Tools';
 import { Hero3D } from '../components/hero3d/Hero3D';
 import { shouldUse3D } from '../components/hero3d/support';
 import { HeroBackdrop, HeroBadgeContent, HeroLines, HeroMarquee } from '../components/hero/HeroClassic';
@@ -274,7 +274,7 @@ export const Home = () => {
       <LazySection><WhyDevRise /></LazySection>
       <LazySection><IndustryExplorer /></LazySection>
       <LazySection><SolutionBuilder3D /></LazySection>
-      <LazySection><ToolLinks heading={<h2 className="mb-8 text-center font-heading text-3xl font-black uppercase sm:text-5xl">Free <span className="text-gradient">planning tools</span></h2>} /></LazySection>
+      <LazySection><ToolsShowcase /></LazySection>
       <LazySection><CapabilitiesSection /></LazySection>
       <LazySection><ProjectsCarousel /></LazySection>
       <LazySection><ClientsSection /></LazySection>

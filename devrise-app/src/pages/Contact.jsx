@@ -8,6 +8,7 @@ import { ServiceFields } from '../components/forms/ServiceFields';
 import { logEvent } from '../lib/analytics';
 import { PageMeta } from '../components/PageMeta';
 import { PAGES } from '../data/seo';
+import { TeamContactCards, OfficeCard, ContactFaq } from '../components/contact/ContactExtras';
 
 export const Contact = () => {
   useEffect(() => { window.scrollTo(0, 0); }, []);
@@ -109,13 +110,16 @@ export const Contact = () => {
                   <Phone size={18} className="text-gray-500" /> +91 7411091256
                 </a>
                 <div className="flex items-center gap-3 text-gray-300">
-                  <MapPin size={18} className="text-gray-500" /> Bangalore, India
+                  <MapPin size={18} className="text-gray-500" /> Frazer Town, Bengaluru
                 </div>
               </div>
               <MagneticButton href="https://wa.me/917411091256" onClick={() => logEvent('Lead', 'WhatsApp Direct', 'Saud')} className="w-full rounded-2xl bg-[#25D366] text-white px-6 py-4 font-bold flex items-center justify-center gap-2 hover:bg-[#1ebd5a] transition-all shadow-lg">
                 <MessageCircle size={20} /> Message on WhatsApp
               </MagneticButton>
             </motion.div>
+
+            <TeamContactCards />
+            <OfficeCard />
           </div>
 
           {/* Contact Form */}
@@ -123,7 +127,7 @@ export const Contact = () => {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.3 }}
-            className="rounded-3xl border border-white/10 bg-gradient-to-br from-card to-card-2 p-8 lg:p-12 relative overflow-hidden"
+            className="h-fit lg:sticky lg:top-28 rounded-3xl border border-white/10 bg-gradient-to-br from-card to-card-2 p-8 lg:p-12 relative overflow-hidden"
           >
             <div className="absolute -top-20 -right-20 w-48 h-48 bg-primary/10 blur-[60px] rounded-full pointer-events-none" />
             <h2 className="text-2xl font-heading font-bold uppercase mb-2">Send an Inquiry</h2>
@@ -166,6 +170,7 @@ export const Contact = () => {
           </motion.div>
 
         </div>
+        <ContactFaq />
       </div>
     </motion.div>
   );

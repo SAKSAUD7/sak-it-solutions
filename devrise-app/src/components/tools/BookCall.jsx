@@ -19,6 +19,9 @@ const slotInstant = (ymd, hm) => new Date(`${ymd}T${hm}:00+05:30`);
 
 export const BookCall = () => {
   const visitorTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const [now] = useState(() => Date.now());
+  // A slot can be booked if it starts at least 1 hour from now.
+  const open = (ymd, hm) => slotInstant(ymd, hm).getTime() > now + 60 * 60000;
   const days = useMemo(() => {
     const out = [];
     const base = new Date();
@@ -26,18 +29,18 @@ export const BookCall = () => {
       const d = new Date(base.getTime() + i * 86400000);
       const { ymd } = zonedParts(d);
       const weekday = new Date(`${ymd}T12:00:00+05:30`).getUTCDay();
-      if (!booking.closedWeekdays.includes(weekday)) out.push(ymd);
+      // Skip closed days and days with no bookable slot left (e.g. late today).
+      if (!booking.closedWeekdays.includes(weekday) && booking.slots.some((s) => open(ymd, s))) out.push(ymd);
     }
     return out;
-  }, []);
+  }, [now]); // eslint-disable-line react-hooks/exhaustive-deps
   const [day, setDay] = useState(days[0]);
   const [slot, setSlot] = useState('');
   const [form, setForm] = useState({ name: '', email: '', phone: '', company: '', needs: '', website: '' });
   const [sent, setSent] = useState(false);
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
-  const [now] = useState(() => Date.now());
-  const available = booking.slots.filter((s) => slotInstant(day, s).getTime() > now + 60 * 60000);
+  const available = booking.slots.filter((s) => open(day, s));
   const fmtDay = (ymd, opts) => new Date(`${ymd}T12:00:00+05:30`).toLocaleDateString('en-IN', { timeZone: booking.timeZone, ...opts });
   const local = (s) => slotInstant(day, s).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   const showLocal = visitorTz !== booking.timeZone && visitorTz !== 'Asia/Calcutta';
