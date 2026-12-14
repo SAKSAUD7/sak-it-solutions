@@ -38,7 +38,7 @@ export const BlogIndex = () => (
 );
 
 export const BlogPost = ({ post }) => {
-  const wa = `https://wa.me/917411091256?text=${encodeURIComponent(`Hi 360 DevRise, I read "${post.title}" and would like a free quote.`)}`;
+  const wa = `https://wa.me/917411091256?text=${encodeURIComponent(`Hi 360DevRise, I read "${post.title}" and would like a free quote.`)}`;
   const related = post.related.map((s) => landings.find((l) => l.slug === s)).filter(Boolean);
   return (
     <motion.article initial={false} animate={{ opacity: 1 }} className="relative px-6 pb-24 pt-36">

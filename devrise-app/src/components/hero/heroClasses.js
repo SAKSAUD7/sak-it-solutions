@@ -1,5 +1,5 @@
 // Class names and copy shared by the React hero and the prerendered hero.
-export const HERO_SUBTITLE = '360 DevRise transforms ideas into high-performance digital products. Web development, UI/UX, and marketing for visionary brands.';
+export const HERO_SUBTITLE = '360DevRise transforms ideas into high-performance digital products. Web development, UI/UX, and marketing for visionary brands.';
 export const HERO_SUBTITLE_CLASS = 'mx-auto mb-12 max-w-xl text-lg md:text-xl text-gray-400 font-light leading-relaxed';
 export const HERO_CTA_CLASS = 'pointer-events-auto group relative inline-block rounded-full bg-white text-black px-10 py-5 font-bold uppercase tracking-widest text-sm transition-all hover:scale-105 hover:bg-gray-200 overflow-hidden cursor-pointer';
 export const HERO_CONTENT_CLASS = 'pointer-events-none relative z-10 max-w-5xl mt-40 md:mt-20 pb-32 md:pb-0';

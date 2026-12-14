@@ -42,7 +42,7 @@ const AnimatedLogoVideo = () => {
             fetchPriority="high"
             decoding="async"
             src="/images/logo_gold.webp" 
-            alt="360 DevRise Gold" 
+            alt="360DevRise logo in gold" 
             className="w-full h-full object-contain mix-blend-screen opacity-100 drop-shadow-[0_0_30px_rgba(255,215,0,0.2)]"
             style={{ filter: 'contrast(2) brightness(0.6)' }}
           />
@@ -67,7 +67,7 @@ const AnimatedLogoVideo = () => {
             loading="lazy"
             decoding="async"
             src="/images/logo_neon.webp" 
-            alt="360 DevRise Neon" 
+            alt="360DevRise logo in neon" 
             className="w-full h-full object-contain drop-shadow-[0_0_40px_rgba(59,130,246,0.8)]"
             style={{ filter: 'contrast(1.5) brightness(0.8)' }}
           />
@@ -92,7 +92,7 @@ const AnimatedLogoVideo = () => {
             loading="lazy"
             decoding="async"
             src="/images/logo_gold.webp" 
-            alt="Glitch" 
+            alt="360DevRise logo, glitch effect" 
             className="w-full h-full object-contain grayscale opacity-40 brightness-200"
           />
         </motion.div>
@@ -163,7 +163,7 @@ export const About = () => {
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400">The Future</span>
             </h1>
             <p className="text-gray-400 text-lg sm:text-xl max-w-3xl mx-auto leading-relaxed">
-              Based in Bangalore, India, 360 DevRise was founded with a singular mission: to bridge the gap between stunning visual design and hardcore software engineering. We don't just build websites; we architect digital empires.
+              Based in Bangalore, India, 360DevRise was founded with a singular mission: to bridge the gap between stunning visual design and hardcore software engineering. We don't just build websites; we architect digital empires.
             </p>
             <AnimatedLogoVideo />
           </motion.div>
@@ -210,7 +210,7 @@ export const About = () => {
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400">Founder</span>
               </h2>
               <p className="text-gray-300 text-lg leading-relaxed border-l-2 border-primary/30 pl-6">
-                360 DevRise is led by founder <strong className="text-white">Saud Ali Khan</strong>. 
+                360DevRise is led by founder <strong className="text-white">Saud Ali Khan</strong>. 
                 Combining deep expertise in software architecture and performance marketing, Saud leads a lean, highly skilled team of developers and designers.
               </p>
               <p className="text-gray-400 leading-relaxed">
@@ -236,7 +236,7 @@ export const About = () => {
                   </div>
                   <div>
                     <div className="font-bold text-white text-sm">Saud Ali Khan</div>
-                    <div className="text-xs text-gray-500 uppercase tracking-widest">Founder, 360 DevRise</div>
+                    <div className="text-xs text-gray-500 uppercase tracking-widest">Founder, 360DevRise</div>
                   </div>
                 </div>
               </div>

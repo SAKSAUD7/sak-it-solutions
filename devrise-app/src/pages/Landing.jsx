@@ -13,7 +13,7 @@ import { guidesForSolution, toolLinks } from '../data/relatedLinks';
 const fade = { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '-60px' } };
 
 export const Landing = ({ page }) => {
-  const wa = `https://wa.me/917411091256?text=${encodeURIComponent(`Hi 360 DevRise, I found you searching for "${page.keyword}". I'd like a free quote.`)}`;
+  const wa = `https://wa.me/917411091256?text=${encodeURIComponent(`Hi 360DevRise, I found you searching for "${page.keyword}". I'd like a free quote.`)}`;
   const related = page.services.map((id) => services.find((s) => s.id === id)).filter(Boolean);
   const work = page.projects.map((id) => projects.find((p) => p.id === id)).filter(Boolean);
 
@@ -89,7 +89,7 @@ export const Landing = ({ page }) => {
             <div className="grid gap-5 md:grid-cols-3">
               {work.map((p) => (
                 <Link key={p.id} to={`/projects/${p.id}`} className="group overflow-hidden rounded-[1.75rem] border border-white/10 bg-card transition-all hover:-translate-y-1 hover:border-primary/50">
-                  <div className="aspect-video overflow-hidden bg-black"><img src={p.image} alt={`${p.title} — built by 360 DevRise`} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>
+                  <div className="aspect-video overflow-hidden bg-black"><img src={p.image} alt={`${p.title} — built by 360DevRise`} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>
                   <div className="p-6">
                     <div className="text-[10px] font-bold uppercase tracking-widest text-primary">{p.category}</div>
                     <h3 className="mt-1 flex items-center justify-between font-heading text-lg font-bold uppercase text-white">{p.title}<ArrowUpRight size={18} className="text-gray-500 group-hover:text-white" /></h3>

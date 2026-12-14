@@ -82,7 +82,7 @@ export const services = [
       { q: "Will I own the source code?", a: "Yes. Upon project completion and final payment, you retain 100% intellectual property ownership of the codebase." }
     ],
     testimonial: {
-      quote: "We needed a platform capable of handling thousands of medical records securely. The microservices architecture 360 DevRise implemented is bulletproof.",
+      quote: "We needed a platform capable of handling thousands of medical records securely. The microservices architecture 360DevRise implemented is bulletproof.",
       author: "Dr. James O.",
       role: "Chief Medical Officer"
     },
@@ -112,7 +112,7 @@ export const services = [
       { q: "Why choose Native iOS over Cross-platform?", a: "Native iOS provides absolute maximum performance, the most fluid animations, and direct access to Apple-specific hardware like the LiDAR scanner or Neural Engine." }
     ],
     testimonial: {
-      quote: "The UI feels incredibly smooth. We tried building it cross-platform before, but going Native with 360 DevRise made it feel like a true Apple app.",
+      quote: "The UI feels incredibly smooth. We tried building it cross-platform before, but going Native with 360DevRise made it feel like a true Apple app.",
       author: "Elena R.",
       role: "Product Founder"
     },
@@ -138,7 +138,7 @@ export const services = [
       { q: "Do you implement Material Design?", a: "Yes, our designs strictly adhere to Google's Material Design 3 principles for intuitive and native-feeling user experiences." }
     ],
     testimonial: {
-      quote: "We have users on hundreds of different Android models globally. 360 DevRise ensured the app performed flawlessly on older devices and flagships alike.",
+      quote: "We have users on hundreds of different Android models globally. 360DevRise ensured the app performed flawlessly on older devices and flagships alike.",
       author: "David M.",
       role: "Head of Mobile"
     },
@@ -226,7 +226,7 @@ export const services = [
       { q: "Do you handle video production?", a: "Yes. We offer scriptwriting, video editing, and motion graphics specifically optimized for short-form content like Reels and Shorts." }
     ],
     testimonial: {
-      quote: "Our LinkedIn presence was nonexistent. 360 DevRise built a content strategy that positioned our CEO as an industry thought leader within weeks.",
+      quote: "Our LinkedIn presence was nonexistent. 360DevRise built a content strategy that positioned our CEO as an industry thought leader within weeks.",
       author: "Jessica M.",
       role: "PR Manager"
     },
@@ -340,7 +340,7 @@ export const services = [
       { q: "Do you integrate SMS reminders?", a: "We integrate Twilio or local SMS providers to send automated confirmations and reminders, drastically reducing no-show rates." }
     ],
     testimonial: {
-      quote: "Our clinic needed a booking system that handled 4 different doctor schedules and deposit payments. 360 DevRise delivered exactly what we needed.",
+      quote: "Our clinic needed a booking system that handled 4 different doctor schedules and deposit payments. 360DevRise delivered exactly what we needed.",
       author: "Dr. Sarah K.",
       role: "Clinic Director"
     },
@@ -394,7 +394,7 @@ export const services = [
       { q: "Who owns the code?", a: "You do. We build it, deploy it to your servers (AWS/GCP), and hand over full intellectual property rights." }
     ],
     testimonial: {
-      quote: "We replaced three different clunky software subscriptions with one custom dashboard built by 360 DevRise. It does exactly what we need.",
+      quote: "We replaced three different clunky software subscriptions with one custom dashboard built by 360DevRise. It does exactly what we need.",
       author: "James T.",
       role: "Operations Manager"
     },

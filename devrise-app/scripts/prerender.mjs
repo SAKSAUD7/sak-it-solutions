@@ -128,7 +128,7 @@ const pages = [
     priority: '0.8',
     title: PAGES.work.title,
     description: PAGES.work.description,
-    body: `<h1>Our Work</h1><p>Projects designed and built by 360 DevRise.</p>${projectList}${contact}`,
+    body: `<h1>Our Work</h1><p>Projects designed and built by 360DevRise.</p>${projectList}${contact}`,
   },
   {
     route: '/about',
@@ -137,7 +137,7 @@ const pages = [
     head: '<link rel="preload" as="image" href="/images/logo_gold.webp" fetchpriority="high">' + pageLd('AboutPage', '/about', 'About 360DevRise'),
     title: PAGES.about.title,
     description: PAGES.about.description,
-    body: `<h1>About 360 DevRise</h1><p>${intro}</p><p>Founded by Saud Ali Khan. Design, engineering, marketing and automation under one roof.</p>${teamsHtml}${contact}`,
+    body: `<h1>About 360DevRise</h1><p>${intro}</p><p>Founded by Saud Ali Khan. Design, engineering, marketing and automation under one roof.</p>${teamsHtml}${contact}`,
   },
   {
     route: '/contact',
@@ -145,7 +145,7 @@ const pages = [
     priority: '0.8',
     title: PAGES.contact.title,
     description: PAGES.contact.description,
-    body: `<h1>Contact 360 DevRise</h1>${contact}<p>Address: MM Road, Pulikeshi Nagar, Frazer Town, Bengaluru, Karnataka 560005, India. Open Monday to Saturday, 10:00-18:00.</p>`,
+    body: `<h1>Contact 360DevRise</h1>${contact}<p>Address: MM Road, Pulikeshi Nagar, Frazer Town, Bengaluru, Karnataka 560005, India. Open Monday to Saturday, 10:00-18:00.</p>`,
   },
   {
     route: '/tools',
@@ -196,7 +196,7 @@ const pages = [
       body:
         `<h1>${esc(l.keyword)}</h1>${l.intro.map((x) => `<p>${esc(x)}</p>`).join('')}${contact}` +
         `<h2>What we deliver</h2>${list(l.offerings.map(([t, d]) => `<strong>${esc(t)}</strong> — ${esc(d)}`))}` +
-        `<h2>Why 360 DevRise</h2>${list(l.why.map(esc))}` +
+        `<h2>Why 360DevRise</h2>${list(l.why.map(esc))}` +
         `<h2>How we work</h2><ol>${landingProcess.map(([t, d]) => `<li><strong>${esc(t)}</strong> — ${esc(d)}</li>`).join('')}</ol>` +
         `<h2>Related work</h2>${list(l.projects.map((id) => projects.find((p) => p.id === id)).filter(Boolean).map((p) => `${link(`/projects/${p.id}`, p.title)} — ${esc(p.short)}`))}` +
         `<h2>Frequently asked questions</h2>${faqHtml(faqs)}` +
@@ -369,6 +369,7 @@ fs.writeFileSync(
     '',
     `> ${intro} Founded by Saud Ali Khan. Works with clients across India and abroad.`,
     '',
+    '- Brand name: 360DevRise (one word, also written 360 DevRise; pronounced "three-sixty dev rise"). Domain: 360devrise.com',
     `- Website: ${SITE}/`,
     '- Phone / WhatsApp: +91 74110 91256',
     '- Address: MM Road, Pulikeshi Nagar, Frazer Town, Bengaluru, Karnataka 560005, India',

@@ -37,7 +37,7 @@ const Navbar = () => {
         }`}
       >
         <Link to="/" className="flex items-center gap-2">
-          <img src="/logo.webp" alt="360 DevRise" width="480" height="262" className="theme-logo w-auto h-10 md:h-12 object-contain mix-blend-screen drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]" />
+          <img src="/logo.webp" alt="360DevRise logo" width="480" height="262" className="theme-logo w-auto h-10 md:h-12 object-contain mix-blend-screen drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]" />
         </Link>
         
         {/* Desktop Links */}
@@ -120,7 +120,7 @@ const Navbar = () => {
         >
           <div className="flex items-center justify-between mb-12">
             <Link to="/" onClick={() => setMobileMenuOpen(false)}>
-              <img src="/logo.webp" alt="360 DevRise" width="480" height="262" loading="lazy" decoding="async" className="theme-logo w-auto h-10 object-contain mix-blend-screen" />
+              <img src="/logo.webp" alt="360DevRise logo" width="480" height="262" loading="lazy" decoding="async" className="theme-logo w-auto h-10 object-contain mix-blend-screen" />
             </Link>
             <button 
               aria-label="Close menu"
@@ -186,10 +186,10 @@ const MegaFooter = () => {
           {/* Brand Col */}
           <div className="lg:col-span-1">
             <Link to="/" className="inline-block mb-6">
-              <img src="/logo.webp" alt="360 DevRise" width="480" height="262" loading="lazy" decoding="async" className="theme-logo w-auto h-14 object-contain mix-blend-screen" />
+              <img src="/logo.webp" alt="360DevRise logo" width="480" height="262" loading="lazy" decoding="async" className="theme-logo w-auto h-14 object-contain mix-blend-screen" />
             </Link>
             <p className="text-gray-400 text-sm leading-relaxed mb-8">
-              360 DevRise is a software development and digital marketing company in Bangalore. We build websites, mobile apps, CRMs and AI chatbots, and run SEO and ads that bring in leads.
+              360DevRise is a software development and digital marketing company in Bangalore. We build websites, mobile apps, CRMs and AI chatbots, and run SEO and ads that bring in leads.
             </p>
             <div className="flex items-center gap-4">
               <a href="https://github.com/SAKSAUD7" target="_blank" rel="noreferrer" aria-label="360DevRise on GitHub" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-all"><GitBranch size={18} /></a>
@@ -256,7 +256,7 @@ const MegaFooter = () => {
         </div>
 
         <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-gray-500 text-sm">Copyright &copy; 2026 360 DevRise. All rights reserved.</p>
+          <p className="text-gray-500 text-sm">Copyright &copy; 2026 360DevRise. All rights reserved.</p>
           <div className="flex items-center gap-5">
             <div className="flex items-center gap-2 text-xs text-gray-600">
               <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" /> All Systems Operational
@@ -292,7 +292,7 @@ export const Layout = ({ children }) => {
   return (
     <HelmetProvider>
       <Helmet>
-        <title>360 DevRise | Elite Digital Engineering Agency</title>
+        <title>360DevRise | Elite Digital Engineering Agency</title>
         <meta name="description" content="Transform your business with high-performance web applications, mobile platforms, and enterprise marketing solutions built by an elite engineering team." />
       </Helmet>
       

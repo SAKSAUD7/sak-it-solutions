@@ -310,7 +310,7 @@ export const WhyDevRise = () => {
               {...reveal()}
               className="mb-4 inline-block rounded-full border border-secondary/30 bg-secondary/10 px-4 py-1 text-xs font-bold uppercase tracking-wider text-secondary"
             >
-              Why 360 DevRise
+              Why 360DevRise
             </motion.div>
             <motion.h2 {...reveal(0.05)} className="font-heading text-5xl font-black uppercase tracking-tight sm:text-7xl">
               Built <span className="text-gradient">Different</span>
