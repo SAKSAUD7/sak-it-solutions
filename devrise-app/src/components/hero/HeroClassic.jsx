@@ -22,7 +22,7 @@ export const HeroBackdrop = () => (
 
 export const HeroBadgeContent = () => (
   <>
-    <span className="h-2 w-2 animate-pulse rounded-full bg-green-500" /> Web &amp; App Development · Bangalore
+    <span className="h-2 w-2 animate-pulse rounded-full bg-green-500" /> 360DevRise · Web &amp; App Development · Bangalore
   </>
 );
 

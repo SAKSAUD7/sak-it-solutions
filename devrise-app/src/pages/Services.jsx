@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { m as motion } from 'framer-motion';
-import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { services } from '../data/services.jsx';
 import { ArrowRight, Sparkles } from 'lucide-react';
@@ -8,6 +7,8 @@ import { HoverTilt as Tilt } from '../components/ui/HoverTilt';
 import { logEvent } from '../lib/analytics';
 import { SolutionBuilder3D } from '../components/SolutionBuilder3D';
 import { TeamsSection } from '../components/TeamsSection';
+import { PageMeta } from '../components/PageMeta';
+import { PAGES } from '../data/seo';
 
 export const Services = () => {
   useEffect(() => {
@@ -25,19 +26,7 @@ export const Services = () => {
       transition={{ duration: 0.5 }}
       className="min-h-screen pt-32 pb-24 px-6 relative overflow-hidden bg-background"
     >
-      <Helmet>
-        <title>Services | Software, App &amp; Marketing Agency Bangalore | 360DevRise</title>
-        <meta name="description" content="360 DevRise offers enterprise web development, mobile app engineering, SEO, and digital marketing services in Bangalore." />
-        <meta name="keywords" content="web development services, mobile app development, SEO services bangalore, digital marketing agency, 360devrise services" />
-        <link rel="canonical" href="https://www.360devrise.com/services" />
-        <meta property="og:title" content="Our Services | 360DevRise Bangalore" />
-        <meta property="og:description" content="360 DevRise offers enterprise web development, mobile app engineering, and SEO services." />
-        <meta property="og:url" content="https://www.360devrise.com/services" />
-        <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Our Services | 360DevRise Bangalore" />
-        <meta name="twitter:description" content="360 DevRise offers enterprise web development, mobile app engineering, and SEO services." />
-      </Helmet>
+      <PageMeta {...PAGES.services} />
 
       {/* Background */}
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />

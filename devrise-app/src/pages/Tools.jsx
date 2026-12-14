@@ -1,26 +1,19 @@
 import { Suspense } from 'react';
 import { m as motion } from 'framer-motion';
-import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 
 import { IndustryExplorer } from '../components/tools/IndustryExplorer';
 
 import { tools } from './toolList';
+import { PageMeta } from '../components/PageMeta';
+import { Breadcrumbs } from '../components/Breadcrumbs';
 
-const SITE = 'https://www.360devrise.com';
 
 
 const Page = ({ title, description, path, children }) => (
   <motion.div initial={false} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }} className="relative min-h-screen overflow-hidden pt-24">
-    <Helmet>
-      <title>{title}</title>
-      <meta name="description" content={description} />
-      <link rel="canonical" href={SITE + path} />
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
-      <meta property="og:url" content={SITE + path} />
-    </Helmet>
+    <PageMeta title={title} description={description} path={path} />
     <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:40px_40px]" />
     <div className="pointer-events-none absolute left-1/2 top-0 h-[600px] w-[800px] -translate-x-1/2 rounded-full bg-primary/10 blur-[140px]" />
     <div className="relative z-10">{children}</div>
@@ -28,7 +21,8 @@ const Page = ({ title, description, path, children }) => (
 );
 
 export const ToolPage = ({ tool }) => (
-  <Page title={tool.title} description={tool.desc} path={tool.path}>
+  <Page title={tool.title} description={tool.description} path={tool.path}>
+    <Breadcrumbs className="mx-auto max-w-5xl px-6 pt-6 text-center" items={[{ to: '/', label: 'Home' }, { to: '/tools', label: 'Free Tools' }, { label: tool.name }]} />
     <Suspense fallback={<div className="min-h-[60vh]" />}><tool.Component /></Suspense>
     <ToolLinks exclude={tool.path} />
   </Page>

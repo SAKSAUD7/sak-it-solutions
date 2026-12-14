@@ -1,11 +1,15 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { m as motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, ExternalLink, X, ChevronLeft, ChevronRight, CheckCircle2, Code2, Database, Globe, Layers, GitBranch } from 'lucide-react';
+import { ExternalLink, X, ChevronLeft, ChevronRight, CheckCircle2, Code2, Database, Globe, Layers, GitBranch } from 'lucide-react';
 import { projects } from '../data/projects';
 import { MagneticButton } from '../components/ui/MagneticButton';
-import { Helmet } from 'react-helmet-async';
 import { logEvent } from '../lib/analytics';
+import { PageMeta } from '../components/PageMeta';
+import { projectMeta } from '../data/seo';
+import { RelatedLinks } from '../components/RelatedLinks';
+import { solutionsForProject, toolLinks } from '../data/relatedLinks';
+import { Breadcrumbs } from '../components/Breadcrumbs';
 
 // Lightbox modal for gallery images
 const Lightbox = ({ images, activeIndex, onClose, onPrev, onNext }) => (
@@ -95,21 +99,7 @@ export const ProjectDetail = () => {
       transition={{ duration: 0.4 }}
       className="min-h-screen pb-0"
     >
-      <Helmet>
-        <title>{`${project.title} | Case Study | 360DevRise`}</title>
-        <meta name="description" content={project.short} />
-        <meta name="keywords" content={`${project.title.toLowerCase()}, 360devrise case study, ${project.category.toLowerCase()} portfolio, software company bangalore`} />
-        <link rel="canonical" href={`https://www.360devrise.com/projects/${project.id}`} />
-        <meta property="og:title" content={`${project.title} | 360DevRise Case Study`} />
-        <meta property="og:description" content={project.short} />
-        <meta property="og:url" content={`https://www.360devrise.com/projects/${project.id}`} />
-        <meta property="og:type" content="article" />
-        {project.image && <meta property="og:image" content={`https://www.360devrise.com${project.image}`} />}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={`${project.title} | 360DevRise`} />
-        <meta name="twitter:description" content={project.short} />
-        {project.image && <meta name="twitter:image" content={`https://www.360devrise.com${project.image}`} />}
-      </Helmet>
+      <PageMeta {...projectMeta(project)} type="article" />
 
       {lightboxIndex !== null && (
         <Lightbox
@@ -135,9 +125,7 @@ export const ProjectDetail = () => {
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto w-full px-6 py-24 pt-36">
-          <Link to="/" className="inline-flex items-center gap-2 mb-8 text-xs uppercase tracking-widest font-bold text-gray-500 hover:text-white transition-colors">
-            <ArrowLeft size={14} /> Back to Portfolio
-          </Link>
+          <Breadcrumbs className="mb-8" items={[{ to: '/', label: 'Home' }, { to: '/work', label: 'Work' }, { label: project.title }]} />
 
           <div className="flex flex-wrap gap-3 mb-6">
             <span className={`inline-block rounded-full bg-gradient-to-r ${gradColor} px-4 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-lg`}>
@@ -369,6 +357,11 @@ export const ProjectDetail = () => {
           </div>
         </div>
       </div>
+
+      <RelatedLinks className="py-16" groups={[
+        { heading: 'Solutions for projects like this', links: solutionsForProject(project.id) },
+        { heading: 'Plan your project', links: toolLinks },
+      ]} />
 
       {/* ── Related projects ─────────────────────────────── */}
       <RelatedProjects currentId={project.id} category={project.category} />

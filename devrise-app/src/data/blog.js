@@ -6,6 +6,8 @@
 export const posts = [
   {
     slug: 'website-development-cost-bangalore',
+    seoTitle: 'Website Development Cost in Bangalore (2026)',
+    metaDescription: 'What a website costs in Bangalore: what drives the price, what each budget range gets you, timelines and running costs, and how to avoid overpaying.',
     title: 'How Much Does a Website Cost in Bangalore? (2026 Guide)',
     description: 'What decides the price of a website in Bangalore: pages, design, features, content and integrations, what each budget range usually gets you, and how to avoid overpaying.',
     keyword: 'website development cost in Bangalore',
@@ -50,6 +52,8 @@ export const posts = [
   },
   {
     slug: 'mobile-app-development-cost-india',
+    seoTitle: 'App Development Cost & Timeline in India (2026)',
+    metaDescription: 'What drives the cost of an Android or iOS app in India, native vs cross-platform, typical timelines and the hidden costs to plan for.',
     title: 'Mobile App Development Cost & Timeline in India (2026)',
     description: 'What drives the cost of building an Android or iOS app in India, native vs cross-platform, typical timelines, and the hidden costs to plan for before you start.',
     keyword: 'app development cost in India',
@@ -92,6 +96,8 @@ export const posts = [
   },
   {
     slug: 'how-to-choose-software-development-company-bangalore',
+    seoTitle: 'How to Choose a Software Company in Bangalore',
+    metaDescription: 'A practical checklist for hiring a software, website or app company in Bangalore: portfolio, process, pricing, code ownership and red flags.',
     title: 'How to Choose a Software Development Company in Bangalore: 10-Point Checklist',
     description: 'A practical checklist for hiring a software, website or app development company in Bangalore: portfolio, process, pricing, code ownership, support and the red flags to avoid.',
     keyword: 'best software development company in Bangalore',
@@ -136,6 +142,8 @@ export const posts = [
   },
   {
     slug: 'whatsapp-chatbot-for-business-india',
+    seoTitle: 'WhatsApp Chatbot for Business in India: Guide',
+    metaDescription: 'How WhatsApp Business API chatbots work, how they differ from the Business app, what they automate, how Meta charges and how to launch one.',
     title: 'WhatsApp Chatbot for Business in India: A Complete Guide',
     description: 'How WhatsApp Business API chatbots work, the difference from the WhatsApp Business app, what they can automate, how Meta charges, and how to launch one for your business in India.',
     keyword: 'WhatsApp chatbot for business',
@@ -179,6 +187,8 @@ export const posts = [
   },
   {
     slug: 'rank-business-on-google-maps-bangalore',
+    seoTitle: 'How to Rank on Google Maps in Bangalore',
+    metaDescription: 'Local SEO for Bangalore businesses: optimise your Google Business Profile, get reviews, keep your name, address and phone consistent.',
     title: 'How to Rank Your Business on Google Maps in Bangalore (Local SEO Guide)',
     description: 'Step-by-step local SEO for Bangalore businesses: set up and optimise your Google Business Profile, get reviews, keep your name, address and phone consistent, and build local pages.',
     keyword: 'local SEO Bangalore',

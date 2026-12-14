@@ -1,6 +1,5 @@
 import { useState, useRef, useCallback, lazy } from 'react';
 import { m as motion, AnimatePresence } from 'framer-motion';
-import { Helmet } from 'react-helmet-async';
 import { Plus, Minus } from 'lucide-react';
 
 import { QuoteModal } from '../components/QuoteModal';
@@ -12,6 +11,8 @@ import { HERO_BADGE_CLASS, HERO_CONTENT_CLASS, HERO_CTA_CLASS, HERO_H1_CLASS, HE
 import { HeroErrorBoundary } from '../components/hero3d/HeroErrorBoundary';
 import { LazySection } from '../components/LazySection';
 import { homeFaqs } from '../data/homeFaqs';
+import { PageMeta } from '../components/PageMeta';
+import { PAGES } from '../data/seo';
 
 // Sections below the hero load their code and render only when scrolled near.
 const named = (load, name) => lazy(() => load().then((m) => ({ default: m[name] })));
@@ -265,18 +266,7 @@ const FAQSection = () => {
 export const Home = () => {
   return (
     <motion.div initial={false} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>
-      <Helmet>
-        <title>360DevRise | Software, Website & App Development Company in Bangalore</title>
-        <meta name="description" content="360 DevRise is a software development company in Bangalore building websites, mobile apps, CRMs and AI WhatsApp chatbots, plus SEO and Google & Meta Ads. Free quote: +91 74110 91256." />
-        <link rel="canonical" href="https://www.360devrise.com/" />
-        <meta property="og:title" content="360DevRise | Software, Website & App Development Company in Bangalore" />
-        <meta property="og:description" content="360 DevRise is a software development company in Bangalore building websites, mobile apps, CRMs and AI WhatsApp chatbots, plus SEO and Google & Meta Ads. Free quote: +91 74110 91256." />
-        <meta property="og:url" content="https://www.360devrise.com/" />
-        <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="360DevRise | Software, Website & App Development Company in Bangalore" />
-        <meta name="twitter:description" content="Elite software company in Bangalore specializing in custom web applications, native mobile apps, and technical SEO." />
-      </Helmet>
+      <PageMeta {...PAGES.home} />
       <Hero />
       {/* Below the fold: the browser skips layout/paint until these scroll near. */}
       <div className="cv-sections">

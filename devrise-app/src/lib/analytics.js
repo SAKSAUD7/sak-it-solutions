@@ -23,9 +23,32 @@ function load() {
 
 const run = (fn) => (ga ? fn(ga) : queue.push(fn));
 
+// Send a GA4 event with snake_case name and parameters.
+export const trackEvent = (name, params = {}) => run((g) => g.event(name, params));
+
+// Every WhatsApp, phone and email link on the site, tracked in one place.
+// Mark generate_lead, whatsapp_click and phone_click as key events in GA4 Admin.
+const trackContactClicks = () => {
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest?.('a[href]');
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    const name = href.startsWith('tel:') ? 'phone_click'
+      : href.startsWith('mailto:') ? 'email_click'
+        : /(^|\/\/)wa\.me\//.test(href) ? 'whatsapp_click' : null;
+    if (!name) return;
+    trackEvent(name, {
+      link_url: href.split('?')[0],
+      placement: (a.dataset.track || a.getAttribute('aria-label') || a.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60),
+      page_path: window.location.pathname,
+    });
+  }, { capture: true });
+};
+
 // Load on the first interaction, or 10 s after the page has loaded.
 export const initGA = () => {
   if (typeof window === 'undefined') return;
+  trackContactClicks();
   const events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
   const start = () => {
     events.forEach((e) => window.removeEventListener(e, start));
@@ -43,7 +66,24 @@ export const logPageView = () => {
   run((g) => g.send({ hitType: 'pageview', page }));
 };
 
-// Log a custom event
+const snake = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40);
+
+// Older (category, action, label) calls, mapped to GA4 event names:
+// lead forms -> generate_lead, tools -> tool_start / tool_complete /
+// tool_interaction, anything else -> snake_case(action).
 export const logEvent = (category, action, label) => {
-  run((g) => g.event({ category, action, label }));
+  if (category === 'Lead') {
+    // WhatsApp links are counted once by trackContactClicks().
+    if (/whatsapp/i.test(action)) return;
+    trackEvent('generate_lead', { form_name: snake(String(action).replace(/\s*submission$/i, '')) || 'form', form_detail: label });
+    return;
+  }
+  if (String(category).startsWith('Tool: ')) {
+    const tool = snake(category.slice(6));
+    if (action === 'Start') trackEvent('tool_start', { tool });
+    else if (action === 'Complete') trackEvent('tool_complete', { tool });
+    else trackEvent('tool_interaction', { tool, step: snake(action), detail: label });
+    return;
+  }
+  trackEvent(snake(action), { event_category: category, event_label: label });
 };

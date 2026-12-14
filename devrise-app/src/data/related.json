@@ -1,0 +1,152 @@
+{
+  "solutions": [
+    {
+      "slug": "software-development-company-bangalore",
+      "nav": "Software Development Company",
+      "services": [
+        "web-dynamic",
+        "web-enterprise",
+        "platform-dashboard",
+        "app-crossplatform"
+      ],
+      "projects": [
+        "mbs-logistics",
+        "ninja-park",
+        "bsm-platform"
+      ]
+    },
+    {
+      "slug": "website-development-company-bangalore",
+      "nav": "Website Development Bangalore",
+      "services": [
+        "web-static",
+        "web-dynamic",
+        "marketing-seo"
+      ],
+      "projects": [
+        "ma-electricals",
+        "stravion-construction",
+        "crumblee-web"
+      ]
+    },
+    {
+      "slug": "mobile-app-development-company-bangalore",
+      "nav": "App Development Bangalore",
+      "services": [
+        "app-crossplatform",
+        "app-android",
+        "app-ios"
+      ],
+      "projects": [
+        "physio-care",
+        "blink-wash",
+        "7chats-platform"
+      ]
+    },
+    {
+      "slug": "digital-marketing-agency-bangalore",
+      "nav": "Digital Marketing Bangalore",
+      "services": [
+        "marketing-seo",
+        "marketing-ads",
+        "marketing-social"
+      ],
+      "projects": [
+        "ma-electricals",
+        "stravion-construction"
+      ]
+    },
+    {
+      "slug": "seo-services-bangalore",
+      "nav": "SEO Services Bangalore",
+      "services": [
+        "marketing-seo",
+        "web-static"
+      ],
+      "projects": [
+        "ma-electricals",
+        "crumblee-web"
+      ]
+    },
+    {
+      "slug": "ecommerce-website-development-bangalore",
+      "nav": "E-commerce Development",
+      "services": [
+        "platform-ecommerce",
+        "marketing-ads"
+      ],
+      "projects": [
+        "crumblee-web",
+        "flexi-pdf"
+      ]
+    },
+    {
+      "slug": "whatsapp-chatbot-development-india",
+      "nav": "WhatsApp Chatbot Development",
+      "services": [
+        "ai-whatsapp",
+        "ai-workflow"
+      ],
+      "projects": [
+        "7chats-platform",
+        "bsm-platform"
+      ]
+    },
+    {
+      "slug": "crm-booking-software-development-india",
+      "nav": "CRM & Booking Software",
+      "services": [
+        "platform-booking",
+        "platform-dashboard",
+        "ai-workflow"
+      ],
+      "projects": [
+        "ninja-park",
+        "mbs-logistics",
+        "bsm-platform"
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "slug": "website-development-cost-bangalore",
+      "title": "How Much Does a Website Cost in Bangalore? (2026 Guide)",
+      "solutions": [
+        "website-development-company-bangalore",
+        "ecommerce-website-development-bangalore"
+      ]
+    },
+    {
+      "slug": "mobile-app-development-cost-india",
+      "title": "Mobile App Development Cost & Timeline in India (2026)",
+      "solutions": [
+        "mobile-app-development-company-bangalore",
+        "software-development-company-bangalore"
+      ]
+    },
+    {
+      "slug": "how-to-choose-software-development-company-bangalore",
+      "title": "How to Choose a Software Development Company in Bangalore: 10-Point Checklist",
+      "solutions": [
+        "software-development-company-bangalore",
+        "crm-booking-software-development-india"
+      ]
+    },
+    {
+      "slug": "whatsapp-chatbot-for-business-india",
+      "title": "WhatsApp Chatbot for Business in India: A Complete Guide",
+      "solutions": [
+        "whatsapp-chatbot-development-india",
+        "crm-booking-software-development-india"
+      ]
+    },
+    {
+      "slug": "rank-business-on-google-maps-bangalore",
+      "title": "How to Rank Your Business on Google Maps in Bangalore (Local SEO Guide)",
+      "solutions": [
+        "seo-services-bangalore",
+        "digital-marketing-agency-bangalore"
+      ]
+    }
+  ]
+}

@@ -1,10 +1,11 @@
 import { m as motion } from 'framer-motion';
-import { Helmet } from 'react-helmet-async';
 import { HowItWorks } from '../components/HowItWorks';
 import { SolutionBuilder3D } from '../components/SolutionBuilder3D';
 import { Code2, Globe2, Lightbulb, Users2 } from 'lucide-react';
 import CountUpModule from 'react-countup';
 import { TeamsSection } from '../components/TeamsSection';
+import { PageMeta } from '../components/PageMeta';
+import { PAGES } from '../data/seo';
 const CountUp = CountUpModule.default || CountUpModule;
 
 // Defined outside About so React doesn't recreate it on every render.
@@ -141,19 +142,7 @@ export const About = () => {
       transition={{ duration: 0.5 }}
       className="bg-background pt-32"
     >
-      <Helmet>
-        <title>About 360DevRise | Software Company in Frazer Town, Bangalore</title>
-        <meta name="description" content="Meet Saud Ali Khan, the founder of 360 DevRise. We are a premium software company and digital engineering agency from Bangalore, building world-class platforms." />
-        <meta name="keywords" content="about 360devrise, 360 devrise founder, software company bangalore, web agency bangalore, saud ali khan" />
-        <link rel="canonical" href="https://www.360devrise.com/about" />
-        <meta property="og:title" content="About 360DevRise | Software Company in Frazer Town, Bangalore" />
-        <meta property="og:description" content="Meet Saud Ali Khan, the founder of 360 DevRise. We are a premium software company and digital engineering agency from Bangalore." />
-        <meta property="og:url" content="https://www.360devrise.com/about" />
-        <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="About 360DevRise" />
-        <meta name="twitter:description" content="Meet Saud Ali Khan, the founder of 360 DevRise." />
-      </Helmet>
+      <PageMeta {...PAGES.about} />
 
       {/* Hero Section */}
       <section className="relative px-6 py-20 lg:py-32 overflow-hidden">

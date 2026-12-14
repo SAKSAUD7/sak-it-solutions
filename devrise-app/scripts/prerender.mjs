@@ -2,6 +2,7 @@
 // engines and AI crawlers that don't run JavaScript still get each page's real
 // title, description and content. React replaces the static markup on load.
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
@@ -20,15 +21,34 @@ const { posts } = await vite.ssrLoadModule('/src/data/blog.js');
 const { landingIndex } = await vite.ssrLoadModule('/src/data/landingIndex.js');
 const { homeFaqs } = await vite.ssrLoadModule('/src/data/homeFaqs.js');
 const { teams } = await vite.ssrLoadModule('/src/data/teams.js');
+// Titles/descriptions shared with the React pages (src/data/seo.js).
+const { PAGES, serviceMeta, projectMeta, postMeta, ogImageFor } = await vite.ssrLoadModule('/src/data/seo.js');
+const { tools } = await vite.ssrLoadModule('/src/pages/toolList.js');
+const toolMeta = Object.fromEntries(tools.map((t) => [t.path, { title: t.title, description: t.description }]));
 // The router/footer use the small index; make sure it matches the full content.
 if (JSON.stringify(landingIndex.map((l) => [l.slug, l.nav])) !== JSON.stringify(landings.map((l) => [l.slug, l.nav]))) {
   throw new Error('src/data/landingIndex.js does not match src/data/landing.js (slug/nav)');
+}
+// Small relation map (solutions <-> services <-> guides <-> case studies) so
+// pages can cross-link without loading the large content files. Regenerated
+// here; if the committed copy is stale the build stops so it gets committed.
+const relatedData = {
+  solutions: landings.map((l) => ({ slug: l.slug, nav: l.nav, services: l.services, projects: l.projects })),
+  posts: posts.map((p) => ({ slug: p.slug, title: p.title, solutions: p.related })),
+};
+const relatedFile = path.join(root, 'src/data/related.json');
+const relatedJson = JSON.stringify(relatedData, null, 2) + '\n';
+const relatedOld = fs.existsSync(relatedFile) ? fs.readFileSync(relatedFile, 'utf8').replace(/\r\n/g, '\n') : '';
+if (relatedOld !== relatedJson) {
+  fs.writeFileSync(relatedFile, relatedJson);
+  throw new Error('src/data/related.json was out of date and has been regenerated. Run the build again and commit it.');
 }
 const { BLOG_TITLE, BLOG_DESC } = await vite.ssrLoadModule('/src/pages/Blog.jsx');
 // The home hero is rendered from the same component React uses, so the first
 // paint is the real hero (no swap when React takes over; LCP = first paint).
 const { HeroStatic } = await vite.ssrLoadModule('/src/components/hero/HeroClassic.jsx');
 const heroHtml = renderToStaticMarkup(createElement(HeroStatic));
+const rel = await vite.ssrLoadModule('/src/data/relatedLinks.js');
 await vite.close();
 
 // Inline the stylesheet: it is small once compressed (~15 KB) and removes a
@@ -41,6 +61,24 @@ const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8').replace(
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const list = (items) => `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
 const link = (href, text) => `<a href="${href}" style="color:#a5b4fc">${esc(text)}</a>`;
+const relHtml = (groups) => groups
+  .map(([heading, links]) => [heading, links.filter(Boolean)])
+  .filter(([, links]) => links.length)
+  .map(([heading, links]) => `<h2>${esc(heading)}</h2>${list(links.map((l) => link(l.to, l.label)))}`)
+  .join('');
+// Case study as a CreativeWork made by 360DevRise.
+const caseStudyLd = (p) => jsonLd({
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: p.title,
+  description: p.short,
+  url: `${SITE}/projects/${p.id}`,
+  image: SITE + encodeURI(p.image),
+  genre: p.category,
+  keywords: (p.tags || []).join(', '),
+  creator: { '@id': `${SITE}/#business` },
+  ...(p.links?.live ? { sameAs: p.links.live } : {}),
+});
 const faqHtml = (faqs) => faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('');
 const jsonLd = (data) => `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
 const crumbs = (items) => jsonLd({
@@ -72,6 +110,8 @@ const pages = [
   {
     route: '/',
     priority: '1.0',
+    title: PAGES.home.title,
+    description: PAGES.home.description,
     top: heroHtml,
     head: faqLd(homeFaqs),
     body: `<h2>360DevRise — Software, Website &amp; App Development Company in Bangalore</h2><p>${intro}</p>${contact}<h2>Our services</h2>${servicesByCategory}<h2>Featured work</h2>${projectList}<h2>Frequently asked questions</h2>${faqHtml(homeFaqs)}`,
@@ -79,15 +119,15 @@ const pages = [
   {
     route: '/services',
     priority: '0.9',
-    title: 'Services | Software, App & Marketing Agency Bangalore | 360DevRise',
-    description: '360 DevRise offers web development, mobile app development, SEO, paid ads, AI chatbots and custom business platforms in Bangalore.',
+    title: PAGES.services.title,
+    description: PAGES.services.description,
     body: `<h1>Services</h1><p>${intro}</p>${servicesByCategory}${teamsHtml}${contact}`,
   },
   {
     route: '/work',
     priority: '0.8',
-    title: 'Our Work | Portfolio | 360DevRise Bangalore',
-    description: 'Websites, web apps and mobile apps built by 360 DevRise, including booking systems, AI platforms, logistics software and healthcare apps.',
+    title: PAGES.work.title,
+    description: PAGES.work.description,
     body: `<h1>Our Work</h1><p>Projects designed and built by 360 DevRise.</p>${projectList}${contact}`,
   },
   {
@@ -95,16 +135,16 @@ const pages = [
     priority: '0.7',
     // The large logo is this page's LCP image: start downloading it right away.
     head: '<link rel="preload" as="image" href="/images/logo_gold.webp" fetchpriority="high">' + pageLd('AboutPage', '/about', 'About 360DevRise'),
-    title: 'About 360DevRise | Software Company in Frazer Town, Bangalore',
-    description: '360 DevRise is a Bangalore software and digital marketing agency founded by Saud Ali Khan, building websites, apps and automation for businesses.',
+    title: PAGES.about.title,
+    description: PAGES.about.description,
     body: `<h1>About 360 DevRise</h1><p>${intro}</p><p>Founded by Saud Ali Khan. Design, engineering, marketing and automation under one roof.</p>${teamsHtml}${contact}`,
   },
   {
     route: '/contact',
     head: pageLd('ContactPage', '/contact', 'Contact 360DevRise'),
     priority: '0.8',
-    title: 'Contact 360DevRise | Free Quote | Bangalore',
-    description: 'Contact 360 DevRise in Bangalore for a free quote on websites, apps, SEO and automation. Call or WhatsApp +91 74110 91256.',
+    title: PAGES.contact.title,
+    description: PAGES.contact.description,
     body: `<h1>Contact 360 DevRise</h1>${contact}<p>Address: MM Road, Pulikeshi Nagar, Frazer Town, Bengaluru, Karnataka 560005, India. Open Monday to Saturday, 10:00-18:00.</p>`,
   },
   {
@@ -117,29 +157,29 @@ const pages = [
   {
     route: '/tools/service-finder',
     priority: '0.7',
-    title: 'Service Finder Quiz | Which Digital Service Do You Need? | 360DevRise',
-    description: 'Answer 5 questions about your goals, business and budget and get recommended web, app, SEO or automation services with real examples.',
+    ...toolMeta['/tools/service-finder'],
+    head: crumbs([['Home', '/'], ['Free Tools', '/tools'], [tools.find((t) => t.path === '/tools/service-finder').name, '/tools/service-finder']]),
     body: '<h1>Service Finder</h1><p>Answer five questions — goal, industry, needs, current situation, budget and timeline — and get recommended services with example projects.</p>' + contact,
   },
   {
     route: '/tools/project-estimator',
     priority: '0.7',
-    title: 'Website & App Project Estimator | Timeline & Scope | 360DevRise',
-    description: 'Estimate the complexity and timeline of your website, e-commerce store, booking platform, SaaS or mobile app. Preliminary, free and instant.',
+    ...toolMeta['/tools/project-estimator'],
+    head: crumbs([['Home', '/'], ['Free Tools', '/tools'], [tools.find((t) => t.path === '/tools/project-estimator').name, '/tools/project-estimator']]),
     body: '<h1>Project Estimator</h1><p>Choose your industry, project type, pages, design, features, integrations, backend and admin needs to get a complexity rating and timeline. Business websites typically take 2-4 weeks; web and mobile apps 6-16 weeks.</p>' + contact,
   },
   {
     route: '/tools/roi-calculator',
     priority: '0.7',
-    title: 'Marketing ROI Calculator | Cost per Lead, CAC & ROI | 360DevRise',
-    description: 'Calculate cost per lead, customer acquisition cost and ROI for Google Ads, Meta Ads, SEO or social media marketing.',
+    ...toolMeta['/tools/roi-calculator'],
+    head: crumbs([['Home', '/'], ['Free Tools', '/tools'], [tools.find((t) => t.path === '/tools/roi-calculator').name, '/tools/roi-calculator']]),
     body: '<h1>Marketing ROI Calculator</h1><p>Formulas: customers = leads x conversion rate; revenue = customers x average customer value; cost per lead = ad budget / leads; customer acquisition cost = total spend / customers; ROI = (revenue - spend) / spend.</p>' + contact,
   },
   {
     route: '/book-a-call',
     priority: '0.8',
-    title: 'Book a Free Strategy Call | 360DevRise Bangalore',
-    description: 'Book a free 30-minute strategy call with 360 DevRise to plan your website, app or marketing. Monday to Saturday, IST.',
+    ...toolMeta['/book-a-call'],
+    head: crumbs([['Home', '/'], ['Free Tools', '/tools'], [tools.find((t) => t.path === '/book-a-call').name, '/book-a-call']]),
     body: '<h1>Book a free strategy call</h1><p>30 minutes, Monday to Saturday, 10:00-18:00 IST. We confirm every booking on WhatsApp.</p>' + contact,
   },
   ...landings.map((l) => {
@@ -160,7 +200,8 @@ const pages = [
         `<h2>How we work</h2><ol>${landingProcess.map(([t, d]) => `<li><strong>${esc(t)}</strong> — ${esc(d)}</li>`).join('')}</ol>` +
         `<h2>Related work</h2>${list(l.projects.map((id) => projects.find((p) => p.id === id)).filter(Boolean).map((p) => `${link(`/projects/${p.id}`, p.title)} — ${esc(p.short)}`))}` +
         `<h2>Frequently asked questions</h2>${faqHtml(faqs)}` +
-        `<h2>Related services</h2>${list(l.services.map((id) => services.find((x) => x.id === id)).filter(Boolean).map((x) => link(`/services/${x.id}`, x.title)))}`,
+        `<h2>Related services</h2>${list(l.services.map((id) => services.find((x) => x.id === id)).filter(Boolean).map((x) => link(`/services/${x.id}`, x.title)))}` +
+        relHtml([['Guides', rel.guidesForSolution(l.slug)], ['Free tools', rel.toolLinks]]),
     };
   }),
   {
@@ -178,8 +219,7 @@ const pages = [
       route: `/blog/${p.slug}`,
       lastmod: p.date,
       priority: '0.7',
-      title: `${p.title} | 360DevRise`,
-      description: p.description,
+      ...postMeta(p),
       head:
         jsonLd({
           '@context': 'https://schema.org',
@@ -189,7 +229,7 @@ const pages = [
           datePublished: p.date,
           dateModified: p.date,
           mainEntityOfPage: `${SITE}/blog/${p.slug}`,
-          image: `${SITE}/images/gallery/7chats-1.png`,
+          image: SITE + ogImageFor(`/blog/${p.slug}`),
           inLanguage: 'en-IN',
           keywords: p.keyword,
           author: { '@type': 'Organization', name: '360DevRise', url: `${SITE}/` },
@@ -199,14 +239,15 @@ const pages = [
         `<p>${link('/blog', 'Blog')}</p><h1>${esc(p.title)}</h1><p>By the 360DevRise team · ${p.date} · ${p.read} min read</p><p>${esc(p.description)}</p>` +
         p.sections.map((s) => `<h2>${esc(s.h)}</h2>${(s.p || []).map((x) => `<p>${esc(x)}</p>`).join('')}${s.list ? list(s.list.map(esc)) : ''}`).join('') +
         `<h2>Frequently asked questions</h2>${faqHtml(faqs)}${contact}` +
-        `<h2>Related services</h2>${list(related.map((l) => link(`/${l.slug}`, l.keyword)))}`,
+        `<h2>Related services</h2>${list(related.map((l) => link(`/${l.slug}`, l.keyword)))}` +
+        relHtml([['Services for this', rel.servicesForPost(p.slug).map((id) => ({ to: `/services/${id}`, label: services.find((x) => x.id === id)?.title }))]]),
     };
   }),
   ...services.map((s) => ({
     route: `/services/${s.id}`,
     priority: '0.8',
-    title: `${s.title} in Bangalore | 360DevRise`,
-    description: s.longDesc.slice(0, 157).trim() + '...',
+    title: serviceMeta(s).title,
+    description: serviceMeta(s).description,
     head: jsonLd({
       '@context': 'https://schema.org',
       '@type': 'Service',
@@ -223,16 +264,16 @@ const pages = [
           mainEntity: s.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
         })
       : ''),
-    body: `<p>${link('/services', 'Services')} / ${esc(s.category)}</p><h1>${esc(s.title)}</h1><p>${esc(s.desc)}</p><p>${esc(s.longDesc)}</p><h2>What is included</h2>${list(s.features.map(esc))}${s.faqs?.length ? `<h2>Questions about ${esc(s.title)}</h2>${faqHtml(s.faqs)}` : ''}${contact}`,
+    body: `<p>${link('/services', 'Services')} / ${esc(s.category)}</p><h1><span>${esc(serviceMeta(s).keyword)}</span> ${esc(s.title)}</h1><p>${esc(s.desc)}</p><p>${esc(s.longDesc)}</p><h2>What is included</h2>${list(s.features.map(esc))}${s.faqs?.length ? `<h2>Questions about ${esc(s.title)}</h2>${faqHtml(s.faqs)}` : ''}${contact}` + relHtml([['Solutions', rel.solutionsForService(s.id)], ['Guides', rel.guidesForService(s.id)], ['Free tools', rel.toolLinks], ['Who handles this', rel.teamFor(s.id) ? [{ to: '/about', label: rel.teamFor(s.id).name }] : []]]),
   })),
   ...projects.map((p) => ({
     route: `/projects/${p.id}`,
     priority: '0.6',
-    title: `${p.title} | Case Study | 360DevRise`,
-    description: p.short.slice(0, 160),
+    title: projectMeta(p).title,
+    description: projectMeta(p).description,
     image: p.image,
-    head: crumbs([['Home', '/'], ['Work', '/work'], [p.title, `/projects/${p.id}`]]),
-    body: `<p>${link('/work', 'Work')} / ${esc(p.category)}</p><h1>${esc(p.title)}</h1><p>${esc(p.short)}</p>${esc(p.description).split(/\n\s*\n/).map((x) => `<p>${x}</p>`).join('')}${p.features?.length ? `<h2>Key features</h2>${list(p.features.map(esc))}` : ''}${p.tags?.length ? `<p>Technology: ${p.tags.map(esc).join(', ')}</p>` : ''}${contact}`,
+    head: crumbs([['Home', '/'], ['Work', '/work'], [p.title, `/projects/${p.id}`]]) + caseStudyLd(p),
+    body: `<p>${link('/work', 'Work')} / ${esc(p.category)}</p><h1>${esc(p.title)}</h1><p>${esc(p.short)}</p>${esc(p.description).split(/\n\s*\n/).map((x) => `<p>${x}</p>`).join('')}${p.features?.length ? `<h2>Key features</h2>${list(p.features.map(esc))}` : ''}${p.tags?.length ? `<p>Technology: ${p.tags.map(esc).join(', ')}</p>` : ''}${contact}` + relHtml([['Solutions for projects like this', rel.solutionsForProject(p.id)], ['Plan your project', rel.toolLinks]]),
   })),
 ];
 
@@ -268,9 +309,8 @@ for (const page of pages) {
     for (const sel of ['name="description"', 'property="og:description"', 'property="twitter:description"']) html = setAttr(html, sel, esc(page.description));
   }
   for (const sel of ['rel="canonical"', 'property="og:url"', 'property="twitter:url"']) html = setAttr(html, sel, url);
-  if (page.image) {
-    for (const sel of ['property="og:image"', 'property="twitter:image"']) html = setAttr(html, sel, SITE + encodeURI(page.image));
-  }
+  // Branded share image per page (public/og/, made by scripts/og-images.py).
+  for (const sel of ['property="og:image"', 'property="twitter:image"']) html = setAttr(html, sel, SITE + ogImageFor(page.route));
   if (page.head) html = html.replace('</head>', `${page.head}\n  </head>`);
   html = html.replace(
     '<div id="root"></div>',
@@ -298,10 +338,23 @@ fs.writeFileSync(
 );
 
 const today = new Date().toISOString().slice(0, 10);
+// Real "last modified" dates: each page's content is fingerprinted and the date
+// only moves when the content changes. Commit scripts/lastmod.json after a build.
+const lastmodFile = path.join(root, 'scripts/lastmod.json');
+const lastmodOld = fs.existsSync(lastmodFile) ? JSON.parse(fs.readFileSync(lastmodFile, 'utf8')) : {};
+const lastmod = {};
+for (const p of pages) {
+  const hash = crypto.createHash('sha1').update([p.title, p.description, p.head, p.top, p.body].join('|')).digest('hex').slice(0, 12);
+  const prev = lastmodOld[p.route];
+  const date = prev && prev.hash === hash ? prev.date : p.lastmod && !prev ? p.lastmod : today;
+  lastmod[p.route] = { hash, date };
+  p.lastmod = date;
+}
+fs.writeFileSync(lastmodFile, JSON.stringify(lastmod, null, 2) + '\n');
 fs.writeFileSync(
   path.join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages
-    .map((p) => `  <url><loc>${SITE}${p.route === '/' ? '/' : p.route}</loc><lastmod>${p.lastmod || today}</lastmod><priority>${p.priority}</priority></url>`)
+    .map((p) => `  <url><loc>${SITE}${p.route === '/' ? '/' : p.route}</loc><lastmod>${p.lastmod}</lastmod><priority>${p.priority}</priority></url>`)
     .join('\n')}\n</urlset>\n`,
 );
 

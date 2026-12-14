@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
 import { m as motion } from 'framer-motion';
 import { MapPin, Phone, Send, MessageCircle } from 'lucide-react';
-import { Helmet } from 'react-helmet-async';
 import { MagneticButton } from '../components/ui/MagneticButton';
 import { services } from '../data/services';
 import { logEvent } from '../lib/analytics';
+import { PageMeta } from '../components/PageMeta';
+import { PAGES } from '../data/seo';
 
 export const Contact = () => {
   useEffect(() => { window.scrollTo(0, 0); }, []);
@@ -34,19 +35,7 @@ export const Contact = () => {
       className="min-h-screen pt-24 md:pt-32 pb-16 md:pb-20 px-6 relative overflow-hidden"
       style={{ background: 'linear-gradient(135deg, var(--sec-a) 0%, var(--sec-b) 50%, var(--sec-a) 100%)' }}
     >
-      <Helmet>
-        <title>Contact 360DevRise | Free Quote | Bangalore</title>
-        <meta name="description" content="Get in touch with 360 DevRise. Contact our Bangalore-based software agency directly to start your custom web development or mobile app project." />
-        <meta name="keywords" content="contact 360devrise, 360 devrise contact number, software company bangalore contact, web developers near me, hire react developers bangalore" />
-        <link rel="canonical" href="https://www.360devrise.com/contact" />
-        <meta property="og:title" content="Contact 360DevRise | Free Quote | Bangalore" />
-        <meta property="og:description" content="Contact our Bangalore-based software agency directly to start your digital engineering project." />
-        <meta property="og:url" content="https://www.360devrise.com/contact" />
-        <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Contact 360DevRise" />
-        <meta name="twitter:description" content="Contact our Bangalore-based software agency directly to start your digital engineering project." />
-      </Helmet>
+      <PageMeta {...PAGES.contact} />
 
       {/* Background Effects */}
       <div className="absolute top-[-10%] right-[-10%] w-[700px] h-[700px] bg-primary/15 rounded-full blur-[130px] pointer-events-none" />

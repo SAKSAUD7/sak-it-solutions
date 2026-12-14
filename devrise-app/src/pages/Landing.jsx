@@ -1,5 +1,4 @@
 import { m as motion } from 'framer-motion';
-import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Check, ChevronDown, MessageCircle, CalendarCheck } from 'lucide-react';
 
@@ -7,26 +6,20 @@ import { landings, landingProcess } from '../data/landing';
 import { services } from '../data/services';
 import { projects } from '../data/projects';
 import { logEvent } from '../lib/analytics';
+import { PageMeta } from '../components/PageMeta';
+import { RelatedLinks } from '../components/RelatedLinks';
+import { guidesForSolution, toolLinks } from '../data/relatedLinks';
 
-const SITE = 'https://www.360devrise.com';
 const fade = { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '-60px' } };
 
 export const Landing = ({ page }) => {
-  const url = `${SITE}/${page.slug}`;
   const wa = `https://wa.me/917411091256?text=${encodeURIComponent(`Hi 360 DevRise, I found you searching for "${page.keyword}". I'd like a free quote.`)}`;
   const related = page.services.map((id) => services.find((s) => s.id === id)).filter(Boolean);
   const work = page.projects.map((id) => projects.find((p) => p.id === id)).filter(Boolean);
 
   return (
     <motion.div initial={false} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="relative overflow-hidden pt-24">
-      <Helmet>
-        <title>{page.title}</title>
-        <meta name="description" content={page.description} />
-        <link rel="canonical" href={url} />
-        <meta property="og:title" content={page.title} />
-        <meta property="og:description" content={page.description} />
-        <meta property="og:url" content={url} />
-      </Helmet>
+      <PageMeta title={page.title} description={page.description} path={`/${page.slug}`} />
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:40px_40px]" />
       <div className="pointer-events-none absolute left-1/2 top-0 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-primary/15 blur-[140px]" />
 
@@ -123,6 +116,11 @@ export const Landing = ({ page }) => {
           </div>
         </div>
       </section>
+
+      <RelatedLinks className="pb-4" groups={[
+        { heading: 'Guides', links: guidesForSolution(page.slug) },
+        { heading: 'Free tools', links: toolLinks },
+      ]} />
 
       {/* Internal links */}
       <section className="relative px-6 pb-24 pt-8">

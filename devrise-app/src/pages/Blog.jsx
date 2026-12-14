@@ -6,20 +6,14 @@ import { ArrowUpRight, Check, ChevronDown, MessageCircle } from 'lucide-react';
 import { posts } from '../data/blog';
 import { landings } from '../data/landing';
 import { logEvent } from '../lib/analytics';
+import { PageMeta } from '../components/PageMeta';
+import { postMeta } from '../data/seo';
+import { servicesForPost } from '../data/relatedLinks';
+import { services } from '../data/services';
 
-const SITE = 'https://www.360devrise.com';
 const fmt = (d) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 
-const Meta = ({ title, description, path }) => (
-  <Helmet>
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={SITE + path} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={SITE + path} />
-  </Helmet>
-);
+const Meta = ({ title, description, path }) => <PageMeta title={title} description={description} path={path} />;
 
 export const BLOG_TITLE = 'Blog | Website, App, SEO & WhatsApp Guides | 360DevRise';
 export const BLOG_DESC = 'Practical guides from 360DevRise in Bangalore: website and app development costs, choosing a software company, WhatsApp chatbots and local SEO.';
@@ -44,12 +38,11 @@ export const BlogIndex = () => (
 );
 
 export const BlogPost = ({ post }) => {
-  const path = `/blog/${post.slug}`;
   const wa = `https://wa.me/917411091256?text=${encodeURIComponent(`Hi 360 DevRise, I read "${post.title}" and would like a free quote.`)}`;
   const related = post.related.map((s) => landings.find((l) => l.slug === s)).filter(Boolean);
   return (
     <motion.article initial={false} animate={{ opacity: 1 }} className="relative px-6 pb-24 pt-36">
-      <Meta title={`${post.title} | 360DevRise`} description={post.description} path={path} />
+      <Meta {...postMeta(post)} />
       <div className="mx-auto max-w-3xl">
         <nav aria-label="Breadcrumb" className="mb-6 text-xs uppercase tracking-widest text-gray-500">
           <Link to="/" className="hover:text-white">Home</Link> <span className="mx-2">/</span> <Link to="/blog" className="hover:text-white">Blog</Link>
@@ -97,6 +90,10 @@ export const BlogPost = ({ post }) => {
           <h2 className="mb-4 text-xs font-bold uppercase tracking-widest text-gray-500">Related services</h2>
           <div className="flex flex-wrap gap-2">
             {related.map((l) => <Link key={l.slug} to={`/${l.slug}`} className="rounded-full border border-white/10 px-4 py-2 text-sm text-gray-300 hover:border-primary hover:text-white">{l.keyword}</Link>)}
+          </div>
+          <h2 className="mb-4 mt-8 text-xs font-bold uppercase tracking-widest text-gray-500">Services for this</h2>
+          <div className="flex flex-wrap gap-2">
+            {servicesForPost(post.slug).map((id) => services.find((s) => s.id === id)).filter(Boolean).map((s) => <Link key={s.id} to={`/services/${s.id}`} className="rounded-full border border-white/10 px-4 py-2 text-sm text-gray-300 hover:border-primary hover:text-white">{s.title}</Link>)}
           </div>
           <h2 className="mb-4 mt-8 text-xs font-bold uppercase tracking-widest text-gray-500">More guides</h2>
           <ul className="space-y-2">

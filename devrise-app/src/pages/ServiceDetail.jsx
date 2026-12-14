@@ -1,15 +1,19 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { m as motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, CheckCircle2, ArrowRight, Quote, Plus, Minus } from 'lucide-react';
+import { CheckCircle2, ArrowRight, Quote, Plus, Minus } from 'lucide-react';
 import { HoverTilt as Tilt } from '../components/ui/HoverTilt';
 import CountUpModule from 'react-countup';
 const CountUp = CountUpModule.default || CountUpModule;
 import { services } from '../data/services';
 import { MagneticButton } from '../components/ui/MagneticButton';
 import { HowItWorks } from '../components/HowItWorks';
-import { Helmet } from 'react-helmet-async';
 import { logEvent } from '../lib/analytics';
+import { PageMeta } from '../components/PageMeta';
+import { serviceMeta } from '../data/seo';
+import { RelatedLinks } from '../components/RelatedLinks';
+import { solutionsForService, guidesForService, teamFor, teamMates, toolLinks } from '../data/relatedLinks';
+import { Breadcrumbs } from '../components/Breadcrumbs';
 
 const processSteps = {
   'web-static': ['Requirements & Discovery', 'Wireframes & Design System', 'Frontend Development', 'Performance Audit & Launch'],
@@ -52,8 +56,9 @@ export const ServiceDetail = () => {
   const techs = techByService[id] || [];
   const [openFaq, setOpenFaq] = useState(null);
 
-  // Related services (other 3)
-  const related = services.filter(s => s.id !== id).slice(0, 3);
+  // Other services from the same team (falls back to the next services).
+  const mates = teamMates(id).map((sid) => services.find((s) => s.id === sid)).filter(Boolean);
+  const related = (mates.length ? mates : services.filter((s) => s.id !== id)).slice(0, 3);
 
   // Next Service Logic
   const currentIndex = services.findIndex(s => s.id === id);
@@ -78,19 +83,7 @@ export const ServiceDetail = () => {
       transition={{ duration: 0.4 }}
       className="min-h-screen"
     >
-      <Helmet>
-        <title>{`${service.title} in Bangalore | 360DevRise`}</title>
-        <meta name="description" content={service.longDesc?.slice(0, 160)} />
-        <meta name="keywords" content={`${service.title.toLowerCase()}, 360devrise, software company bangalore, ${service.category.toLowerCase()} services bangalore`} />
-        <link rel="canonical" href={`https://www.360devrise.com/services/${service.id}`} />
-        <meta property="og:title" content={`${service.title} in Bangalore | 360DevRise`} />
-        <meta property="og:description" content={service.longDesc?.slice(0, 160)} />
-        <meta property="og:url" content={`https://www.360devrise.com/services/${service.id}`} />
-        <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={`${service.title} | 360DevRise`} />
-        <meta name="twitter:description" content={service.longDesc?.slice(0, 160)} />
-      </Helmet>
+      <PageMeta {...serviceMeta(service)} />
 
       {/* ── Hero ─────────────────────────────────────────── */}
       <section className="relative min-h-[70vh] flex items-end overflow-hidden" style={{ background: 'linear-gradient(135deg, var(--sec-a) 0%, var(--sec-b) 60%, var(--sec-a) 100%)' }}>
@@ -104,9 +97,7 @@ export const ServiceDetail = () => {
 
         <div className="relative z-10 max-w-7xl mx-auto w-full px-6 py-16 pt-28 md:py-24 md:pt-36">
           <div className="flex items-center justify-between w-full mb-8">
-            <Link to="/" className="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-gray-500 hover:text-white transition-colors">
-              <ArrowLeft size={14} /> All Services
-            </Link>
+            <Breadcrumbs items={[{ to: '/', label: 'Home' }, { to: '/services', label: 'Services' }, { label: service.title }]} />
             
             {nextService && (
               <Link to={`/services/${nextService.id}`} className="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-primary hover:text-white transition-colors">
@@ -126,6 +117,7 @@ export const ServiceDetail = () => {
             transition={{ delay: 0.1 }}
             className="font-heading text-5xl sm:text-7xl md:text-8xl font-black mb-6 leading-none uppercase tracking-tight"
           >
+            <span className="mb-5 block font-sans text-xs font-bold normal-case tracking-[0.2em] text-gray-400 sm:text-sm">{serviceMeta(service).keyword}</span>
             {service.title}
           </motion.h1>
 
@@ -460,6 +452,13 @@ export const ServiceDetail = () => {
         title="How We Build Your Project"
         subtitle={`Everything we do to deliver your ${service.title} from zero to launch.`}
       />
+
+      <RelatedLinks className="py-16" groups={[
+        { heading: 'Solutions', links: solutionsForService(service.id) },
+        { heading: 'Guides', links: guidesForService(service.id) },
+        { heading: 'Free tools', links: toolLinks },
+        { heading: 'Who handles this', links: teamFor(service.id) ? [{ to: '/about', label: teamFor(service.id).name }] : [] },
+      ]} />
 
       {/* ── Other Services ───────────────────────────────── */}
       <section className="py-24 px-6 bg-night border-t border-white/5">

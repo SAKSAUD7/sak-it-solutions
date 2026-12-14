@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { m as motion, AnimatePresence } from 'framer-motion';
-import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { projects } from '../data/projects';
 import { HoverTilt as Tilt } from '../components/ui/HoverTilt';
@@ -8,6 +7,8 @@ import CountUpModule from 'react-countup';
 const CountUp = CountUpModule.default || CountUpModule;
 import { ArrowRight, Lock, Sparkles } from 'lucide-react';
 import { logEvent } from '../lib/analytics';
+import { PageMeta } from '../components/PageMeta';
+import { PAGES } from '../data/seo';
 
 export const Work = () => {
   const [activeFilter, setActiveFilter] = useState('All');
@@ -28,19 +29,7 @@ export const Work = () => {
       className="min-h-screen pt-32 pb-24 px-6 relative overflow-hidden"
       style={{ background: 'linear-gradient(180deg, var(--sec-a) 0%, var(--sec-b) 50%, var(--sec-a) 100%)' }}
     >
-      <Helmet>
-        <title>Our Work | Portfolio | 360DevRise Bangalore</title>
-        <meta name="description" content="Explore the 360 DevRise portfolio. We build enterprise web applications, native mobile apps, and scalable digital solutions for global brands." />
-        <meta name="keywords" content="360devrise portfolio, software agency portfolio, react development, mobile app portfolio, bangalore web design" />
-        <link rel="canonical" href="https://www.360devrise.com/work" />
-        <meta property="og:title" content="Portfolio & Projects | 360DevRise" />
-        <meta property="og:description" content="Explore our enterprise web and mobile app projects." />
-        <meta property="og:url" content="https://www.360devrise.com/work" />
-        <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Portfolio & Projects | 360DevRise" />
-        <meta name="twitter:description" content="Explore our enterprise web and mobile app projects." />
-      </Helmet>
+      <PageMeta {...PAGES.work} />
 
       {/* Background Effects */}
       <div className="absolute inset-0 bg-[linear-gradient(rgba(59,130,246,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(59,130,246,0.03)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
