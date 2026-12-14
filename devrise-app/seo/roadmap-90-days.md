@@ -6,6 +6,10 @@ Start: 15 Dec 2026 · End: 15 Mar 2027 · Based on `seo-audit.md` and `keyword-m
 
 ## Progress log
 
+**14 Dec 2026 — Search Console live**
+- Domain property `360devrise.com` verified (DNS TXT at Hostinger). Sitemap `https://www.360devrise.com/sitemap.xml` submitted: Success, 49 pages discovered. IndexNow resubmitted 51 URLs to Bing (HTTP 200).
+- Next: request indexing for the 10 priority URLs (day 1) and the remaining solution pages + blog (day 2); import into Bing Webmaster Tools; first GSC baseline in 3–5 days.
+
 **14 Dec 2026 — Phase 1 (code) and Phase 0 (code) done, committed locally, not yet deployed**
 - Done: home H1 contains the brand (audit O3); titles ≤60 and descriptions ≤155 on all 49 pages, from one source (`src/data/seo.js`) shared by React and the static HTML (O1, O2); 14 service pages retargeted to their own keywords, keyword in the H1 (O4); related links on solution, service, guide and case-study pages, tools linked site-wide (L1, L2); visible breadcrumbs on service, case-study and tool pages, broken "back" links fixed (L3); content-fingerprint lastmod in the sitemap (T5); branded 1200×630 share image per page (M1); CreativeWork schema on case studies (S3); `trailingSlash` + `cleanUrls` redirects (T2, T3); security headers (P1); meta keywords removed; standard GA4 events `generate_lead`, `whatsapp_click`, `phone_click`, `email_click`, `tool_start`, `tool_complete` (A1).
 - Also: day/night theme; three team cards (About, Services) with teams in schema, FAQ and llms.txt.
