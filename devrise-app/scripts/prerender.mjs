@@ -91,8 +91,8 @@ const pages = [
     // The large logo is this page's LCP image: start downloading it right away.
     head: '<link rel="preload" as="image" href="/images/logo_gold.webp" fetchpriority="high">' + pageLd('AboutPage', '/about', 'About 360DevRise'),
     title: 'About 360DevRise | Software Company in Frazer Town, Bangalore',
-    description: '360 DevRise is a Bangalore software and digital marketing agency founded by Saud and Saqeeb, building websites, apps and automation for businesses.',
-    body: `<h1>About 360 DevRise</h1><p>${intro}</p><p>Founded by Saud and Saqeeb. Design, engineering, marketing and automation in one team.</p>${contact}`,
+    description: '360 DevRise is a Bangalore software and digital marketing agency founded by Saud, building websites, apps and automation for businesses.',
+    body: `<h1>About 360 DevRise</h1><p>${intro}</p><p>Founded by Saud. Design, engineering, marketing and automation in one team.</p>${contact}`,
   },
   {
     route: '/contact',
@@ -307,7 +307,7 @@ fs.writeFileSync(
   [
     '# 360DevRise (360 DevRise)',
     '',
-    `> ${intro} Founded by Saud and Saqeeb. Works with clients across India and abroad.`,
+    `> ${intro} Founded by Saud. Works with clients across India and abroad.`,
     '',
     `- Website: ${SITE}/`,
     '- Phone / WhatsApp: +91 74110 91256',

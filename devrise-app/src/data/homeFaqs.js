@@ -9,7 +9,7 @@ export const homeFaqs = [
   },
   {
     q: 'Who founded 360DevRise?',
-    a: '360DevRise was founded by Saud and Saqeeb, who lead design, engineering and marketing as one team.',
+    a: '360DevRise was founded by Saud, who leads design, engineering and marketing with one in-house team.',
   },
   {
     q: 'Where is 360DevRise located?',

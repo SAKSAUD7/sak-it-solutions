@@ -70,7 +70,7 @@ Status: **Done** = already in place · **Phase N** = planned in `roadmap-90-days
 
 | # | Finding | Severity | Fix | Status |
 |---|---|---|---|---|
-| C1 | About 114 words, Contact 85, Tools 75–106, Book-a-call 84. About is the main **entity page** for AI assistants and is the thinnest. | High | About: founding story, founders (photos, bios, LinkedIn), team, address + embedded map, contact methods, profiles, what we do / don't do. Contact: map, hours, NAP, response time, FAQ. | Phase 3 · NEEDS INPUT (story, photos, founding year, Saqeeb's LinkedIn) |
+| C1 | About 114 words, Contact 85, Tools 75–106, Book-a-call 84. About is the main **entity page** for AI assistants and is the thinnest. | High | About: founding story, founder (photo, bio, LinkedIn), team, address + embedded map, contact methods, profiles, what we do / don't do. Contact: map, hours, NAP, response time, FAQ. | Phase 3 · NEEDS INPUT (story, photos, founding year) |
 | C2 | Service pages 183–236 words; landing pages 445–531; case studies 186–220. Brief targets 1,200–2,500 for service/location pages. | High | Expand landing pages first (highest intent), then service pages; answer-first intros, process, stack, deliverables, price ranges, 6–10 FAQs, case studies. | Phase 3 · NEEDS INPUT (price ranges) |
 | C3 | Case studies have no measurable outcomes, client quotes or problem→solution→result structure. | Medium | Restructure; add real results/quotes only with client permission. | Phase 3 · NEEDS INPUT |
 | C4 | 5 blog posts → no topical authority. | High | Pillar/cluster plan + 90-day calendar (40+ topics) in roadmap. | Phase 5 |
