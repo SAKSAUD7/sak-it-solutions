@@ -1,6 +1,6 @@
 {
   "/": {
-    "hash": "0e3c36e377c2",
+    "hash": "01b211bab5de",
     "date": "2026-12-14"
   },
   "/services": {
@@ -8,7 +8,7 @@
     "date": "2026-12-14"
   },
   "/work": {
-    "hash": "f53f6dcbce54",
+    "hash": "bf0a28f6878c",
     "date": "2026-12-14"
   },
   "/about": {
@@ -40,7 +40,7 @@
     "date": "2026-12-14"
   },
   "/software-development-company-bangalore": {
-    "hash": "9557d4d5cafe",
+    "hash": "91a2330a23d1",
     "date": "2026-12-14"
   },
   "/website-development-company-bangalore": {
@@ -76,11 +76,11 @@
     "date": "2026-12-14"
   },
   "/web-development-company-india": {
-    "hash": "b8da5ac9ed08",
+    "hash": "58299c99db00",
     "date": "2026-12-14"
   },
   "/app-development-company-india": {
-    "hash": "d5d9de2a5771",
+    "hash": "ee87b53f6f1b",
     "date": "2026-12-14"
   },
   "/website-redesign-services-bangalore": {
@@ -124,59 +124,63 @@
     "date": "2026-12-03"
   },
   "/services/web-static": {
-    "hash": "47d684e9c9f3",
+    "hash": "67843ca6e078",
     "date": "2026-12-14"
   },
   "/services/web-dynamic": {
-    "hash": "8b64f9272bc7",
+    "hash": "6ce372c4f06e",
     "date": "2026-12-14"
   },
   "/services/web-enterprise": {
-    "hash": "bb60b4cfc4a4",
+    "hash": "466fee9c1e16",
     "date": "2026-12-14"
   },
   "/services/app-ios": {
-    "hash": "51c278a5c760",
+    "hash": "11cbf0cc92b8",
     "date": "2026-12-14"
   },
   "/services/app-android": {
-    "hash": "2de499adb090",
+    "hash": "d39296e8bb5a",
     "date": "2026-12-14"
   },
   "/services/app-crossplatform": {
-    "hash": "f937e878c9ed",
+    "hash": "c0e7fe70a3b5",
     "date": "2026-12-14"
   },
   "/services/marketing-seo": {
-    "hash": "435fd5c8dbd5",
+    "hash": "02443da4a25b",
     "date": "2026-12-14"
   },
   "/services/marketing-social": {
-    "hash": "acf39d3a0f14",
+    "hash": "06e8b5f36d6c",
     "date": "2026-12-14"
   },
   "/services/marketing-ads": {
-    "hash": "5d63436d68ca",
+    "hash": "c10c8ade4f8d",
     "date": "2026-12-14"
   },
   "/services/ai-whatsapp": {
-    "hash": "3c26bf946fa4",
+    "hash": "58553455eccf",
     "date": "2026-12-14"
   },
   "/services/ai-workflow": {
-    "hash": "ba3529d5e16c",
+    "hash": "4e80568df3cf",
     "date": "2026-12-14"
   },
   "/services/platform-booking": {
-    "hash": "dbb542b93b46",
+    "hash": "6cdd1fdfcad3",
     "date": "2026-12-14"
   },
   "/services/platform-ecommerce": {
-    "hash": "e2f03e10199e",
+    "hash": "ad2e8035eda0",
     "date": "2026-12-14"
   },
   "/services/platform-dashboard": {
-    "hash": "1124851b1e73",
+    "hash": "08488774382e",
+    "date": "2026-12-14"
+  },
+  "/projects/junkyards-near-me": {
+    "hash": "067a3c7f0c80",
     "date": "2026-12-14"
   },
   "/projects/7chats-platform": {

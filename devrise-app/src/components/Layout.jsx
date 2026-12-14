@@ -92,7 +92,8 @@ const Navbar = () => {
           <Link to="/blog" className="text-xs tracking-widest uppercase font-semibold text-gray-400 hover:text-white transition-colors">Blog</Link>
           <Link to="/contact" className="text-xs tracking-widest uppercase font-semibold text-gray-400 hover:text-white transition-colors">Contact</Link>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3 sm:gap-4">
+          <ThemeToggle compact />
           <MagneticButton onClick={() => setIsQuoteOpen(true)} className="hidden sm:flex rounded-full bg-white text-black px-6 py-2 text-xs uppercase tracking-widest font-bold hover:bg-gray-200 transition-all shadow-[0_0_20px_rgba(255,255,255,0.2)]">
             Let's Talk
           </MagneticButton>

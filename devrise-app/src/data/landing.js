@@ -36,7 +36,7 @@ export const landings = [
       ['Do you work with clients outside Bangalore?', 'Yes. We work with businesses across India and abroad over video calls and WhatsApp.'],
     ],
     services: ['web-dynamic', 'web-enterprise', 'platform-dashboard', 'app-crossplatform'],
-    projects: ['mbs-logistics', 'ninja-park', 'bsm-platform'],
+    projects: ['junkyards-near-me', 'mbs-logistics', 'ninja-park', 'bsm-platform'],
   },
   {
     slug: 'website-development-company-bangalore',
@@ -288,7 +288,7 @@ export const landings = [
       ['Do you provide support after launch?', 'Yes. Every project includes 30 days of post-launch support, and monthly maintenance plans are available.'],
     ],
     services: ['web-static', 'web-dynamic', 'web-enterprise'],
-    projects: ['ma-electricals', 'crumblee-web', 'flexi-pdf'],
+    projects: ['junkyards-near-me', 'ma-electricals', 'crumblee-web', 'flexi-pdf'],
   },
   {
     slug: 'app-development-company-india',
@@ -316,7 +316,7 @@ export const landings = [
       ['Can you work with clients outside Bangalore?', 'Yes. We work with clients across India and abroad over video calls, with test builds you install on your own phone every week.'],
     ],
     services: ['app-crossplatform', 'app-android', 'app-ios'],
-    projects: ['physio-care', 'blink-wash', '7chats-platform'],
+    projects: ['junkyards-near-me', 'physio-care', 'blink-wash', '7chats-platform'],
   },
   {
     slug: 'website-redesign-services-bangalore',

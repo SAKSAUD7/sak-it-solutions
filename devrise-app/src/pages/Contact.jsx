@@ -2,7 +2,9 @@ import { useState, useEffect } from 'react';
 import { m as motion } from 'framer-motion';
 import { MapPin, Phone, Send, MessageCircle } from 'lucide-react';
 import { MagneticButton } from '../components/ui/MagneticButton';
-import { services } from '../data/services';
+import { sendLead } from '../lib/leads';
+import { serviceLabel } from '../data/inquiry';
+import { ServiceFields } from '../components/forms/ServiceFields';
 import { logEvent } from '../lib/analytics';
 import { PageMeta } from '../components/PageMeta';
 import { PAGES } from '../data/seo';
@@ -11,19 +13,26 @@ export const Contact = () => {
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
   const [formData, setFormData] = useState({
-    firstName: '',
-    lastName: '',
-    email: '',
-    projectType: services.length > 0 ? services[0].title : 'Web Development',
-    details: ''
+    firstName: '', lastName: '', email: '', phone: '',
+    service: '', other: '', budget: '', timeline: '', details: '',
   });
+  const set = (key) => (e) => setFormData({ ...formData, [key]: e.target.value });
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    logEvent('Lead', 'Form Submission', formData.projectType);
-    const text = `*New Contact Form Inquiry* 🚀\n\n*Name:* ${formData.firstName} ${formData.lastName}\n*Email:* ${formData.email}\n*Service Needed:* ${formData.projectType}\n\n*Details:* ${formData.details}`;
-    const encodedText = encodeURIComponent(text);
-    window.open(`https://wa.me/917411091256?text=${encodedText}`, '_blank');
+    sendLead({
+      source: 'Contact Form',
+      title: 'New Contact Form Inquiry',
+      rows: [
+        ['Name', `${formData.firstName} ${formData.lastName}`],
+        ['Email', formData.email],
+        ['Phone / WhatsApp', formData.phone],
+        ['Service needed', serviceLabel(formData.service, formData.other)],
+        ['Budget', formData.budget],
+        ['Timeline', formData.timeline],
+        ['Details', formData.details],
+      ],
+    });
   };
 
   return (
@@ -123,38 +132,35 @@ export const Contact = () => {
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-xs uppercase tracking-widest font-bold text-gray-500">First Name</label>
-                  <input required type="text" value={formData.firstName} onChange={e => setFormData({...formData, firstName: e.target.value})} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-gray-600 focus:outline-none focus:border-primary transition-colors" placeholder="John" />
+                  <label htmlFor="contact-first" className="text-xs uppercase tracking-widest font-bold text-gray-500">First name</label>
+                  <input id="contact-first" required type="text" autoComplete="given-name" value={formData.firstName} onChange={set('firstName')} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-gray-600 focus:outline-none focus:border-primary/50 transition-colors" placeholder="John" />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs uppercase tracking-widest font-bold text-gray-500">Last Name</label>
-                  <input required type="text" value={formData.lastName} onChange={e => setFormData({...formData, lastName: e.target.value})} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-gray-600 focus:outline-none focus:border-primary transition-colors" placeholder="Doe" />
+                  <label htmlFor="contact-last" className="text-xs uppercase tracking-widest font-bold text-gray-500">Last name</label>
+                  <input id="contact-last" required type="text" autoComplete="family-name" value={formData.lastName} onChange={set('lastName')} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-gray-600 focus:outline-none focus:border-primary/50 transition-colors" placeholder="Doe" />
                 </div>
               </div>
 
-              <div className="space-y-2">
-                <label className="text-xs uppercase tracking-widest font-bold text-gray-500">Email Address</label>
-                <input required type="email" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-gray-600 focus:outline-none focus:border-primary transition-colors" placeholder="john@company.com" />
+              <div className="grid sm:grid-cols-2 gap-6">
+                <div className="space-y-2">
+                  <label htmlFor="contact-email" className="text-xs uppercase tracking-widest font-bold text-gray-500">Email address</label>
+                  <input id="contact-email" required type="email" autoComplete="email" value={formData.email} onChange={set('email')} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-gray-600 focus:outline-none focus:border-primary/50 transition-colors" placeholder="john@company.com" />
+                </div>
+                <div className="space-y-2">
+                  <label htmlFor="contact-phone" className="text-xs uppercase tracking-widest font-bold text-gray-500">Phone / WhatsApp <span className="normal-case tracking-normal text-gray-600">(optional)</span></label>
+                  <input id="contact-phone" type="tel" autoComplete="tel" value={formData.phone} onChange={set('phone')} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-gray-600 focus:outline-none focus:border-primary/50 transition-colors" placeholder="+91 98765 43210" />
+                </div>
               </div>
 
-              <div className="space-y-2">
-                <label className="text-xs uppercase tracking-widest font-bold text-gray-500">Project Type</label>
-                <select value={formData.projectType} onChange={e => setFormData({...formData, projectType: e.target.value})} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors appearance-none">
-                  <option value="" disabled className="bg-black">Select a Service</option>
-                  {services.map((s) => (
-                    <option key={s.id} value={s.title} className="bg-black">{s.title}</option>
-                  ))}
-                  <option value="Other" className="bg-black">Other</option>
-                </select>
-              </div>
+              <ServiceFields value={formData} onChange={setFormData} idPrefix="contact" labelClass="text-xs uppercase tracking-widest font-bold text-gray-500" fieldClass="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-gray-600 focus:outline-none focus:border-primary/50 transition-colors" />
 
               <div className="space-y-2">
-                <label className="text-xs uppercase tracking-widest font-bold text-gray-500">Project Details</label>
-                <textarea required rows={4} value={formData.details} onChange={e => setFormData({...formData, details: e.target.value})} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-gray-600 focus:outline-none focus:border-primary transition-colors resize-none" placeholder="Tell us about your project goals, timeline, and budget..."></textarea>
+                <label htmlFor="contact-details" className="text-xs uppercase tracking-widest font-bold text-gray-500">Project details</label>
+                <textarea id="contact-details" required rows={4} value={formData.details} onChange={set('details')} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-gray-600 focus:outline-none focus:border-primary/50 transition-colors resize-none" placeholder="Tell us about your goals, features and any deadlines..." />
               </div>
 
               <button type="submit" className="w-full rounded-xl bg-white text-black px-6 py-4 font-bold text-sm uppercase tracking-widest hover:bg-gray-200 transition-all flex items-center justify-center gap-2 group">
-                Submit Inquiry <Send size={16} className="group-hover:translate-x-1 transition-transform" />
+                Send inquiry via WhatsApp <Send size={16} className="group-hover:translate-x-1 transition-transform" />
               </button>
             </form>
           </motion.div>

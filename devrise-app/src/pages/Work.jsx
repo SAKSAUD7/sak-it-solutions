@@ -116,6 +116,7 @@ export const Work = () => {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.3 }}
+                className={project.featured && activeFilter === 'All' ? 'md:col-span-2' : ''}
               >
               <Tilt
                 tiltMaxAngleX={5}
@@ -134,6 +135,9 @@ export const Work = () => {
                       <div className="w-full h-full flex items-center justify-center text-8xl bg-gradient-to-br from-card-hi to-card-3">{project.emoji}</div>
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
+                    {project.featured && (
+                      <span className="absolute left-4 top-4 rounded-full bg-gradient-to-r from-primary to-accent px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white shadow-lg sm:left-6 sm:top-6">Featured project</span>
+                    )}
                     <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6">
                       <div className="mb-1 text-[10px] sm:text-xs font-bold uppercase tracking-widest text-blue-400">{project.category}</div>
                       <h3 className="text-xl sm:text-2xl font-bold font-heading text-white uppercase leading-tight">{project.title}</h3>

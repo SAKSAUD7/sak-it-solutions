@@ -174,6 +174,23 @@ export const ProjectDetail = () => {
               </MagneticButton>
             )}
           </motion.div>
+
+          {/* Headline numbers (optional) */}
+          {project.highlights?.length > 0 && (
+            <motion.dl
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 }}
+              className="mt-14 grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 md:grid-cols-4"
+            >
+              {project.highlights.map((h) => (
+                <div key={h.label} className="bg-card/90 p-6 backdrop-blur-md">
+                  <dt className="text-xs font-bold uppercase tracking-widest text-gray-500">{h.label}</dt>
+                  <dd className={`mt-2 font-heading text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r ${gradColor}`}>{h.value}</dd>
+                </div>
+              ))}
+            </motion.dl>
+          )}
         </div>
       </div>
 
@@ -193,6 +210,69 @@ export const ProjectDetail = () => {
                 ))}
               </div>
             </section>
+
+            {/* Walkthrough video (optional). Vertical reels sit in a phone frame. */}
+            {project.video?.src && (
+              <section>
+                <h2 className="text-xs font-black uppercase tracking-[0.2em] text-primary mb-6">Watch the Walkthrough</h2>
+                {project.video.vertical ? (
+                  <div className="flex flex-col items-center gap-10 rounded-3xl border border-white/10 bg-card p-6 sm:p-10 md:flex-row">
+                    <div className="theme-dark relative mx-auto w-full max-w-[300px] shrink-0 rounded-[2.5rem] border-[10px] border-[#0b0b14] bg-black shadow-[0_30px_80px_-20px_rgba(108,99,255,0.45)]">
+                      <div className="absolute left-1/2 top-2 z-10 h-5 w-24 -translate-x-1/2 rounded-full bg-[#0b0b14]" aria-hidden="true" />
+                      <video
+                        src={project.video.src}
+                        poster={project.video.poster}
+                        controls
+                        muted
+                        loop
+                        playsInline
+                        preload="none"
+                        className="aspect-[9/16] w-full rounded-[1.8rem] object-cover"
+                        aria-label={`${project.title} walkthrough video`}
+                      />
+                    </div>
+                    <div className="text-center md:text-left">
+                      <p className="mb-3 text-xs font-bold uppercase tracking-widest text-gray-500">{project.video.label || 'Quick tour'}</p>
+                      <h3 className="mb-4 font-heading text-2xl font-black text-white sm:text-3xl">See {project.title.replace(/ \(.*\)$/, '')} in action</h3>
+                      <p className="mb-6 leading-relaxed text-gray-400">{project.short}</p>
+                      {project.links?.live && (
+                        <a href={project.links.live} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-white/10">
+                          <ExternalLink size={14} /> Visit the live site
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="overflow-hidden rounded-3xl border border-white/10 bg-black shadow-2xl">
+                    <video src={project.video.src} poster={project.video.poster || project.image} controls preload="none" playsInline className="aspect-video w-full" />
+                  </div>
+                )}
+              </section>
+            )}
+
+            {/* What we built (optional) */}
+            {project.builds?.length > 0 && (
+              <section>
+                <h2 className="text-xs font-black uppercase tracking-[0.2em] text-primary mb-8">What We Built</h2>
+                <div className="grid gap-5 sm:grid-cols-2">
+                  {project.builds.map((b, i) => (
+                    <motion.div
+                      key={b.title}
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: (i % 2) * 0.08 }}
+                      className="group relative overflow-hidden rounded-3xl border border-white/10 bg-card p-6 transition-all hover:-translate-y-1 hover:border-primary/40"
+                    >
+                      <div className={`absolute -right-10 -top-10 h-32 w-32 rounded-full bg-gradient-to-br ${gradColor} opacity-10 blur-2xl transition-opacity group-hover:opacity-25`} />
+                      <span className="font-heading text-sm font-black text-primary">{String(i + 1).padStart(2, '0')}</span>
+                      <h3 className="mt-2 mb-2 font-heading text-lg font-bold text-white">{b.title}</h3>
+                      <p className="text-sm leading-relaxed text-gray-400">{b.text}</p>
+                    </motion.div>
+                  ))}
+                </div>
+              </section>
+            )}
 
             {/* Key Features */}
             {project.features?.length > 0 && (

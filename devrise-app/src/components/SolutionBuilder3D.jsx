@@ -5,8 +5,8 @@ import { ArrowUpRight, Check, Plus, RotateCw, Send } from 'lucide-react';
 
 import { services } from '../data/services.jsx';
 import { logEvent } from '../lib/analytics';
+import { openWhatsApp } from '../lib/leads';
 
-const WHATSAPP_NUMBER = '917411091256';
 
 // Each building block maps to a real service, so descriptions and features
 // always match the service pages.
@@ -95,7 +95,7 @@ export const SolutionBuilder3D = () => {
     const plan = chosen.map((b) => `• ${b.label}`).join('\n');
     const text = `*New Project Plan* 🚀\n\n*Name:* ${form.name}\n*Phone:* ${form.phone}\n\n*I need:*\n${plan}\n\nPlease share a quote and timeline.`;
     logEvent('Lead', 'Solution Builder Submission', chosen.map((b) => b.label).join(', '));
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
+    openWhatsApp(text);
   };
 
   return (

@@ -10,6 +10,7 @@
         "app-crossplatform"
       ],
       "projects": [
+        "junkyards-near-me",
         "mbs-logistics",
         "ninja-park",
         "bsm-platform"
@@ -129,6 +130,7 @@
         "web-enterprise"
       ],
       "projects": [
+        "junkyards-near-me",
         "ma-electricals",
         "crumblee-web",
         "flexi-pdf"
@@ -143,6 +145,7 @@
         "app-ios"
       ],
       "projects": [
+        "junkyards-near-me",
         "physio-care",
         "blink-wash",
         "7chats-platform"

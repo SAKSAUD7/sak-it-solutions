@@ -14,6 +14,7 @@ import { serviceMeta } from '../data/seo';
 import { RelatedLinks } from '../components/RelatedLinks';
 import { solutionsForService, guidesForService, teamFor, teamMates, toolLinks } from '../data/relatedLinks';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { serviceFaqs, serviceIntro } from '../data/serviceSeo';
 
 const processSteps = {
   'web-static': ['Requirements & Discovery', 'Wireframes & Design System', 'Frontend Development', 'Performance Audit & Launch'],
@@ -55,6 +56,7 @@ export const ServiceDetail = () => {
   const steps = processSteps[id] || ['Discovery', 'Design', 'Build', 'Launch'];
   const techs = techByService[id] || [];
   const [openFaq, setOpenFaq] = useState(null);
+  const faqs = service ? serviceFaqs(service) : [];
 
   // Other services from the same team (falls back to the next services).
   const mates = teamMates(id).map((sid) => services.find((s) => s.id === sid)).filter(Boolean);
@@ -161,6 +163,7 @@ export const ServiceDetail = () => {
                 <h2 className="text-xs font-black uppercase tracking-[0.2em] text-primary mb-4">Overview</h2>
                 <h3 className="font-heading text-3xl sm:text-4xl font-bold mb-6 leading-tight">Beyond generic solutions. We engineer for <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">scale</span>.</h3>
                 <p className="text-gray-400 leading-relaxed text-lg">{service.longDesc}</p>
+                {serviceIntro(service) && <p className="mt-4 text-gray-400 leading-relaxed text-lg">{serviceIntro(service)}</p>}
               </div>
 
               {/* Dynamic Impact Metrics */}
@@ -389,7 +392,7 @@ export const ServiceDetail = () => {
       </div>
 
       {/* ── Targeted FAQs ─────────────────────────────────── */}
-      {service.faqs && service.faqs.length > 0 && (
+      {faqs.length > 0 && (
         <section className="py-24 px-6 bg-night border-t border-white/5">
           <div className="max-w-4xl mx-auto">
             <div className="mb-16 text-center">
@@ -397,7 +400,7 @@ export const ServiceDetail = () => {
               <h2 className="font-heading text-4xl sm:text-5xl font-black uppercase">Common <span className="text-transparent" style={{ WebkitTextStroke: '2px var(--color-white)' }}>Questions</span></h2>
             </div>
             <div className="space-y-4">
-              {service.faqs.map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i} className="rounded-2xl border border-white/10 bg-card overflow-hidden">
                   <button className="w-full flex items-center justify-between p-6 text-left hover:bg-white/[0.02] transition-colors" onClick={() => setOpenFaq(openFaq === i ? null : i)}>
                     <span className="font-bold text-lg pr-4">{faq.q}</span>

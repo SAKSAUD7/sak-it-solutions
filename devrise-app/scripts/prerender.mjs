@@ -21,6 +21,7 @@ const { posts } = await vite.ssrLoadModule('/src/data/blog.js');
 const { landingIndex } = await vite.ssrLoadModule('/src/data/landingIndex.js');
 const { homeFaqs } = await vite.ssrLoadModule('/src/data/homeFaqs.js');
 const { teams } = await vite.ssrLoadModule('/src/data/teams.js');
+const { serviceFaqs, serviceIntro } = await vite.ssrLoadModule('/src/data/serviceSeo.js');
 // Titles/descriptions shared with the React pages (src/data/seo.js).
 const { PAGES, serviceMeta, projectMeta, postMeta, ogImageFor } = await vite.ssrLoadModule('/src/data/seo.js');
 const { tools } = await vite.ssrLoadModule('/src/pages/toolList.js');
@@ -96,6 +97,22 @@ const caseStudyLd = (p) => jsonLd({
   creator: { '@id': `${SITE}/#business` },
   ...(p.links?.live ? { sameAs: p.links.live } : {}),
 });
+// Walkthrough video on a case study, so it can appear in Google video results.
+const videoLd = (p) => (p.video?.src ? jsonLd({
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: `${p.title}: walkthrough`,
+  description: p.short,
+  thumbnailUrl: SITE + (p.video.poster || p.image),
+  contentUrl: SITE + p.video.src,
+  uploadDate: p.video.uploadDate || '2026-12-14',
+  ...(p.video.duration ? { duration: p.video.duration } : {}),
+  publisher: { '@id': `${SITE}/#business` },
+}) : '');
+// Extra case-study content (headline numbers, what we built) for crawlers.
+const caseStudyExtras = (p) =>
+  (p.highlights?.length ? `<h2>At a glance</h2>${list(p.highlights.map((h) => `<strong>${esc(h.value)}</strong> ${esc(h.label)}`))}` : '') +
+  (p.builds?.length ? `<h2>What we built</h2>${p.builds.map((b) => `<h3>${esc(b.title)}</h3><p>${esc(b.text)}</p>`).join('')}` : '');
 const faqHtml = (faqs) => faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('');
 const jsonLd = (data) => `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
 const crumbs = (items) => jsonLd({
@@ -274,14 +291,14 @@ const pages = [
       url: `${SITE}/services/${s.id}`,
       areaServed: 'IN',
       provider,
-    }) + crumbs([['Home', '/'], ['Services', '/services'], [s.title, `/services/${s.id}`]]) + (s.faqs?.length
+    }) + crumbs([['Home', '/'], ['Services', '/services'], [s.title, `/services/${s.id}`]]) + (serviceFaqs(s).length
       ? jsonLd({
           '@context': 'https://schema.org',
           '@type': 'FAQPage',
-          mainEntity: s.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+          mainEntity: serviceFaqs(s).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
         })
       : ''),
-    body: `<p>${link('/services', 'Services')} / ${esc(s.category)}</p><h1><span>${esc(serviceMeta(s).keyword)}</span> ${esc(s.title)}</h1><p>${esc(s.desc)}</p><p>${esc(s.longDesc)}</p><h2>What is included</h2>${list(s.features.map(esc))}${s.faqs?.length ? `<h2>Questions about ${esc(s.title)}</h2>${faqHtml(s.faqs)}` : ''}${contact}` + relHtml([['Solutions', rel.solutionsForService(s.id)], ['Guides', rel.guidesForService(s.id)], ['Free tools', rel.toolLinks], ['Who handles this', rel.teamFor(s.id) ? [{ to: '/about', label: rel.teamFor(s.id).name }] : []]]),
+    body: `<p>${link('/services', 'Services')} / ${esc(s.category)}</p><h1><span>${esc(serviceMeta(s).keyword)}</span> ${esc(s.title)}</h1><p>${esc(s.desc)}</p><p>${esc(s.longDesc)}</p><p>${esc(serviceIntro(s))}</p><h2>What is included</h2>${list(s.features.map(esc))}${serviceFaqs(s).length ? `<h2>Questions about ${esc(s.title)}</h2>${faqHtml(serviceFaqs(s))}` : ''}${contact}` + relHtml([['Solutions', rel.solutionsForService(s.id)], ['Guides', rel.guidesForService(s.id)], ['Free tools', rel.toolLinks], ['Who handles this', rel.teamFor(s.id) ? [{ to: '/about', label: rel.teamFor(s.id).name }] : []]]),
   })),
   ...projects.map((p) => ({
     route: `/projects/${p.id}`,
@@ -289,8 +306,8 @@ const pages = [
     title: projectMeta(p).title,
     description: projectMeta(p).description,
     image: p.image,
-    head: crumbs([['Home', '/'], ['Work', '/work'], [p.title, `/projects/${p.id}`]]) + caseStudyLd(p),
-    body: `<p>${link('/work', 'Work')} / ${esc(p.category)}</p><h1>${esc(p.title)}</h1><p>${esc(p.short)}</p>${esc(p.description).split(/\n\s*\n/).map((x) => `<p>${x}</p>`).join('')}${p.features?.length ? `<h2>Key features</h2>${list(p.features.map(esc))}` : ''}${p.tags?.length ? `<p>Technology: ${p.tags.map(esc).join(', ')}</p>` : ''}${contact}` + relHtml([['Solutions for projects like this', rel.solutionsForProject(p.id)], ['Plan your project', rel.toolLinks]]),
+    head: crumbs([['Home', '/'], ['Work', '/work'], [p.title, `/projects/${p.id}`]]) + caseStudyLd(p) + videoLd(p),
+    body: `<p>${link('/work', 'Work')} / ${esc(p.category)}</p><h1>${esc(p.title)}</h1><p>${esc(p.short)}</p>${caseStudyExtras(p)}${esc(p.description).split(/\n\s*\n/).map((x) => `<p>${x}</p>`).join('')}${p.features?.length ? `<h2>Key features</h2>${list(p.features.map(esc))}` : ''}${p.tags?.length ? `<p>Technology: ${p.tags.map(esc).join(', ')}</p>` : ''}${contact}` + relHtml([['Solutions for projects like this', rel.solutionsForProject(p.id)], ['Plan your project', rel.toolLinks]]),
   })),
 ];
 

@@ -1,5 +1,64 @@
 export const projects = [
   {
+    id: "junkyards-near-me",
+    title: "Junkyards Near Me (JYNM)",
+    category: "Full Stack & Mobile",
+    featured: true,
+    short: "A full-stack marketplace connecting US auto-part buyers with 6,000+ junkyard and salvage vendors across all 50 states: web app, API, mobile app, infrastructure and SEO.",
+    description: `Junkyards Near Me (JYNM) is a US auto-salvage marketplace that connects people looking for used auto parts with more than 6,000 junkyard and salvage vendors in all 50 states. Buyers search by state, ZIP code, vehicle and part, request free quotes or sell their car, and matching yards receive the lead instantly.
+
+360DevRise built and runs every layer of the product: the public marketplace, a vendor portal, an admin portal, the REST API, a native mobile app for iOS and Android, the infrastructure and the SEO. Three products share one Django backend, so leads, listings, ads and content stay in sync everywhere.
+
+We also migrated more than 6,000 vendor records and their media from a legacy system into PostgreSQL and Azure Blob Storage, recovering and remapping records and images along the way, and tuned the whole platform for Core Web Vitals and PageSpeed with pre-rendered pages, caching and image optimisation.`,
+    highlights: [
+      { value: "6,000+", label: "Junkyard & salvage vendors" },
+      { value: "50", label: "US states covered" },
+      { value: "3", label: "Products on one backend" },
+      { value: "iOS + Android", label: "Native mobile app" },
+    ],
+    builds: [
+      { title: "Three products, one backend", text: "A public marketplace, a vendor portal (leads, listings, analytics and ad buying) and an admin portal with role-based access control, all on one Django REST API." },
+      { title: "Lead engine", text: "Captures quote and sell-your-car requests, routes each one to matching vendors automatically, sends email alerts and blocks spam with reCAPTCHA." },
+      { title: "Vehicle & parts data", text: "VIN decoding through the NHTSA vPIC integration, the Hollander parts-interchange catalogue, and search by state, ZIP code and part on an interactive US map." },
+      { title: "Quality Auto Parts channel", text: "A separate lead channel that sends part requests to Quality Auto Parts, matched to Hollander interchange numbers and tracked apart from junkyard leads, plus a CMS-managed promo placement." },
+      { title: "Revenue features", text: "Sponsored listings, banner ads and lead distribution for vendors, plus a blog and CMS for SEO content." },
+      { title: "Payments & checkout", text: "Sell-your-car listings with secure card checkout powered by Authorize.Net, with every payment tracked on record in the admin portal." },
+      { title: "A page for every yard", text: "More than 6,000 yard profile pages with address, hours and ratings, each with its own quote form so leads are tagged to the exact yard." },
+      { title: "Native mobile app", text: "React Native app for iOS and Android with JWT login and a 4-step vehicle submission flow." },
+      { title: "Data migration", text: "6,000+ vendor records and their media moved from a legacy system to PostgreSQL and Azure Blob Storage, with records and images recovered and remapped." },
+      { title: "Performance & SEO", text: "Pre-rendered HTML pages, a dynamic sitemap, WebP images, lazy loading, gzip, Nginx caching and query caching, all aimed at Core Web Vitals and PageSpeed." },
+    ],
+    features: [
+      "Interactive US map: browse yards by state with live vendor counts",
+      "Find a Part: make, model, year and part search with VIN lookup",
+      "Free quote requests routed to matching junkyards automatically",
+      "Sell My Vehicle listings with secure card checkout (Authorize.Net)",
+      "A profile page with its own quote form for every yard",
+      "Vendor portal: leads, listings, analytics and ad buying",
+      "Admin portal with role-based access control",
+      "Sponsored listings, banner ads and lead distribution",
+      "Native iOS and Android app with a 4-step submission flow",
+      "Website page editor, blog CMS and email automation"
+    ],
+    techStack: {
+      frontend: ["React 18", "Vite", "Tailwind CSS", "React Native"],
+      backend: ["Django 5", "Django REST Framework", "Gunicorn"],
+      database: ["PostgreSQL", "Azure Blob Storage"],
+      other: ["Nginx", "VPS & DevOps", "NHTSA vPIC API", "Hollander Interchange", "Authorize.Net", "reCAPTCHA"]
+    },
+    roles: ["Product Engineering", "Full Stack Development", "Mobile Development", "DevOps & Infrastructure", "SEO"],
+    links: { live: "https://junkyardsnearme.com/" },
+    tags: ["React", "Django", "PostgreSQL", "React Native", "Marketplace", "SEO"],
+    image: "/images/gallery/jynm-home.webp",
+    gallery: [
+      "/images/gallery/jynm-home.webp",
+      "/images/gallery/jynm-states-map.webp",
+      "/images/gallery/jynm-how-it-works.webp"
+    ],
+    video: { src: "/videos/jynm-reel.mp4", poster: "/images/gallery/jynm-reel-poster.webp", vertical: true, label: "52-second tour", duration: "PT52S", uploadDate: "2026-12-14" },
+    emoji: "🚗"
+  },
+  {
     id: "7chats-platform",
     title: "7Chats AI Platform",
     category: "Full Stack & AI",
