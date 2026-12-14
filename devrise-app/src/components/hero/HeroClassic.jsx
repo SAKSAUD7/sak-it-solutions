@@ -8,7 +8,7 @@ import { HERO_H1_CLASS, HERO_SUBTITLE, HERO_SUBTITLE_CLASS, HERO_CTA_CLASS, HERO
 
 export const HeroBackdrop = () => (
   <>
-    <div className="absolute inset-0 z-0 overflow-hidden bg-[#030305]" aria-hidden="true">
+    <div className="absolute inset-0 z-0 overflow-hidden bg-night" aria-hidden="true">
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:50px_50px]" />
       <div className="hero-blob-1 absolute top-[-10%] left-[-10%] h-[800px] w-[800px] rounded-full bg-[radial-gradient(circle,rgba(66,56,255,0.4),transparent_70%)] blur-[100px]" />
       <div className="hero-blob-2 absolute bottom-[-20%] right-[-10%] h-[900px] w-[900px] rounded-full bg-[radial-gradient(circle,rgba(0,150,255,0.3),transparent_70%)] blur-[120px]" />
@@ -30,7 +30,7 @@ export const HeroLines = () => (
   <>
     <span data-hero-line="0" className="block">We Build</span>
     <span data-hero-line="1" className="block text-white drop-shadow-2xl">Digital</span>
-    <span data-hero-line="2" className="block text-transparent" style={{ WebkitTextStroke: '2px white' }}>Futures</span>
+    <span data-hero-line="2" className="block text-transparent" style={{ WebkitTextStroke: '2px var(--color-white)' }}>Futures</span>
   </>
 );
 

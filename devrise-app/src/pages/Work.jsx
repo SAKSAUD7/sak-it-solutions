@@ -26,7 +26,7 @@ export const Work = () => {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.5 }}
       className="min-h-screen pt-32 pb-24 px-6 relative overflow-hidden"
-      style={{ background: 'linear-gradient(180deg, #06060f 0%, #080d1a 50%, #06060f 100%)' }}
+      style={{ background: 'linear-gradient(180deg, var(--sec-a) 0%, var(--sec-b) 50%, var(--sec-a) 100%)' }}
     >
       <Helmet>
         <title>Our Work | Portfolio | 360DevRise Bangalore</title>
@@ -142,7 +142,7 @@ export const Work = () => {
                     {project.image ? (
                       <img loading="lazy" decoding="async" width="800" height="450" src={project.image} alt={project.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-8xl bg-gradient-to-br from-[#0f0f1a] to-[#1a1a2e]">{project.emoji}</div>
+                      <div className="w-full h-full flex items-center justify-center text-8xl bg-gradient-to-br from-card-hi to-card-3">{project.emoji}</div>
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
                     <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6">
@@ -150,7 +150,7 @@ export const Work = () => {
                       <h3 className="text-xl sm:text-2xl font-bold font-heading text-white uppercase leading-tight">{project.title}</h3>
                     </div>
                   </div>
-                  <div className="flex flex-col flex-grow p-5 sm:p-6 bg-[#0a0a12] border-t border-white/5">
+                  <div className="flex flex-col flex-grow p-5 sm:p-6 bg-card border-t border-white/5">
                     <p className="mb-4 sm:mb-6 text-sm text-gray-400 leading-relaxed line-clamp-3">{project.short}</p>
                     <div className="mt-auto flex flex-wrap gap-1.5 sm:gap-2">
                       {project.tags.slice(0, 3).map((tag, j) => (
@@ -172,7 +172,7 @@ export const Work = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-20 p-8 sm:p-12 rounded-3xl bg-[#0a0a0f] border border-white/10 text-center relative overflow-hidden"
+          className="mt-20 p-8 sm:p-12 rounded-3xl bg-card border border-white/10 text-center relative overflow-hidden"
         >
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[300px] h-[300px] bg-red-500/10 blur-[80px] rounded-full pointer-events-none" />
           <Lock className="mx-auto mb-6 text-gray-500" size={32} />

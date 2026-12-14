@@ -129,7 +129,7 @@ export const RoiCalculator = () => {
                 <button type="button" onClick={download} className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-white/15 py-3 text-xs font-bold uppercase tracking-widest text-gray-300 hover:text-white"><Download size={14} /> Download</button>
               </div>
             </Panel>
-            <Panel className="border-primary/30 bg-gradient-to-br from-primary/15 to-[#0a0a12]">
+            <Panel className="border-primary/30 bg-gradient-to-br from-primary/15 to-card">
               <h3 className="mb-2 font-heading text-xl font-bold uppercase text-white">Discuss these numbers</h3>
               <p className="mb-5 text-sm text-gray-400">We'll review your estimate and suggest how to improve it.</p>
               <ContactForm onSubmit={(c) => sendLead({ source: TOOL, title: 'ROI Calculator Result', rows: [['Name', c.name], ['Phone', c.phone], ['Estimate', '\n' + summary]] })} />

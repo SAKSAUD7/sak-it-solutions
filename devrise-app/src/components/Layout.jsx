@@ -5,6 +5,7 @@ import { m as motion, AnimatePresence } from 'framer-motion';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 import { ChevronDown, MessageCircle, MapPin, Mail, Globe, GitBranch, Menu, X } from 'lucide-react';
 import { MagneticButton } from './ui/MagneticButton';
+import { ThemeToggle } from './ui/ThemeToggle';
 import { QuoteModal } from './QuoteModal';
 import { services } from '../data/services';
 import { logEvent } from '../lib/analytics';
@@ -31,12 +32,12 @@ const Navbar = () => {
     <>
     <div className="flex justify-center w-full fixed top-6 z-50 px-4 md:px-6 pointer-events-none">
       <motion.nav
-        className={`pointer-events-auto flex items-center justify-between px-6 py-3 rounded-full transition-all duration-300 relative ${
-          scrolled ? "bg-[#0a0a0a]/90 backdrop-blur-xl border border-white/10 shadow-2xl w-full max-w-6xl" : "bg-transparent w-full max-w-7xl"
+        className={`site-nav pointer-events-auto flex items-center justify-between px-6 py-3 rounded-full transition-all duration-300 relative ${
+          scrolled ? "bg-card/90 backdrop-blur-xl border border-white/10 shadow-2xl w-full max-w-6xl" : "bg-transparent w-full max-w-7xl"
         }`}
       >
         <Link to="/" className="flex items-center gap-2">
-          <img src="/logo.webp" alt="360 DevRise" width="480" height="262" className="w-auto h-10 md:h-12 object-contain mix-blend-screen drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]" />
+          <img src="/logo.webp" alt="360 DevRise" width="480" height="262" className="theme-logo w-auto h-10 md:h-12 object-contain mix-blend-screen drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]" />
         </Link>
         
         {/* Desktop Links */}
@@ -61,7 +62,7 @@ const Navbar = () => {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 10 }}
                   transition={{ duration: 0.2 }}
-                  className="absolute top-full left-1/2 -translate-x-1/2 mt-4 w-[800px] bg-[#0a0a0a]/95 backdrop-blur-xl border border-white/10 rounded-3xl p-6 grid grid-cols-3 gap-8 shadow-2xl"
+                  className="absolute top-full left-1/2 -translate-x-1/2 mt-4 w-[800px] bg-card/95 backdrop-blur-xl border border-white/10 rounded-3xl p-6 grid grid-cols-3 gap-8 shadow-2xl"
                 >
                   {categories.map(cat => (
                     <div key={cat}>
@@ -115,11 +116,11 @@ const Navbar = () => {
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
-          className="fixed inset-0 z-[100] bg-[#030305]/95 backdrop-blur-2xl flex flex-col p-6"
+          className="fixed inset-0 z-[100] bg-night/95 backdrop-blur-2xl flex flex-col p-6"
         >
           <div className="flex items-center justify-between mb-12">
             <Link to="/" onClick={() => setMobileMenuOpen(false)}>
-              <img src="/logo.webp" alt="360 DevRise" width="480" height="262" loading="lazy" decoding="async" className="w-auto h-10 object-contain mix-blend-screen" />
+              <img src="/logo.webp" alt="360 DevRise" width="480" height="262" loading="lazy" decoding="async" className="theme-logo w-auto h-10 object-contain mix-blend-screen" />
             </Link>
             <button 
               aria-label="Close menu"
@@ -175,7 +176,7 @@ const Navbar = () => {
 
 const MegaFooter = () => {
   return (
-    <footer className="bg-[#030305] pt-32 pb-12 px-6 border-t border-white/5 relative overflow-hidden">
+    <footer className="bg-night pt-32 pb-12 px-6 border-t border-white/5 relative overflow-hidden">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[1px] bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
       <div className="absolute -top-[300px] left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/10 blur-[120px] rounded-full pointer-events-none" />
 
@@ -185,7 +186,7 @@ const MegaFooter = () => {
           {/* Brand Col */}
           <div className="lg:col-span-1">
             <Link to="/" className="inline-block mb-6">
-              <img src="/logo.webp" alt="360 DevRise" width="480" height="262" loading="lazy" decoding="async" className="w-auto h-14 object-contain mix-blend-screen" />
+              <img src="/logo.webp" alt="360 DevRise" width="480" height="262" loading="lazy" decoding="async" className="theme-logo w-auto h-14 object-contain mix-blend-screen" />
             </Link>
             <p className="text-gray-400 text-sm leading-relaxed mb-8">
               360 DevRise is a software development and digital marketing company in Bangalore. We build websites, mobile apps, CRMs and AI chatbots, and run SEO and ads that bring in leads.
@@ -256,8 +257,11 @@ const MegaFooter = () => {
 
         <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-gray-500 text-sm">Copyright &copy; 2026 360 DevRise. All rights reserved.</p>
-          <div className="flex items-center gap-2 text-xs text-gray-600">
-            <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" /> All Systems Operational
+          <div className="flex items-center gap-5">
+            <div className="flex items-center gap-2 text-xs text-gray-600">
+              <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" /> All Systems Operational
+            </div>
+            <ThemeToggle />
           </div>
         </div>
       </div>

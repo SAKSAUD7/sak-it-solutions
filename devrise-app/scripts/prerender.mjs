@@ -19,6 +19,7 @@ const { landings, landingProcess } = await vite.ssrLoadModule('/src/data/landing
 const { posts } = await vite.ssrLoadModule('/src/data/blog.js');
 const { landingIndex } = await vite.ssrLoadModule('/src/data/landingIndex.js');
 const { homeFaqs } = await vite.ssrLoadModule('/src/data/homeFaqs.js');
+const { teams } = await vite.ssrLoadModule('/src/data/teams.js');
 // The router/footer use the small index; make sure it matches the full content.
 if (JSON.stringify(landingIndex.map((l) => [l.slug, l.nav])) !== JSON.stringify(landings.map((l) => [l.slug, l.nav]))) {
   throw new Error('src/data/landingIndex.js does not match src/data/landing.js (slug/nav)');
@@ -57,6 +58,10 @@ const provider = { '@id': `${SITE}/#business`, '@type': 'ProfessionalService', n
 const contact = `<p>Call or WhatsApp ${link('https://wa.me/917411091256', '+91 74110 91256')} for a free quote.</p>`;
 const intro = '360DevRise (360 DevRise) is a software development and digital marketing agency in Bangalore, India. We build websites, web applications, mobile apps, AI chatbots and business platforms, and run SEO and paid advertising.';
 
+const svcTitle = (id) => services.find((x) => x.id === id)?.title || id;
+const teamsHtml = `<h2>Our teams</h2><p>360DevRise works as three dedicated teams, led by founder Saud Ali Khan.</p>${teams
+  .map((t) => `<h3>${esc(t.name)}</h3><p>${esc(t.description)}</p>${list(t.services.map((id) => link(`/services/${id}`, svcTitle(id))))}`)
+  .join('')}`;
 const categories = [...new Set(services.map((s) => s.category))];
 const servicesByCategory = categories
   .map((c) => `<h2>${esc(c)}</h2>${list(services.filter((s) => s.category === c).map((s) => `${link(`/services/${s.id}`, s.title)} — ${esc(s.desc)}`))}`)
@@ -76,7 +81,7 @@ const pages = [
     priority: '0.9',
     title: 'Services | Software, App & Marketing Agency Bangalore | 360DevRise',
     description: '360 DevRise offers web development, mobile app development, SEO, paid ads, AI chatbots and custom business platforms in Bangalore.',
-    body: `<h1>Services</h1><p>${intro}</p>${servicesByCategory}${contact}`,
+    body: `<h1>Services</h1><p>${intro}</p>${servicesByCategory}${teamsHtml}${contact}`,
   },
   {
     route: '/work',
@@ -92,7 +97,7 @@ const pages = [
     head: '<link rel="preload" as="image" href="/images/logo_gold.webp" fetchpriority="high">' + pageLd('AboutPage', '/about', 'About 360DevRise'),
     title: 'About 360DevRise | Software Company in Frazer Town, Bangalore',
     description: '360 DevRise is a Bangalore software and digital marketing agency founded by Saud Ali Khan, building websites, apps and automation for businesses.',
-    body: `<h1>About 360 DevRise</h1><p>${intro}</p><p>Founded by Saud Ali Khan. Design, engineering, marketing and automation in one team.</p>${contact}`,
+    body: `<h1>About 360 DevRise</h1><p>${intro}</p><p>Founded by Saud Ali Khan. Design, engineering, marketing and automation under one roof.</p>${teamsHtml}${contact}`,
   },
   {
     route: '/contact',
@@ -315,6 +320,10 @@ fs.writeFileSync(
     '- Instagram: https://www.instagram.com/360devrise/',
     '- Hours: Monday to Saturday, 10:00-18:00 IST',
     '- Free strategy call: ' + SITE + '/book-a-call',
+    '',
+    '## Teams',
+    '',
+    ...teams.map((t) => `- ${t.name}: ${t.description} Services: ${t.services.map(svcTitle).join(', ')}.`),
     '',
     '## Solutions',
     '',

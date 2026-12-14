@@ -32,7 +32,7 @@ export const BlogIndex = () => (
       <p className="mx-auto mt-5 max-w-2xl text-center text-gray-400">Straight answers to the questions we hear every week about websites, apps, automation and getting found on Google.</p>
       <div className="mt-14 grid gap-5 md:grid-cols-2">
         {posts.map((p) => (
-          <Link key={p.slug} to={`/blog/${p.slug}`} className="group rounded-[1.75rem] border border-white/10 bg-[#0a0a12] p-7 transition-all hover:-translate-y-1 hover:border-primary/50">
+          <Link key={p.slug} to={`/blog/${p.slug}`} className="group rounded-[1.75rem] border border-white/10 bg-card p-7 transition-all hover:-translate-y-1 hover:border-primary/50">
             <div className="text-[10px] font-bold uppercase tracking-widest text-primary">{p.read} min read · {fmt(p.date)}</div>
             <h2 className="mt-3 flex items-start justify-between gap-3 font-heading text-xl font-bold text-white">{p.title}<ArrowUpRight size={18} className="mt-1 shrink-0 text-gray-500 group-hover:text-white" /></h2>
             <p className="mt-3 text-sm leading-relaxed text-gray-400">{p.description}</p>
@@ -74,7 +74,7 @@ export const BlogPost = ({ post }) => {
           <h2 className="font-heading text-2xl font-bold text-white sm:text-3xl">Frequently asked questions</h2>
           <div className="mt-5 space-y-3">
             {post.faqs.map(([q, a]) => (
-              <details key={q} className="group rounded-2xl border border-white/10 bg-[#0a0a12] p-5 open:border-primary/40">
+              <details key={q} className="group rounded-2xl border border-white/10 bg-card p-5 open:border-primary/40">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-white">{q}<ChevronDown size={18} className="shrink-0 text-gray-500 transition-transform group-open:rotate-180" /></summary>
                 <p className="mt-3 text-sm leading-relaxed text-gray-400">{a}</p>
               </details>

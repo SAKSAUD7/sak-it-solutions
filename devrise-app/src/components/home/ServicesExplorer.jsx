@@ -58,7 +58,7 @@ const ServiceCard = ({ service, index }) => {
       <Link
         to={`/services/${service.id}`}
         onMouseMove={trackPointer}
-        className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#0a0a12] p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-white/25 hover:shadow-[0_20px_60px_rgba(0,0,0,0.6)]"
+        className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-card p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-white/25 hover:shadow-[0_20px_60px_rgba(0,0,0,0.6)]"
       >
         {/* Pointer spotlight */}
         <div
@@ -153,7 +153,7 @@ export const ServicesExplorer = () => {
               viewport={{ once: true }}
               className="font-heading text-5xl font-black uppercase tracking-tight sm:text-7xl"
             >
-              Digital <span className="text-transparent" style={{ WebkitTextStroke: '2px white' }}>Dominance</span>
+              Digital <span className="text-transparent" style={{ WebkitTextStroke: '2px var(--color-white)' }}>Dominance</span>
             </motion.h2>
           </div>
           <motion.p
@@ -228,7 +228,7 @@ export const ServicesExplorer = () => {
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.25 }}
               >
-                <div className="relative mb-6 overflow-hidden rounded-3xl border border-white/10 bg-[#0a0a12]">
+                <div className="relative mb-6 overflow-hidden rounded-3xl border border-white/10 bg-card">
                   <img
                     loading="lazy"
                     decoding="async"
@@ -237,7 +237,7 @@ export const ServicesExplorer = () => {
                     loading="lazy"
                     className="absolute inset-y-0 right-0 hidden h-full w-1/2 object-cover opacity-40 sm:block"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a12] via-[#0a0a12]/90 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-card via-card/90 to-transparent" />
                   <div className="relative z-10 flex items-center gap-5 p-6 sm:p-8">
                     <div className="hidden h-14 w-14 flex-shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white/5 text-white backdrop-blur-md sm:flex">
                       <ActiveIcon size={26} />

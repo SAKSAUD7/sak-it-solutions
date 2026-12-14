@@ -285,7 +285,7 @@ export const ProjectDetail = () => {
 
             {/* Tech Stack breakdown */}
             {project.techStack && (
-              <div className="rounded-3xl border border-white/10 bg-[#0a0a12] p-8 space-y-6">
+              <div className="rounded-3xl border border-white/10 bg-card p-8 space-y-6">
                 <h3 className="text-xs font-black uppercase tracking-[0.2em] text-primary">Technology Stack</h3>
 
                 {project.techStack.frontend && (
@@ -344,7 +344,7 @@ export const ProjectDetail = () => {
 
             {/* Roles */}
             {project.roles?.length > 0 && (
-              <div className="rounded-3xl border border-white/10 bg-[#0a0a12] p-8">
+              <div className="rounded-3xl border border-white/10 bg-card p-8">
                 <h3 className="text-xs font-black uppercase tracking-[0.2em] text-primary mb-4">My Roles</h3>
                 <div className="space-y-2">
                   {project.roles.map(r => (
@@ -381,7 +381,7 @@ const RelatedProjects = ({ currentId, category }) => {
   if (related.length === 0) return null;
 
   return (
-    <section className="border-t border-white/5 bg-[#050508] py-20 px-6">
+    <section className="border-t border-white/5 bg-night py-20 px-6">
       <div className="max-w-7xl mx-auto">
         <h2 className="text-xs font-black uppercase tracking-[0.2em] text-primary mb-12">More {category} Projects</h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -389,13 +389,13 @@ const RelatedProjects = ({ currentId, category }) => {
             <Link
               key={p.id}
               to={`/projects/${p.id}`}
-              className="group rounded-3xl border border-white/10 bg-[#0a0a12] overflow-hidden hover:border-white/30 transition-all hover:-translate-y-2"
+              className="group rounded-3xl border border-white/10 bg-card overflow-hidden hover:border-white/30 transition-all hover:-translate-y-2"
             >
               <div className="h-48 overflow-hidden relative">
                 {p.image ? (
                   <img loading="lazy" decoding="async" width="800" height="450" src={p.image} alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center text-6xl bg-gradient-to-br from-[#0f0f1a] to-[#1a1a2e]">{p.emoji}</div>
+                  <div className="w-full h-full flex items-center justify-center text-6xl bg-gradient-to-br from-card-hi to-card-3">{p.emoji}</div>
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
               </div>

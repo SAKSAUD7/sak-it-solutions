@@ -41,7 +41,7 @@ export const ToolLinks = ({ exclude, heading }) => (
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {tools.filter((t) => t.path !== exclude).map((t, i) => (
           <motion.div key={t.path} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}>
-            <Link to={t.path} className="group flex h-full flex-col rounded-[1.75rem] border border-white/10 bg-[#0a0a12] p-6 transition-all hover:-translate-y-1 hover:border-primary/50 hover:shadow-[0_20px_50px_rgba(108,99,255,0.15)]">
+            <Link to={t.path} className="group flex h-full flex-col rounded-[1.75rem] border border-white/10 bg-card p-6 transition-all hover:-translate-y-1 hover:border-primary/50 hover:shadow-[0_20px_50px_rgba(108,99,255,0.15)]">
               <span className="text-4xl">{t.icon}</span>
               <span className="mt-4 flex items-center justify-between font-heading text-lg font-bold uppercase text-white">{t.name}<ArrowUpRight size={18} className="text-gray-500 transition-transform group-hover:rotate-45 group-hover:text-white" /></span>
               <span className="mt-2 text-sm leading-relaxed text-gray-400">{t.desc}</span>

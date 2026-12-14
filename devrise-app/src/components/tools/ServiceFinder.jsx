@@ -133,7 +133,7 @@ export const ServiceFinder = () => {
                   </Panel>
                 )}
               </div>
-              <Panel className="h-fit border-primary/30 bg-gradient-to-br from-primary/15 to-[#0a0a12]">
+              <Panel className="h-fit border-primary/30 bg-gradient-to-br from-primary/15 to-card">
                 <h3 className="mb-2 font-heading text-xl font-bold uppercase text-white">Next step: free strategy call</h3>
                 <p className="mb-5 text-sm text-gray-400">Send your answers and we'll reply on WhatsApp with a plan, timeline and quote.</p>
                 <ContactForm

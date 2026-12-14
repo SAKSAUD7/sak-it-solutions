@@ -4,6 +4,7 @@ import { HowItWorks } from '../components/HowItWorks';
 import { SolutionBuilder3D } from '../components/SolutionBuilder3D';
 import { Code2, Globe2, Lightbulb, Users2 } from 'lucide-react';
 import CountUpModule from 'react-countup';
+import { TeamsSection } from '../components/TeamsSection';
 const CountUp = CountUpModule.default || CountUpModule;
 
 // Defined outside About so React doesn't recreate it on every render.
@@ -24,7 +25,7 @@ const AnimatedLogoVideo = () => {
           repeat: Infinity,
           ease: "easeInOut"
         }}
-        className="relative w-full aspect-[16/9] overflow-visible flex items-center justify-center"
+        className="theme-dark logo-stage relative w-full aspect-[16/9] overflow-visible flex items-center justify-center"
         style={{ 
           transformStyle: 'preserve-3d',
           WebkitMaskImage: 'radial-gradient(ellipse 70% 60% at 50% 50%, black 60%, transparent 100%)',
@@ -187,7 +188,7 @@ export const About = () => {
       />
 
       {/* Stats Section */}
-      <section className="px-6 py-16 border-y border-white/5 bg-[#030305]">
+      <section className="px-6 py-16 border-y border-white/5 bg-night">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 divide-x divide-white/5">
             {stats.map((stat, i) => (
@@ -232,7 +233,7 @@ export const About = () => {
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              className="relative rounded-3xl border border-white/10 bg-gradient-to-br from-[#0a0a14] to-[#0d1020] p-10 overflow-hidden shadow-2xl"
+              className="relative rounded-3xl border border-white/10 bg-gradient-to-br from-card to-card-2 p-10 overflow-hidden shadow-2xl"
             >
               <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-primary/20 to-transparent blur-3xl rounded-full" />
               <div className="relative z-10">
@@ -242,7 +243,7 @@ export const About = () => {
                 </h3>
                 <div className="flex items-center gap-4">
                   <div className="flex -space-x-4">
-                    <div className="w-12 h-12 rounded-full border-2 border-[#0d1020] bg-gradient-to-br from-blue-500 to-primary flex items-center justify-center font-bold text-white shadow-lg">S</div>
+                    <div className="w-12 h-12 rounded-full border-2 border-card-2 bg-gradient-to-br from-blue-500 to-primary flex items-center justify-center font-bold text-white shadow-lg">S</div>
                   </div>
                   <div>
                     <div className="font-bold text-white text-sm">Saud Ali Khan</div>
@@ -256,8 +257,10 @@ export const About = () => {
         </div>
       </section>
 
+      <TeamsSection className="border-t border-white/5" />
+
       {/* Core Values */}
-      <section className="py-16 md:py-32 px-6 bg-[#030305] border-t border-white/5 relative">
+      <section className="py-16 md:py-32 px-6 bg-night border-t border-white/5 relative">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-20">
             <h2 className="font-heading text-4xl sm:text-5xl font-black uppercase">Core <span className="text-primary">Values</span></h2>

@@ -93,13 +93,13 @@ export const ServiceDetail = () => {
       </Helmet>
 
       {/* ── Hero ─────────────────────────────────────────── */}
-      <section className="relative min-h-[70vh] flex items-end overflow-hidden" style={{ background: 'linear-gradient(135deg, #040408 0%, #06091a 60%, #040408 100%)' }}>
+      <section className="relative min-h-[70vh] flex items-end overflow-hidden" style={{ background: 'linear-gradient(135deg, var(--sec-a) 0%, var(--sec-b) 60%, var(--sec-a) 100%)' }}>
         {/* Aurora bg */}
         <div className="absolute inset-0 pointer-events-none">
           <div className={`absolute top-[-20%] right-[-10%] w-[700px] h-[700px] rounded-full bg-gradient-to-br ${service.color} opacity-20 blur-[120px]`} />
           <div className="absolute bottom-0 left-0 w-[500px] h-[500px] rounded-full bg-blue-600/15 blur-[120px]" />
           <div className="absolute inset-0 bg-[linear-gradient(rgba(59,130,246,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(59,130,246,0.03)_1px,transparent_1px)] bg-[size:50px_50px]" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#040408] via-[#040408]/80 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-night via-night/80 to-transparent" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto w-full px-6 py-16 pt-28 md:py-24 md:pt-36">
@@ -155,7 +155,7 @@ export const ServiceDetail = () => {
       </section>
 
       {/* ── Media Showcase & Technical Deep Dive ─────────── */}
-      <section className="py-16 md:py-24 px-6 border-t border-white/5 overflow-hidden relative" style={{ background: 'linear-gradient(180deg, #040408 0%, #07091a 100%)' }}>
+      <section className="py-16 md:py-24 px-6 border-t border-white/5 overflow-hidden relative" style={{ background: 'linear-gradient(180deg, var(--sec-a) 0%, var(--sec-b) 100%)' }}>
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/5 blur-[130px] rounded-full -translate-y-1/2 pointer-events-none" />
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
@@ -216,7 +216,7 @@ export const ServiceDetail = () => {
       </section>
 
       {/* ── Execution Flow & Tech Stack ───────────────────── */}
-      <section className="py-16 md:py-24 px-6 border-t border-white/5 relative overflow-hidden" style={{ background: '#030305' }}>
+      <section className="py-16 md:py-24 px-6 border-t border-white/5 relative overflow-hidden" style={{ background: 'var(--sec-a)' }}>
         <div className="absolute top-1/2 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent pointer-events-none" />
         
         <div className="max-w-7xl mx-auto relative z-10">
@@ -240,7 +240,7 @@ export const ServiceDetail = () => {
                   transition={{ delay: index * 0.15 }}
                   className="flex flex-col items-center text-center group"
                 >
-                  <div className="w-16 h-16 rounded-2xl bg-[#0a0a0f] border border-white/10 flex items-center justify-center font-heading font-black text-2xl text-white/50 mb-6 group-hover:border-primary/50 group-hover:text-primary transition-all group-hover:shadow-[0_0_30px_rgba(108,99,255,0.2)] group-hover:scale-110 duration-300">
+                  <div className="w-16 h-16 rounded-2xl bg-card border border-white/10 flex items-center justify-center font-heading font-black text-2xl text-white/50 mb-6 group-hover:border-primary/50 group-hover:text-primary transition-all group-hover:shadow-[0_0_30px_rgba(108,99,255,0.2)] group-hover:scale-110 duration-300">
                     0{index + 1}
                   </div>
                   <h4 className="text-sm font-bold text-white uppercase tracking-widest leading-relaxed px-4">{step}</h4>
@@ -273,7 +273,7 @@ export const ServiceDetail = () => {
       </section>
 
       {/* ── Key Features & Tiers ─────────────────────────── */}
-      <section className="py-16 md:py-24 px-6 border-t border-white/5 relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #04040c 0%, #070b1a 50%, #04040c 100%)' }}>
+      <section className="py-16 md:py-24 px-6 border-t border-white/5 relative overflow-hidden" style={{ background: 'linear-gradient(135deg, var(--sec-a) 0%, var(--sec-b) 50%, var(--sec-a) 100%)' }}>
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-blue-600/5 blur-[100px] rounded-full pointer-events-none" />
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="grid lg:grid-cols-[1fr_400px] gap-10 md:gap-16">
@@ -312,7 +312,7 @@ export const ServiceDetail = () => {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: i * 0.1 }}
-                        className="relative rounded-3xl border border-white/10 bg-[#0a0a0a] p-8 hover:border-white/30 transition-all flex flex-col overflow-hidden group"
+                        className="relative rounded-3xl border border-white/10 bg-card p-8 hover:border-white/30 transition-all flex flex-col overflow-hidden group"
                       >
                         <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl ${service.color} opacity-5 blur-2xl group-hover:opacity-20 transition-opacity`} />
                         <h3 className="font-heading font-bold text-2xl uppercase mb-2 relative z-10">{tier.name}</h3>
@@ -339,7 +339,7 @@ export const ServiceDetail = () => {
             {/* Right Sidebar: Tech Stack & Testimonial */}
             <div className="space-y-6">
               {techs.length > 0 && (
-                <div className="rounded-3xl border border-white/10 bg-[#0a0a12] p-8">
+                <div className="rounded-3xl border border-white/10 bg-card p-8">
                   <h3 className="text-xs font-black uppercase tracking-[0.2em] text-primary mb-6">Technologies We Use</h3>
                   <div className="flex flex-wrap gap-2">
                     {techs.map(t => (
@@ -353,7 +353,7 @@ export const ServiceDetail = () => {
 
               {/* Service Testimonial */}
               {service.testimonial && (
-                <div className="rounded-3xl border border-white/10 bg-[#050508] p-8 relative overflow-hidden">
+                <div className="rounded-3xl border border-white/10 bg-night p-8 relative overflow-hidden">
                   <Quote size={40} className="absolute top-4 right-4 text-white/5" />
                   <p className="text-gray-300 italic mb-6 relative z-10">"{service.testimonial.quote}"</p>
                   <div className="border-t border-white/10 pt-4 relative z-10">
@@ -378,9 +378,9 @@ export const ServiceDetail = () => {
       </section>
 
       {/* ── Enterprise Integrations Marquee ──────────────────────── */}
-      <div className="border-t border-b border-white/5 bg-[#030305] py-8 overflow-hidden relative">
-        <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#030305] to-transparent z-10" />
-        <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#030305] to-transparent z-10" />
+      <div className="border-t border-b border-white/5 bg-night py-8 overflow-hidden relative">
+        <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-night to-transparent z-10" />
+        <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-night to-transparent z-10" />
         <motion.div
           animate={{ x: ["0%", "-50%"] }}
           transition={{ repeat: Infinity, ease: "linear", duration: 30 }}
@@ -398,15 +398,15 @@ export const ServiceDetail = () => {
 
       {/* ── Targeted FAQs ─────────────────────────────────── */}
       {service.faqs && service.faqs.length > 0 && (
-        <section className="py-24 px-6 bg-[#030305] border-t border-white/5">
+        <section className="py-24 px-6 bg-night border-t border-white/5">
           <div className="max-w-4xl mx-auto">
             <div className="mb-16 text-center">
               <div className="mb-4 inline-block rounded-full border border-white/20 bg-white/5 px-4 py-1 text-xs font-bold uppercase tracking-wider text-white">Knowledge Base</div>
-              <h2 className="font-heading text-4xl sm:text-5xl font-black uppercase">Common <span className="text-transparent" style={{ WebkitTextStroke: '2px white' }}>Questions</span></h2>
+              <h2 className="font-heading text-4xl sm:text-5xl font-black uppercase">Common <span className="text-transparent" style={{ WebkitTextStroke: '2px var(--color-white)' }}>Questions</span></h2>
             </div>
             <div className="space-y-4">
               {service.faqs.map((faq, i) => (
-                <div key={i} className="rounded-2xl border border-white/10 bg-[#0a0a0a] overflow-hidden">
+                <div key={i} className="rounded-2xl border border-white/10 bg-card overflow-hidden">
                   <button className="w-full flex items-center justify-between p-6 text-left hover:bg-white/[0.02] transition-colors" onClick={() => setOpenFaq(openFaq === i ? null : i)}>
                     <span className="font-bold text-lg pr-4">{faq.q}</span>
                     <span className="flex-shrink-0 w-8 h-8 rounded-full border border-white/20 flex items-center justify-center">
@@ -439,7 +439,7 @@ export const ServiceDetail = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="relative rounded-3xl border border-white/10 bg-[#0a0a0a] p-8 hover:border-white/30 transition-all group"
+                className="relative rounded-3xl border border-white/10 bg-card p-8 hover:border-white/30 transition-all group"
               >
                 <div className={`absolute top-0 left-0 w-full h-1 bg-gradient-to-r ${service.color} opacity-0 group-hover:opacity-100 transition-opacity`} />
                 <div className="text-7xl font-black text-white/5 font-heading mb-4 leading-none">0{i + 1}</div>
@@ -462,7 +462,7 @@ export const ServiceDetail = () => {
       />
 
       {/* ── Other Services ───────────────────────────────── */}
-      <section className="py-24 px-6 bg-[#050508] border-t border-white/5">
+      <section className="py-24 px-6 bg-night border-t border-white/5">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-xs font-black uppercase tracking-[0.2em] text-primary mb-12">Explore More Services</h2>
           <div className="grid sm:grid-cols-3 gap-6">
@@ -470,7 +470,7 @@ export const ServiceDetail = () => {
               <Link
                 key={s.id}
                 to={`/services/${s.id}`}
-                className="group rounded-3xl border border-white/10 bg-[#0a0a0a] p-8 hover:border-white/30 transition-all hover:-translate-y-2 relative overflow-hidden"
+                className="group rounded-3xl border border-white/10 bg-card p-8 hover:border-white/30 transition-all hover:-translate-y-2 relative overflow-hidden"
               >
                 <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl ${s.color} opacity-5 blur-2xl group-hover:opacity-20 transition-opacity`} />
                 <div className={`mb-6 w-12 h-12 rounded-2xl bg-gradient-to-br ${s.color} flex items-center justify-center text-white relative z-10`}>

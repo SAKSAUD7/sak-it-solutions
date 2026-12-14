@@ -10,7 +10,7 @@ import { QuoteModal } from '../QuoteModal';
 import { logEvent } from '../../lib/analytics';
 
 const cardBase =
-  'group relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#0a0a12] transition-colors duration-300 hover:border-white/20';
+  'group relative overflow-hidden rounded-[2rem] border border-white/10 bg-card transition-colors duration-300 hover:border-white/20';
 
 const reveal = (delay = 0) => ({
   initial: { opacity: 0, y: 30 },
@@ -54,7 +54,7 @@ const Chips = ({ items }) => (
 );
 
 const CodeWindow = () => (
-  <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#06060c] shadow-[0_30px_80px_rgba(0,0,0,0.6)]">
+  <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-white/10 bg-night shadow-[0_30px_80px_rgba(0,0,0,0.6)]">
     <div className="flex items-center gap-2 border-b border-white/10 bg-white/[0.03] px-4 py-3">
       <span className="h-3 w-3 rounded-full bg-red-500/70" />
       <span className="h-3 w-3 rounded-full bg-yellow-500/70" />
@@ -136,7 +136,7 @@ const SpeedGauge = () => (
           <stop offset="100%" stopColor="#6c63ff" />
         </linearGradient>
       </defs>
-      <circle cx="60" cy="60" r={GAUGE_RADIUS} fill="none" stroke="rgba(255,255,255,0.07)" strokeWidth="8" />
+      <circle cx="60" cy="60" r={GAUGE_RADIUS} fill="none" stroke="var(--color-white)" strokeOpacity="0.07" strokeWidth="8" />
       <motion.circle
         cx="60"
         cy="60"
@@ -245,7 +245,7 @@ const Orbit = () => (
               animate={{ rotate: -360 }}
               transition={{ duration: ORBIT_SECONDS, repeat: Infinity, ease: 'linear' }}
               title={label}
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-[#12121f] text-white shadow-lg"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-card-hi text-white shadow-lg"
             >
               <Icon size={16} />
             </motion.div>
@@ -298,7 +298,7 @@ export const WhyDevRise = () => {
       <section
         id="why-us"
         className="relative scroll-mt-24 overflow-hidden border-t border-white/5 px-6 py-16 md:py-32"
-        style={{ background: 'linear-gradient(180deg, #000000 0%, #06081a 45%, #030305 100%)' }}
+        style={{ background: 'linear-gradient(180deg, var(--sec-a) 0%, var(--sec-b) 45%, var(--sec-a) 100%)' }}
       >
         <div className="pointer-events-none absolute left-1/2 top-0 h-[500px] w-[900px] -translate-x-1/2 rounded-full bg-primary/10 blur-[140px]" />
         <div className="pointer-events-none absolute bottom-0 right-0 h-[500px] w-[500px] translate-x-1/3 rounded-full bg-secondary/5 blur-[130px]" />

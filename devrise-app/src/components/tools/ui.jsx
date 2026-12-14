@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Send } from 'lucide-react';
 
 export const Panel = ({ className = '', children }) => (
-  <div className={`rounded-[2rem] border border-white/10 bg-[#0a0a12] p-6 sm:p-8 ${className}`}>{children}</div>
+  <div className={`rounded-[2rem] border border-white/10 bg-card p-6 sm:p-8 ${className}`}>{children}</div>
 );
 
 export const Option = ({ active, onClick, icon, children }) => (

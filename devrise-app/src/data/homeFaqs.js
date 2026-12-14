@@ -12,6 +12,10 @@ export const homeFaqs = [
     a: '360DevRise was founded by Saud Ali Khan, who leads design, engineering and marketing with one in-house team.',
   },
   {
+    q: 'Who will work on my project?',
+    a: '360DevRise is organised into three dedicated teams: the Engineering Team (websites, web apps and mobile apps), the Growth & Marketing Team (SEO, social media and paid ads) and the AI & Automation Team (WhatsApp chatbots, automation and business platforms). The team that owns your service handles your project end to end.',
+  },
+  {
     q: 'Where is 360DevRise located?',
     a: '360DevRise is at MM Road, Pulikeshi Nagar, Frazer Town, Bengaluru, Karnataka 560005, India. It works with clients across India and abroad over video calls and WhatsApp.',
   },

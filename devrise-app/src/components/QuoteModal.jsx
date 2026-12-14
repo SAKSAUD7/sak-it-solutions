@@ -49,7 +49,7 @@ export const QuoteModal = ({ isOpen, onClose }) => {
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="w-full max-w-lg bg-[#0a0a0f] border border-white/10 rounded-3xl p-6 md:p-8 shadow-2xl pointer-events-auto relative overflow-hidden"
+              className="w-full max-w-lg bg-card border border-white/10 rounded-3xl p-6 md:p-8 shadow-2xl pointer-events-auto relative overflow-hidden"
             >
               {/* Decorative Background */}
               <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-[80px] pointer-events-none" />
@@ -75,7 +75,7 @@ export const QuoteModal = ({ isOpen, onClose }) => {
                       type="text" 
                       value={formData.name}
                       onChange={e => setFormData({...formData, name: e.target.value})}
-                      className="w-full bg-[#111116] border border-white/5 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-primary/50 transition-colors"
+                      className="w-full bg-card-hi border border-white/5 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-primary/50 transition-colors"
                       placeholder="John Doe"
                     />
                   </div>
@@ -86,7 +86,7 @@ export const QuoteModal = ({ isOpen, onClose }) => {
                       type="text" 
                       value={formData.contact}
                       onChange={e => setFormData({...formData, contact: e.target.value})}
-                      className="w-full bg-[#111116] border border-white/5 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-primary/50 transition-colors"
+                      className="w-full bg-card-hi border border-white/5 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-primary/50 transition-colors"
                       placeholder="john@example.com"
                     />
                   </div>
@@ -97,7 +97,7 @@ export const QuoteModal = ({ isOpen, onClose }) => {
                   <select 
                     value={formData.service}
                     onChange={e => setFormData({...formData, service: e.target.value})}
-                    className="w-full bg-[#111116] border border-white/5 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-primary/50 transition-colors appearance-none"
+                    className="w-full bg-card-hi border border-white/5 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-primary/50 transition-colors appearance-none"
                   >
                     <option>Web Development</option>
                     <option>Mobile App Development</option>
@@ -114,7 +114,7 @@ export const QuoteModal = ({ isOpen, onClose }) => {
                     type="text" 
                     value={formData.companyName}
                     onChange={e => setFormData({...formData, companyName: e.target.value})}
-                    className="w-full bg-[#111116] border border-white/5 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-primary/50 transition-colors"
+                    className="w-full bg-card-hi border border-white/5 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-primary/50 transition-colors"
                     placeholder="Acme Corp"
                   />
                 </div>
@@ -126,7 +126,7 @@ export const QuoteModal = ({ isOpen, onClose }) => {
                     rows="3"
                     value={formData.details}
                     onChange={e => setFormData({...formData, details: e.target.value})}
-                    className="w-full bg-[#111116] border border-white/5 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-primary/50 transition-colors resize-none"
+                    className="w-full bg-card-hi border border-white/5 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-primary/50 transition-colors resize-none"
                     placeholder="Tell us about your project, timeline, and goals..."
                   ></textarea>
                 </div>

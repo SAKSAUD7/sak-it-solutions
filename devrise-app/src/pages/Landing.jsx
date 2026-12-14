@@ -78,7 +78,7 @@ export const Landing = ({ page }) => {
           <motion.h2 {...fade} className="mb-10 text-center font-heading text-3xl font-black uppercase sm:text-5xl">How we <span className="text-gradient">work</span></motion.h2>
           <ol className="grid gap-5 md:grid-cols-4">
             {landingProcess.map(([t, d], i) => (
-              <motion.li key={t} {...fade} transition={{ delay: i * 0.08 }} className="relative rounded-[1.5rem] border border-white/10 bg-[#0a0a12] p-6">
+              <motion.li key={t} {...fade} transition={{ delay: i * 0.08 }} className="relative rounded-[1.5rem] border border-white/10 bg-card p-6">
                 <span className="font-heading text-5xl font-black text-white/10">{i + 1}</span>
                 <h3 className="mt-2 font-heading font-bold uppercase text-white">{t}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-gray-400">{d}</p>
@@ -95,7 +95,7 @@ export const Landing = ({ page }) => {
             <motion.h2 {...fade} className="mb-10 text-center font-heading text-3xl font-black uppercase sm:text-5xl">Related <span className="text-gradient">work</span></motion.h2>
             <div className="grid gap-5 md:grid-cols-3">
               {work.map((p) => (
-                <Link key={p.id} to={`/projects/${p.id}`} className="group overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#0a0a12] transition-all hover:-translate-y-1 hover:border-primary/50">
+                <Link key={p.id} to={`/projects/${p.id}`} className="group overflow-hidden rounded-[1.75rem] border border-white/10 bg-card transition-all hover:-translate-y-1 hover:border-primary/50">
                   <div className="aspect-video overflow-hidden bg-black"><img src={p.image} alt={`${p.title} — built by 360 DevRise`} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>
                   <div className="p-6">
                     <div className="text-[10px] font-bold uppercase tracking-widest text-primary">{p.category}</div>
@@ -115,7 +115,7 @@ export const Landing = ({ page }) => {
           <motion.h2 {...fade} className="mb-8 text-center font-heading text-3xl font-black uppercase sm:text-5xl">Common <span className="text-gradient">questions</span></motion.h2>
           <div className="space-y-3">
             {page.faqs.map(([q, a]) => (
-              <details key={q} className="group rounded-2xl border border-white/10 bg-[#0a0a12] p-5 open:border-primary/40">
+              <details key={q} className="group rounded-2xl border border-white/10 bg-card p-5 open:border-primary/40">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-white">{q}<ChevronDown size={18} className="shrink-0 text-gray-500 transition-transform group-open:rotate-180" /></summary>
                 <p className="mt-3 text-sm leading-relaxed text-gray-400">{a}</p>
               </details>

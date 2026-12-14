@@ -17,7 +17,7 @@ export const IndustryExplorer = () => {
   const pick = (i) => { setActive(i); setAsking(false); track(TOOL, 'Select industry', i.label); };
 
   return (
-    <section id="industries" className="relative scroll-mt-24 overflow-hidden px-6 py-16 md:py-28" style={{ background: 'linear-gradient(180deg, #030305 0%, #0a0820 50%, #030305 100%)' }}>
+    <section id="industries" className="relative scroll-mt-24 overflow-hidden px-6 py-16 md:py-28" style={{ background: 'linear-gradient(180deg, var(--sec-a) 0%, var(--sec-b) 50%, var(--sec-a) 100%)' }}>
       <div className="pointer-events-none absolute right-0 top-1/4 h-[600px] w-[600px] rounded-full bg-accent/10 blur-[140px]" />
       <div className="relative z-10 mx-auto max-w-7xl">
         <div className="mb-12 text-center">
@@ -68,12 +68,12 @@ export const IndustryExplorer = () => {
             </Panel>
             <div className="space-y-6">
               {active.projects.map((id) => projects.find((p) => p.id === id)).filter(Boolean).slice(0, 1).map((p) => (
-                <Link key={p.id} to={`/projects/${p.id}`} className="group block overflow-hidden rounded-[2rem] border border-white/10 bg-[#0a0a12]">
+                <Link key={p.id} to={`/projects/${p.id}`} className="group block overflow-hidden rounded-[2rem] border border-white/10 bg-card">
                   <img src={p.image} alt={p.title} loading="lazy" className="h-40 w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                   <div className="p-5"><div className="text-xs font-bold uppercase tracking-widest text-gray-500">Related work</div><div className="font-bold text-white">{p.title}</div></div>
                 </Link>
               ))}
-              <Panel className="border-accent/30 bg-gradient-to-br from-accent/10 to-[#0a0a12]">
+              <Panel className="border-accent/30 bg-gradient-to-br from-accent/10 to-card">
                 {asking ? (
                   <ContactForm cta="Get my plan" onSubmit={(c) => sendLead({ source: TOOL, title: `Website plan request — ${active.label}`, rows: [['Name', c.name], ['Phone', c.phone], ['Industry', active.label], ['Interested in', active.website]] })} />
                 ) : (

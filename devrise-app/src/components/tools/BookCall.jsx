@@ -95,7 +95,7 @@ export const BookCall = () => {
               ) : <p className="text-sm text-gray-500">No more slots today — please pick another day.</p>}
               {showLocal && <p className="mt-4 flex items-center gap-2 text-xs text-gray-500"><Globe size={13} /> Times shown in IST with your local time ({visitorTz}) below.</p>}
             </Panel>
-            <Panel className="border-primary/30 bg-gradient-to-br from-primary/15 to-[#0a0a12]">
+            <Panel className="border-primary/30 bg-gradient-to-br from-primary/15 to-card">
               <div className="space-y-3">
                 <Field label="Your name" required value={form.name} onChange={set('name')} autoComplete="name" />
                 <Field label="Email" type="email" required value={form.email} onChange={set('email')} autoComplete="email" />

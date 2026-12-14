@@ -48,7 +48,7 @@ const Hero = () => {
     : { initial: false });
 
   return (
-    <section ref={sectionRef} className={`${HERO_SECTION_CLASS} ${is3d ? `bg-[#04030c]${hideHtmlHeadline ? ' hero3d-active' : ''}` : 'hero-fallback'}`}>
+    <section ref={sectionRef} className={`${HERO_SECTION_CLASS} ${is3d ? `bg-night${hideHtmlHeadline ? ' hero3d-active' : ''}` : 'hero-fallback'}`}>
       {is3d ? (
         <HeroErrorBoundary onError={useFallback}>
           <Hero3D sectionRef={sectionRef} onReveal={reveal} onFallback={useFallback} onReady={onReady} />
@@ -102,7 +102,7 @@ const CapabilitiesSection = () => {
   ];
 
   return (
-    <section className="py-16 md:py-24 px-6 bg-[#030305] border-t border-white/5 relative overflow-hidden">
+    <section className="py-16 md:py-24 px-6 bg-night border-t border-white/5 relative overflow-hidden">
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:40px_40px]" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
       
@@ -110,7 +110,7 @@ const CapabilitiesSection = () => {
         <div className="mb-16">
           <h2 className="font-heading text-4xl sm:text-6xl font-black text-white mb-4 leading-tight">
             We Help Brands Craft <br />
-            <span className="text-transparent" style={{ WebkitTextStroke: '2px white' }}>Meaningful Relationships</span>
+            <span className="text-transparent" style={{ WebkitTextStroke: '2px var(--color-white)' }}>Meaningful Relationships</span>
           </h2>
           <p className="text-gray-400 text-lg">Some highlights of our favorite projects we've done for forward thinking clients.</p>
         </div>
@@ -151,7 +151,7 @@ const CapabilitiesSection = () => {
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
               exit={{ opacity: 0, y: -10, filter: 'blur(5px)' }}
               transition={{ duration: 0.3 }}
-              className="px-6 py-5 rounded-2xl bg-[#0a0a0f] border border-white/5 max-w-3xl shadow-[0_10px_40px_rgba(0,0,0,0.5)]"
+              className="px-6 py-5 rounded-2xl bg-card border border-white/5 max-w-3xl shadow-[0_10px_40px_rgba(0,0,0,0.5)]"
             >
               <div className="flex gap-4 items-start">
                 <div className="w-8 h-8 rounded-full bg-blue-500/10 flex items-center justify-center flex-shrink-0 mt-1">
@@ -173,7 +173,7 @@ const CapabilitiesSection = () => {
 const ClientsSection = () => {
   const clients = ['Ninja Park', 'The Metakey', 'MBS Logistics', 'PhysioCare', 'Crumblee', 'MA Electricals', 'FlexiPDF', 'BSM Platform'];
   return (
-    <section className="py-16 border-y border-blue-500/10 overflow-hidden relative" style={{ background: 'linear-gradient(90deg, #030305 0%, #06091a 50%, #030305 100%)' }}>
+    <section className="py-16 border-y border-blue-500/10 overflow-hidden relative" style={{ background: 'linear-gradient(90deg, var(--sec-a) 0%, var(--sec-b) 50%, var(--sec-a) 100%)' }}>
       <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-500/5 to-transparent" />
       <div className="mb-6 text-center text-xs uppercase tracking-[0.3em] text-blue-400/50 font-bold relative z-10">Trusted By Industry Leaders</div>
       <div className="relative flex overflow-hidden z-10">
@@ -199,7 +199,7 @@ const ProcessSection = () => {
     { num: '04', title: 'Launch & Scale', desc: 'We deploy to production-grade infrastructure, monitor performance, and remain your technical partner for ongoing growth and optimization.', color: 'from-accent to-cyan-500' },
   ];
   return (
-    <section className="py-16 md:py-32 px-6 border-t border-white/5 relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #04040c 0%, #080d1a 60%, #04040c 100%)' }}>
+    <section className="py-16 md:py-32 px-6 border-t border-white/5 relative overflow-hidden" style={{ background: 'linear-gradient(135deg, var(--sec-a) 0%, var(--sec-b) 60%, var(--sec-a) 100%)' }}>
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/8 blur-[120px] rounded-full -translate-y-1/2 pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-600/8 blur-[120px] rounded-full translate-y-1/2 pointer-events-none" />
       <div className="max-w-7xl mx-auto relative z-10">
@@ -213,7 +213,7 @@ const ProcessSection = () => {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {steps.map((step, i) => (
             <motion.div key={i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.15 }}
-              className="group relative rounded-3xl border border-white/10 bg-gradient-to-br from-[#0a0a14] to-[#0d0d1a] p-8 hover:border-primary/30 transition-all hover:-translate-y-2 overflow-hidden">
+              className="group relative rounded-3xl border border-white/10 bg-gradient-to-br from-card to-card-2 p-8 hover:border-primary/30 transition-all hover:-translate-y-2 overflow-hidden">
               {/* Number glow */}
               <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl ${step.color} opacity-5 group-hover:opacity-15 blur-3xl transition-opacity rounded-full`} />
               <div className={`text-6xl font-black text-transparent bg-clip-text bg-gradient-to-br ${step.color} opacity-20 font-heading mb-6 group-hover:opacity-40 transition-all`}>{step.num}</div>
@@ -231,7 +231,7 @@ const FAQSection = () => {
   const [open, setOpen] = useState(null);
   const faqs = homeFaqs;
   return (
-    <section className="py-16 md:py-32 px-6 border-t border-white/5 relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #030308 0%, #06091a 50%, #030308 100%)' }}>
+    <section className="py-16 md:py-32 px-6 border-t border-white/5 relative overflow-hidden" style={{ background: 'linear-gradient(135deg, var(--sec-a) 0%, var(--sec-b) 50%, var(--sec-a) 100%)' }}>
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-primary/8 blur-[120px] rounded-full pointer-events-none" />
       <div className="max-w-4xl mx-auto relative z-10">
         <div className="mb-16 text-center">
@@ -240,7 +240,7 @@ const FAQSection = () => {
         </div>
         <div className="space-y-4">
           {faqs.map((faq, i) => (
-            <div key={i} className="rounded-2xl border border-white/10 bg-gradient-to-br from-[#0a0a14] to-[#0d0d1a] overflow-hidden hover:border-primary/20 transition-colors">
+            <div key={i} className="rounded-2xl border border-white/10 bg-gradient-to-br from-card to-card-2 overflow-hidden hover:border-primary/20 transition-colors">
               <button className="w-full flex items-center justify-between p-6 text-left" onClick={() => setOpen(open === i ? null : i)}>
                 <span className="font-bold text-lg pr-4">{faq.q}</span>
                 <span className={`flex-shrink-0 w-8 h-8 rounded-full border flex items-center justify-center transition-all ${open === i ? 'border-primary bg-primary/20 text-primary' : 'border-white/20'}`}>

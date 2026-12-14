@@ -115,7 +115,7 @@ export const HowItWorks = ({ title = "How We Build Your Product", subtitle = "Fr
   return (
     <section
       className="py-32 px-6 border-t border-white/5 relative overflow-hidden"
-      style={{ background: 'linear-gradient(135deg, #040408 0%, #07091a 50%, #040408 100%)' }}
+      style={{ background: 'linear-gradient(135deg, var(--sec-a) 0%, var(--sec-b) 50%, var(--sec-a) 100%)' }}
     >
       {/* Background decorations */}
       <div className="absolute top-0 left-0 w-[600px] h-[600px] bg-blue-600/5 blur-[120px] rounded-full -translate-x-1/2 pointer-events-none" />
@@ -205,7 +205,7 @@ export const HowItWorks = ({ title = "How We Build Your Product", subtitle = "Fr
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -20 }}
                   transition={{ duration: 0.3 }}
-                  className="rounded-3xl border border-white/10 bg-gradient-to-br from-[#0a0a14] to-[#0c0c1e] overflow-hidden"
+                  className="rounded-3xl border border-white/10 bg-gradient-to-br from-card to-card-2 overflow-hidden"
                   style={{ boxShadow: `0 0 60px ${step.glow}` }}
                 >
                   {/* Top gradient bar */}

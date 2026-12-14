@@ -131,7 +131,7 @@ export const ProjectEstimator = () => {
                 </ol>
                 <p className="mt-6 text-xs text-gray-500">Preliminary estimate, subject to technical discovery. Final pricing is confirmed in a written proposal.</p>
               </Panel>
-              <Panel className="h-fit border-primary/30 bg-gradient-to-br from-primary/15 to-[#0a0a12]">
+              <Panel className="h-fit border-primary/30 bg-gradient-to-br from-primary/15 to-card">
                 <h3 className="mb-2 font-heading text-xl font-bold uppercase text-white">Get your detailed proposal</h3>
                 <p className="mb-5 text-sm text-gray-400">We'll send a fixed quote and plan on WhatsApp.</p>
                 <ContactForm extra={['email', 'company']} onSubmit={(c) => sendLead({ source: TOOL, title: 'Project Estimate Request', rows: [

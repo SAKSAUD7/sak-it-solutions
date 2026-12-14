@@ -7,6 +7,7 @@ import { ArrowRight, Sparkles } from 'lucide-react';
 import { HoverTilt as Tilt } from '../components/ui/HoverTilt';
 import { logEvent } from '../lib/analytics';
 import { SolutionBuilder3D } from '../components/SolutionBuilder3D';
+import { TeamsSection } from '../components/TeamsSection';
 
 export const Services = () => {
   useEffect(() => {
@@ -113,7 +114,7 @@ export const Services = () => {
                       <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-primary/5 to-transparent pointer-events-none rounded-[2rem]" />
 
                       {/* Icon */}
-                      <div className="w-14 h-14 rounded-2xl bg-[#0f0f1a] border border-white/10 flex items-center justify-center text-primary mb-6 group-hover:scale-110 group-hover:border-primary/40 transition-all duration-500 shadow-inner shrink-0">
+                      <div className="w-14 h-14 rounded-2xl bg-card-hi border border-white/10 flex items-center justify-center text-primary mb-6 group-hover:scale-110 group-hover:border-primary/40 transition-all duration-500 shadow-inner shrink-0">
                         {service.icon}
                       </div>
 
@@ -140,6 +141,7 @@ export const Services = () => {
           </div>
         ))}
 
+        <div className="-mx-6 mb-8"><TeamsSection /></div>
         <div className="-mx-6 mb-20"><SolutionBuilder3D /></div>
 
         {/* CTA */}

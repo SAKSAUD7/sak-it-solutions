@@ -32,7 +32,7 @@ export const Contact = () => {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.5 }}
       className="min-h-screen pt-24 md:pt-32 pb-16 md:pb-20 px-6 relative overflow-hidden"
-      style={{ background: 'linear-gradient(135deg, #030308 0%, #06091a 50%, #030308 100%)' }}
+      style={{ background: 'linear-gradient(135deg, var(--sec-a) 0%, var(--sec-b) 50%, var(--sec-a) 100%)' }}
     >
       <Helmet>
         <title>Contact 360DevRise | Free Quote | Bangalore</title>
@@ -71,7 +71,7 @@ export const Contact = () => {
             className="font-heading text-4xl sm:text-5xl md:text-7xl font-black mb-6 uppercase tracking-tight"
           >
             <span className="mb-5 block font-sans text-[11px] font-bold uppercase leading-normal tracking-[0.2em] text-gray-400 sm:text-xs">Contact 360DevRise · Frazer Town, Bangalore</span>
-            Build with <br /><span className="text-transparent" style={{ WebkitTextStroke: '2px white' }}>360 DevRise</span>
+            Build with <br /><span className="text-transparent" style={{ WebkitTextStroke: '2px var(--color-white)' }}>360 DevRise</span>
           </motion.h1>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
@@ -94,7 +94,7 @@ export const Contact = () => {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.3 }}
-              className="group relative rounded-3xl border border-white/10 bg-gradient-to-br from-[#0a0a14] to-[#0d1020] p-8 overflow-hidden hover:border-primary/50 transition-all shadow-2xl"
+              className="group relative rounded-3xl border border-white/10 bg-gradient-to-br from-card to-card-2 p-8 overflow-hidden hover:border-primary/50 transition-all shadow-2xl"
             >
               <div className="absolute top-0 right-0 w-48 h-48 bg-primary/10 blur-[60px] rounded-full pointer-events-none" />
               <div className="flex items-center gap-6 mb-6">
@@ -125,7 +125,7 @@ export const Contact = () => {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.3 }}
-            className="rounded-3xl border border-white/10 bg-gradient-to-br from-[#0a0a14] to-[#0d1020] p-8 lg:p-12 relative overflow-hidden"
+            className="rounded-3xl border border-white/10 bg-gradient-to-br from-card to-card-2 p-8 lg:p-12 relative overflow-hidden"
           >
             <div className="absolute -top-20 -right-20 w-48 h-48 bg-primary/10 blur-[60px] rounded-full pointer-events-none" />
             <h2 className="text-2xl font-heading font-bold uppercase mb-2">Send an Inquiry</h2>
