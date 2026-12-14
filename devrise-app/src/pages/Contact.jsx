@@ -118,33 +118,6 @@ export const Contact = () => {
                 <MessageCircle size={20} /> Message on WhatsApp
               </MagneticButton>
             </motion.div>
-
-            {/* Saqeeb Card */}
-            <motion.div 
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.4 }}
-              className="group relative rounded-3xl border border-white/10 bg-gradient-to-br from-[#0a0a14] to-[#0d1020] p-8 overflow-hidden hover:border-accent/50 transition-all shadow-2xl"
-            >
-              <div className="absolute top-0 right-0 w-48 h-48 bg-accent/10 blur-[60px] rounded-full pointer-events-none" />
-              <div className="flex items-center gap-6 mb-6">
-                <div className="w-16 h-16 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-2xl font-bold text-white shadow-lg">
-                  S
-                </div>
-                <div>
-                  <h3 className="text-2xl font-heading font-bold uppercase">Saqeeb</h3>
-                  <p className="text-sm text-accent uppercase tracking-widest font-bold">Partner / Lead</p>
-                </div>
-              </div>
-              <div className="space-y-4 mb-8">
-                <a href="tel:+918792248396" className="flex items-center gap-3 text-gray-300 hover:text-white transition-colors">
-                  <Phone size={18} className="text-gray-500" /> +91 8792248396
-                </a>
-              </div>
-              <MagneticButton href="https://wa.me/918792248396" onClick={() => logEvent('Lead', 'WhatsApp Direct', 'Saqeeb')} className="w-full rounded-2xl bg-[#25D366] text-white px-6 py-4 font-bold flex items-center justify-center gap-2 hover:bg-[#1ebd5a] transition-all shadow-lg">
-                <MessageCircle size={20} /> Message on WhatsApp
-              </MagneticButton>
-            </motion.div>
           </div>
 
           {/* Contact Form */}

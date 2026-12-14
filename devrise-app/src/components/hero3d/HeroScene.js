@@ -406,10 +406,7 @@ async function buildScene(canvas, container, opts) {
   function setHovered(card) {
     if (card === hovered) return;
     hovered = card;
-    canvas.classList.toggle('magnetic', !!card);
     canvas.style.cursor = card ? 'pointer' : '';
-    // CustomCursor listens for mouseover; re-fire it so the cursor grows/shrinks now.
-    canvas.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
     if (reducedMotion) renderFrame(0);
   }
   on(canvas, 'click', (e) => {

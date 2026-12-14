@@ -4,7 +4,6 @@ import { landingIndex } from '../data/landingIndex';
 import { m as motion, AnimatePresence } from 'framer-motion';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 import { ChevronDown, MessageCircle, MapPin, Mail, Globe, GitBranch, Menu, X } from 'lucide-react';
-import { CustomCursor } from './ui/CustomCursor';
 import { MagneticButton } from './ui/MagneticButton';
 import { QuoteModal } from './QuoteModal';
 import { services } from '../data/services';
@@ -244,7 +243,6 @@ const MegaFooter = () => {
                 <MessageCircle className="text-green-500 shrink-0 group-hover:scale-110 transition-transform" size={18} />
                 <div>
                   <a href="https://wa.me/917411091256" target="_blank" rel="noreferrer" onClick={() => logEvent('Lead', 'WhatsApp Click', 'Footer - Saud')} className="block text-sm text-gray-400 hover:text-white transition-colors">Saud: +91 7411091256</a>
-                  <a href="https://wa.me/918792248396" target="_blank" rel="noreferrer" onClick={() => logEvent('Lead', 'WhatsApp Click', 'Footer - Saqeeb')} className="block text-sm text-gray-400 hover:text-white transition-colors">Saqeeb: +91 8792248396</a>
                 </div>
               </li>
               <li className="flex items-center gap-3 group">
@@ -295,7 +293,6 @@ export const Layout = ({ children }) => {
       </Helmet>
       
       <div className="min-h-screen bg-background text-gray-200 selection:bg-primary/30 selection:text-white flex flex-col">
-        <CustomCursor />
         <WhatsAppWidget />
         <Navbar />
         <main className="w-full flex-grow overflow-x-hidden">

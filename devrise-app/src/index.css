@@ -11,14 +11,6 @@
   body {
     @apply bg-background text-gray-200 antialiased overflow-x-hidden;
   }
-  @media (pointer: fine) {
-    body {
-      cursor: none;
-    }
-    a, button, input, textarea, select {
-      cursor: none;
-    }
-  }
 }
 
 @layer utilities {
