@@ -107,7 +107,7 @@ Every post: answer-first summary, TL;DR, real examples from our projects, a tabl
 **Facts (must be true — nothing will be invented)**
 - Exact address as it should appear everywhere (confirm "MM Road, Pulikeshi Nagar, Frazer Town, Bengaluru 560005") and the Google Maps pin.
 - Founding year; number of projects delivered; years of experience.
-- Saud's full name and title as they should appear.
+- Confirm founder title (Founder / CEO) as it should appear for Saud Ali Khan.
 - A domain email (e.g. hello@360devrise.com) or confirm the Gmail address.
 - Real price ranges for: business website, e-commerce, app, WhatsApp chatbot, SEO monthly, ads management.
 - Markets you actually serve (India only, or also UAE/UK/USA/Australia?).

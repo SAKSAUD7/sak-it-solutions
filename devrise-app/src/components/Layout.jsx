@@ -192,7 +192,7 @@ const MegaFooter = () => {
             </p>
             <div className="flex items-center gap-4">
               <a href="https://github.com/SAKSAUD7" target="_blank" rel="noreferrer" aria-label="360DevRise on GitHub" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-all"><GitBranch size={18} /></a>
-              <a href="https://linkedin.com/in/saud-ali-khan-35b366191" target="_blank" rel="noreferrer" aria-label="Founder Saud on LinkedIn" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-all"><Globe size={18} /></a>
+              <a href="https://linkedin.com/in/saud-ali-khan-35b366191" target="_blank" rel="noreferrer" aria-label="Founder Saud Ali Khan on LinkedIn" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-all"><Globe size={18} /></a>
               <a href="https://www.instagram.com/360devrise/" target="_blank" rel="noreferrer" aria-label="360DevRise on Instagram" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-all"><MessageCircle size={18} /></a>
             </div>
           </div>
@@ -242,7 +242,7 @@ const MegaFooter = () => {
               <li className="flex items-center gap-3 group">
                 <MessageCircle className="text-green-500 shrink-0 group-hover:scale-110 transition-transform" size={18} />
                 <div>
-                  <a href="https://wa.me/917411091256" target="_blank" rel="noreferrer" onClick={() => logEvent('Lead', 'WhatsApp Click', 'Footer - Saud')} className="block text-sm text-gray-400 hover:text-white transition-colors">Saud: +91 7411091256</a>
+                  <a href="https://wa.me/917411091256" target="_blank" rel="noreferrer" onClick={() => logEvent('Lead', 'WhatsApp Click', 'Footer - Saud')} className="block text-sm text-gray-400 hover:text-white transition-colors">Saud Ali Khan: +91 7411091256</a>
                 </div>
               </li>
               <li className="flex items-center gap-3 group">

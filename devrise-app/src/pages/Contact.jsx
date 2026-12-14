@@ -102,7 +102,7 @@ export const Contact = () => {
                   S
                 </div>
                 <div>
-                  <h3 className="text-2xl font-heading font-bold uppercase">Saud</h3>
+                  <h3 className="text-2xl font-heading font-bold uppercase">Saud Ali Khan</h3>
                   <p className="text-sm text-primary uppercase tracking-widest font-bold">CEO & Founder</p>
                 </div>
               </div>

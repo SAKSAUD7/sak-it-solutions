@@ -142,16 +142,16 @@ export const About = () => {
     >
       <Helmet>
         <title>About 360DevRise | Software Company in Frazer Town, Bangalore</title>
-        <meta name="description" content="Meet Saud, the founder of 360 DevRise. We are a premium software company and digital engineering agency from Bangalore, building world-class platforms." />
-        <meta name="keywords" content="about 360devrise, 360 devrise founder, software company bangalore, web agency bangalore, saud" />
+        <meta name="description" content="Meet Saud Ali Khan, the founder of 360 DevRise. We are a premium software company and digital engineering agency from Bangalore, building world-class platforms." />
+        <meta name="keywords" content="about 360devrise, 360 devrise founder, software company bangalore, web agency bangalore, saud ali khan" />
         <link rel="canonical" href="https://www.360devrise.com/about" />
         <meta property="og:title" content="About 360DevRise | Software Company in Frazer Town, Bangalore" />
-        <meta property="og:description" content="Meet Saud, the founder of 360 DevRise. We are a premium software company and digital engineering agency from Bangalore." />
+        <meta property="og:description" content="Meet Saud Ali Khan, the founder of 360 DevRise. We are a premium software company and digital engineering agency from Bangalore." />
         <meta property="og:url" content="https://www.360devrise.com/about" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="About 360DevRise" />
-        <meta name="twitter:description" content="Meet Saud, the founder of 360 DevRise." />
+        <meta name="twitter:description" content="Meet Saud Ali Khan, the founder of 360 DevRise." />
       </Helmet>
 
       {/* Hero Section */}
@@ -220,7 +220,7 @@ export const About = () => {
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400">Founder</span>
               </h2>
               <p className="text-gray-300 text-lg leading-relaxed border-l-2 border-primary/30 pl-6">
-                360 DevRise is led by founder <strong className="text-white">Saud</strong>. 
+                360 DevRise is led by founder <strong className="text-white">Saud Ali Khan</strong>. 
                 Combining deep expertise in software architecture and performance marketing, Saud leads a lean, highly skilled team of developers and designers.
               </p>
               <p className="text-gray-400 leading-relaxed">
@@ -245,7 +245,7 @@ export const About = () => {
                     <div className="w-12 h-12 rounded-full border-2 border-[#0d1020] bg-gradient-to-br from-blue-500 to-primary flex items-center justify-center font-bold text-white shadow-lg">S</div>
                   </div>
                   <div>
-                    <div className="font-bold text-white text-sm">Saud</div>
+                    <div className="font-bold text-white text-sm">Saud Ali Khan</div>
                     <div className="text-xs text-gray-500 uppercase tracking-widest">Founder, 360 DevRise</div>
                   </div>
                 </div>
