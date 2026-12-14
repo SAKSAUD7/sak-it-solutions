@@ -1,0 +1,85 @@
+keyword,cluster,intent,volume_estimate_unverified,difficulty_estimate_unverified,target_url,primary_or_secondary,current_position,priority,notes
+360devrise,Brand,navigational,low,very low,/,primary,unknown (connect GSC),P1,Home H1 must contain the brand (audit O3); needs GBP + profiles for knowledge panel
+360 devrise,Brand,navigational,low,very low,/,secondary,unknown (connect GSC),P1,Covered by alternateName in schema
+360devrise bangalore,Brand,navigational,very low,very low,/about,primary,unknown (connect GSC),P1,About = entity page; NAP + map
+360devrise reviews,Brand,commercial,very low,very low,NEW: /reviews (or About section),primary,unknown (connect GSC),P2,Only with real reviews (Google/Clutch); blocked until reviews exist
+360devrise contact,Brand,navigational,very low,very low,/contact,primary,unknown (connect GSC),P1,
+software development company in bangalore,Core commercial,transactional,high,high,/software-development-company-bangalore,primary,unknown (connect GSC),P1,Home currently competes; home to target brand + 'IT company Bangalore' instead
+custom software development company bangalore,Core commercial,transactional,medium,high,/software-development-company-bangalore,secondary,unknown (connect GSC),P1,
+software company in bangalore,Core commercial,commercial,high,high,/,secondary,unknown (connect GSC),P2,Home secondary term; distinct from 'software development company'
+it company in bangalore for small business,Core commercial,commercial,low,medium,/,secondary,unknown (connect GSC),P2,
+custom software development india,Core commercial,transactional,medium,high,/software-development-company-bangalore,secondary,unknown (connect GSC),P2,Add India section to the page
+website development company in bangalore,Core commercial,transactional,high,high,/website-development-company-bangalore,primary,unknown (connect GSC),P1,
+web design company bangalore,Core commercial,transactional,high,high,/website-development-company-bangalore,secondary,unknown (connect GSC),P1,
+web designer bangalore,Core commercial,transactional,medium,medium,/website-development-company-bangalore,secondary,unknown (connect GSC),P2,
+business website design bangalore,Core commercial,transactional,low,medium,/services/web-static,primary,unknown (connect GSC),P2,Retarget web-static from 'Static Websites in Bangalore'
+landing page design services india,Core commercial,transactional,low,medium,/services/web-static,secondary,unknown (connect GSC),P3,
+web application development company bangalore,Core commercial,transactional,medium,high,/services/web-dynamic,primary,unknown (connect GSC),P2,Retarget web-dynamic
+saas development company india,Core commercial,transactional,medium,high,/services/web-enterprise,primary,unknown (connect GSC),P2,Retarget web-enterprise
+mobile app development company in bangalore,Core commercial,transactional,high,high,/mobile-app-development-company-bangalore,primary,unknown (connect GSC),P1,
+app developers in bangalore,Core commercial,transactional,medium,high,/mobile-app-development-company-bangalore,secondary,unknown (connect GSC),P1,
+android app development company bangalore,Core commercial,transactional,medium,medium,/services/app-android,primary,unknown (connect GSC),P2,
+ios app development company bangalore,Core commercial,transactional,medium,medium,/services/app-ios,primary,unknown (connect GSC),P2,
+flutter app development company bangalore,Core commercial,transactional,low,medium,/services/app-crossplatform,primary,unknown (connect GSC),P2,Retarget app-crossplatform to Flutter/React Native terms
+react native app development company india,Core commercial,transactional,low,medium,/services/app-crossplatform,secondary,unknown (connect GSC),P2,
+seo services in bangalore,Marketing,transactional,high,high,/seo-services-bangalore,primary,unknown (connect GSC),P1,Cannibalised by /services/marketing-seo today (audit O4)
+seo company in bangalore,Marketing,transactional,high,high,/seo-services-bangalore,secondary,unknown (connect GSC),P1,
+seo agency bangalore,Marketing,transactional,medium,high,/seo-services-bangalore,secondary,unknown (connect GSC),P1,
+local seo services bangalore,Marketing,transactional,low,medium,/services/marketing-seo,primary,unknown (connect GSC),P2,Retarget marketing-seo to local SEO + packages
+seo packages bangalore,Marketing,commercial,low,medium,/services/marketing-seo,secondary,unknown (connect GSC),P2,[NEEDS INPUT] real package prices
+digital marketing agency in bangalore,Marketing,transactional,high,high,/digital-marketing-agency-bangalore,primary,unknown (connect GSC),P1,
+google ads agency bangalore,Marketing,transactional,medium,medium,/services/marketing-ads,primary,unknown (connect GSC),P2,Retarget marketing-ads; cross-link with digital marketing landing
+meta ads agency bangalore,Marketing,transactional,low,medium,/services/marketing-ads,secondary,unknown (connect GSC),P2,Also 'facebook ads agency' / 'instagram ads agency'
+ppc company bangalore,Marketing,transactional,low,medium,/services/marketing-ads,secondary,unknown (connect GSC),P3,
+social media marketing agency bangalore,Marketing,transactional,medium,high,/services/marketing-social,primary,unknown (connect GSC),P2,
+instagram marketing agency bangalore,Marketing,transactional,low,medium,/services/marketing-social,secondary,unknown (connect GSC),P3,
+whatsapp chatbot development india,AI & automation,transactional,medium,medium,/whatsapp-chatbot-development-india,primary,unknown (connect GSC),P1,Cannibalised by /services/ai-whatsapp today
+ai chatbot for business india,AI & automation,commercial,medium,medium,/whatsapp-chatbot-development-india,secondary,unknown (connect GSC),P1,
+whatsapp business api provider india,AI & automation,transactional,medium,high,/services/ai-whatsapp,primary,unknown (connect GSC),P2,Retarget ai-whatsapp to API integration; state clearly whether you are a BSP or integrate via one [NEEDS INPUT]
+whatsapp business api integration,AI & automation,transactional,low,medium,/services/ai-whatsapp,secondary,unknown (connect GSC),P2,
+ai automation agency india,AI & automation,transactional,medium,medium,/services/ai-workflow,primary,unknown (connect GSC),P2,
+business process automation services india,AI & automation,transactional,low,medium,/services/ai-workflow,secondary,unknown (connect GSC),P3,
+ai agent development company india,AI & automation,transactional,medium,high,NEW: /ai-agent-development-company-india,primary,unknown (connect GSC),P3,Only if you have real agent projects to show [NEEDS INPUT]
+ecommerce website development company bangalore,Platforms,transactional,medium,high,/ecommerce-website-development-bangalore,primary,unknown (connect GSC),P1,Cannibalised by /services/platform-ecommerce today
+online store development bangalore,Platforms,transactional,low,medium,/ecommerce-website-development-bangalore,secondary,unknown (connect GSC),P2,
+shopify developer bangalore,Platforms,transactional,medium,medium,/services/platform-ecommerce,primary,unknown (connect GSC),P2,Retarget platform-ecommerce to Shopify only if you build on Shopify [NEEDS INPUT]
+custom crm development india,Platforms,transactional,medium,medium,/crm-booking-software-development-india,primary,unknown (connect GSC),P1,
+crm software development company bangalore,Platforms,transactional,low,medium,/crm-booking-software-development-india,secondary,unknown (connect GSC),P2,
+booking system development,Platforms,transactional,low,medium,/services/platform-booking,primary,unknown (connect GSC),P2,Proof: Ninja Park case study
+online booking system for small business india,Platforms,commercial,low,low,/services/platform-booking,secondary,unknown (connect GSC),P2,
+admin dashboard development,Platforms,transactional,low,medium,/services/platform-dashboard,primary,unknown (connect GSC),P2,Retarget platform-dashboard away from 'CRM'
+website development cost in bangalore,Cost,commercial,medium,medium,/blog/website-development-cost-bangalore,primary,unknown (connect GSC),P1,Refresh to 2027 in January; link from website landing
+website development cost in india,Cost,commercial,high,medium,/blog/website-development-cost-bangalore,secondary,unknown (connect GSC),P2,Consider a separate India-wide guide later
+app development cost in india,Cost,commercial,high,medium,/blog/mobile-app-development-cost-india,primary,unknown (connect GSC),P1,
+whatsapp chatbot price india,Cost,commercial,medium,low,NEW: /blog/whatsapp-chatbot-cost-india,primary,unknown (connect GSC),P1,Needs real price ranges [NEEDS INPUT]
+seo packages price bangalore,Cost,commercial,low,low,NEW: /blog/seo-cost-bangalore,primary,unknown (connect GSC),P2,Needs real price ranges [NEEDS INPUT]
+ecommerce website cost india,Cost,commercial,medium,medium,NEW: /blog/ecommerce-website-cost-india,primary,unknown (connect GSC),P2,
+crm development cost india,Cost,commercial,low,low,NEW: /blog/custom-crm-cost-india,primary,unknown (connect GSC),P3,
+how to choose a software development company,Comparison,informational,medium,medium,/blog/how-to-choose-software-development-company-bangalore,primary,unknown (connect GSC),P2,
+best software company in bangalore for startups,Comparison,commercial,medium,high,/blog/how-to-choose-software-development-company-bangalore,secondary,unknown (connect GSC),P2,Earn third-party 'best of' listings (GEO) rather than self-ranking
+freelancer vs agency for website,Comparison,informational,low,low,NEW: /blog/freelancer-vs-agency-website-india,primary,unknown (connect GSC),P2,
+flutter vs react native,Comparison,informational,high,high,NEW: /blog/flutter-vs-react-native,primary,unknown (connect GSC),P3,Competitive; write from your own project experience
+static vs dynamic website,Comparison,informational,medium,low,NEW: /blog/static-vs-dynamic-website,primary,unknown (connect GSC),P2,Links to web-static and web-dynamic
+shopify vs custom ecommerce website,Comparison,informational,low,low,NEW: /blog/shopify-vs-custom-ecommerce,primary,unknown (connect GSC),P2,
+whatsapp business app vs api,Comparison,informational,medium,low,NEW: /blog/whatsapp-business-app-vs-api,primary,unknown (connect GSC),P1,Strong AEO candidate
+how to rank on google maps bangalore,Local SEO,informational,low,low,/blog/rank-business-on-google-maps-bangalore,primary,unknown (connect GSC),P2,
+physiotherapy clinic app development,Industry,commercial,low,low,NEW: /industries/clinics,primary,unknown (connect GSC),P2,Proof: PhysioCare case study
+website for clinics bangalore,Industry,transactional,low,low,NEW: /industries/clinics,secondary,unknown (connect GSC),P2,
+play area booking software,Industry,commercial,very low,very low,NEW: /industries/play-centres,primary,unknown (connect GSC),P3,Proof: Ninja Park case study
+construction company website design,Industry,transactional,low,low,NEW: /industries/construction,primary,unknown (connect GSC),P3,Proof: Stravion Construction
+logistics software development india,Industry,transactional,low,medium,NEW: /industries/logistics,primary,unknown (connect GSC),P2,Proof: MBS Logistics
+restaurant website and ordering app,Industry,commercial,low,medium,NEW: /industries/restaurants,primary,unknown (connect GSC),P3,Proof: Crumblee (food discovery) — confirm fit
+home services booking app development,Industry,commercial,low,low,NEW: /industries/home-services,primary,unknown (connect GSC),P3,Proof: Blink Wash on-demand app
+electrical contractor website,Industry,transactional,very low,very low,NEW: /industries/contractors,primary,unknown (connect GSC),P3,Proof: MA Electricals
+real estate website development bangalore,Industry,transactional,medium,medium,HOLD,primary,unknown (connect GSC),P3,No case study yet — do not create until there is real proof
+salon / gym / school software,Industry,commercial,low,low,HOLD,primary,unknown (connect GSC),P3,No case study yet
+website development company koramangala,Locality,transactional,low,low,HOLD,primary,unknown (connect GSC),P3,Only with genuinely unique local content (local clients/case studies) — otherwise doorway pages [NEEDS INPUT]
+website development company hsr layout,Locality,transactional,low,low,HOLD,primary,unknown (connect GSC),P3,Same rule as above
+website development company whitefield,Locality,transactional,low,low,HOLD,primary,unknown (connect GSC),P3,Same rule
+website development company indiranagar,Locality,transactional,low,low,HOLD,primary,unknown (connect GSC),P3,Same rule; Frazer Town is nearby — strongest candidate
+web design company frazer town,Locality,transactional,very low,very low,/about,secondary,unknown (connect GSC),P2,Real office location — cover on About/Contact + GBP
+app development company india for uae clients,International,transactional,low,medium,HOLD,primary,unknown (connect GSC),P3,[NEEDS INPUT] do you serve UAE/UK/USA/Australia clients today?
+offshore development team india,International,transactional,medium,high,HOLD,primary,unknown (connect GSC),P3,[NEEDS INPUT]
+website cost estimator,Tools,informational,medium,medium,/tools/project-estimator,primary,unknown (connect GSC),P2,Linkable asset; add landing copy + embed code
+marketing roi calculator,Tools,informational,medium,medium,/tools/roi-calculator,primary,unknown (connect GSC),P2,
+which digital marketing service do i need,Tools,informational,low,low,/tools/service-finder,primary,unknown (connect GSC),P3,
