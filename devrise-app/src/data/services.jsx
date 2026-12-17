@@ -8,14 +8,14 @@ export const services = [
     icon: <Globe size={24} />, 
     title: "Static Websites", 
     desc: "Beautiful, lightning-fast websites for businesses, portfolios and landing pages.",
-    longDesc: "First impressions are everything. We build lightning-fast, highly aesthetic static websites designed to convert visitors into leads. Using modern frameworks like React and Next.js (SSG), we guarantee perfect Lighthouse scores, ensuring your site ranks higher on Google and provides a flawless experience across all devices.",
-    features: ["Sub-second Load Times", "Perfect Google Lighthouse Scores", "Responsive Mobile-First Design", "Basic SEO Setup", "Contact Form Integrations"],
+    longDesc: "First impressions are everything. We build lightning-fast, highly aesthetic static websites designed to convert visitors into leads. Using modern frameworks like React and Next.js (SSG), we aim for top Lighthouse scores, which helps your site rank on Google and feel fast on every device.",
+    features: ["Fast Load Times", "High Google Lighthouse Scores", "Responsive Mobile-First Design", "Basic SEO Setup", "Contact Form Integrations"],
     color: "from-blue-500 to-cyan-400",
     mediaImage: "/images/gallery/service_web_static.webp",
     metrics: [
-      { label: "Avg Load Time", value: "< 0.8s" },
-      { label: "Lighthouse Score", value: "100/100" },
-      { label: "Conversion Rate", value: "+40%" }
+      { label: "Typical timeline", value: "2–4 weeks" },
+      { label: "Built with", value: "React / Next.js" },
+      { label: "Included", value: "SEO & analytics setup" }
     ],
     faqs: [
       { q: "What is a static website?", a: "A static website delivers pre-rendered HTML/CSS to the user, making it incredibly fast and secure since there is no database processing on the fly." },
@@ -43,9 +43,9 @@ export const services = [
     color: "from-indigo-500 to-purple-500",
     mediaImage: "/images/gallery/service_web_dynamic.webp",
     metrics: [
-      { label: "Uptime SLA", value: "99.9%" },
-      { label: "API Response", value: "< 200ms" },
-      { label: "Data Sync", value: "Real-Time" }
+      { label: "Typical timeline", value: "6–12 weeks" },
+      { label: "Built with", value: "React + Node.js" },
+      { label: "Included", value: "Admin panel" }
     ],
     faqs: [
       { q: "What makes a site dynamic?", a: "Dynamic sites process data on a server and generate pages on-the-fly, allowing for user logins, shopping carts, and live feeds." },
@@ -67,14 +67,14 @@ export const services = [
     icon: <ShieldCheck size={24} />, 
     title: "Enterprise Web Platforms", 
     desc: "Scalable, secure SaaS products built for large teams and enterprise workloads.",
-    longDesc: "We architect and scale multi-tenant SaaS products built for enterprise requirements. From complex role-based access control (RBAC) to microservices architecture, we ensure your platform is secure, compliant, and capable of handling millions of concurrent requests without breaking a sweat.",
+    longDesc: "We architect and scale multi-tenant SaaS products built for enterprise requirements. From complex role-based access control (RBAC) to microservices architecture, we build your platform to be secure, ready for compliance reviews and able to scale as your users grow.",
     features: ["Multi-Tenant Architecture", "Microservices & Docker", "Advanced Role-Based Access Control", "Data Encryption & Compliance", "Automated CI/CD Pipelines"],
     color: "from-emerald-500 to-teal-400",
     mediaImage: "/images/gallery/service_web_saas.webp",
     metrics: [
-      { label: "Concurrent Users", value: "10k+" },
-      { label: "Deployments", value: "Zero Downtime" },
-      { label: "Security", value: "Bank-Grade" }
+      { label: "Approach", value: "MVP first, then scale" },
+      { label: "Hosting", value: "Cloud with CI/CD" },
+      { label: "Access", value: "Roles & permissions" }
     ],
     faqs: [
       { q: "What is multi-tenancy?", a: "Multi-tenancy allows a single instance of software to serve multiple separate customer organizations (tenants) securely and independently." },
@@ -103,9 +103,9 @@ export const services = [
     color: "from-slate-600 to-slate-400",
     mediaImage: "/images/gallery/service_app_ios.webp",
     metrics: [
-      { label: "App Store Approval", value: "100%" },
-      { label: "Crash-Free Rate", value: "99.8%" },
-      { label: "Performance", value: "60 FPS" }
+      { label: "Built with", value: "Swift" },
+      { label: "Runs on", value: "iPhone & iPad" },
+      { label: "Publishing", value: "App Store" }
     ],
     faqs: [
       { q: "Do you handle App Store submission?", a: "Yes, we handle the entire process from provisioning profiles and certificates to passing the strict Apple App Store review process." },
@@ -123,15 +123,15 @@ export const services = [
     category: "App Development",
     icon: <MonitorPlay size={24} />, 
     title: "Android App Development", 
-    desc: "Powerful Android apps reaching billions of users across all devices.",
-    longDesc: "Reach billions of users with a native Android application built in Kotlin. We handle the fragmentation of the Android ecosystem, ensuring your app runs perfectly on thousands of different devices, screen sizes, and OS versions without performance drops.",
+    desc: "Native Android apps for the phones most of your customers in India use.",
+    longDesc: "Reach the large majority of smartphone users in India with a native Android app built in Kotlin. We test across a range of devices, screen sizes and Android versions so your app runs smoothly on the phones your customers actually own.",
     features: ["Kotlin Architecture", "Material Design System", "Google Play Services", "Hardware Optimization"],
     color: "from-green-500 to-emerald-400",
     mediaImage: "/images/gallery/service_app_android.webp",
     metrics: [
-      { label: "Device Coverage", value: "12,000+" },
-      { label: "Play Store Ready", value: "Yes" },
-      { label: "Architecture", value: "MVVM" }
+      { label: "Built with", value: "Kotlin" },
+      { label: "Runs on", value: "Android phones & tablets" },
+      { label: "Publishing", value: "Google Play" }
     ],
     faqs: [
       { q: "How do you handle Android fragmentation?", a: "We use responsive layouts, vector graphics, and rigorous testing across different OS versions and screen densities to ensure consistency." },
@@ -155,9 +155,9 @@ export const services = [
     color: "from-pink-500 to-rose-400",
     mediaImage: "/images/gallery/service_app_cross.webp",
     metrics: [
-      { label: "Code Reusability", value: "~90%" },
-      { label: "Time Saved", value: "40%" },
-      { label: "Cost Reduction", value: "50%" }
+      { label: "Built with", value: "Flutter or React Native" },
+      { label: "Platforms", value: "iOS + Android" },
+      { label: "Codebase", value: "One, shared" }
     ],
     faqs: [
       { q: "What is the difference between React Native and Flutter?", a: "React Native uses Javascript/React while Flutter uses Dart. Both compile to native code. We choose the framework based on your team's familiarity and the app's animation requirements." },
@@ -187,14 +187,14 @@ export const services = [
     color: "from-orange-500 to-yellow-400",
     mediaImage: "/images/gallery/service_web_dynamic.webp",
     metrics: [
-      { label: "Organic Traffic", value: "+250%" },
-      { label: "Domain Rating", value: "Increased" },
-      { label: "Keyword Rankings", value: "Page 1" }
+      { label: "First movement", value: "2–3 months" },
+      { label: "Covers", value: "Technical, on-page & local" },
+      { label: "Reporting", value: "Monthly" }
     ],
     faqs: [
       { q: "How long does SEO take to see results?", a: "Technical SEO fixes (like speed and schema) can show results in weeks. Content and backlink-driven ranking improvements typically take 3 to 6 months to mature." },
       { q: "What is Programmatic SEO?", a: "It's the automation of thousands of targeted landing pages based on datasets, allowing you to capture long-tail keyword traffic efficiently." },
-      { q: "Do you guarantee a #1 ranking?", a: "No reputable agency can guarantee a #1 spot due to Google's proprietary algorithm. However, we guarantee that we execute the exact strategies used by industry leaders to maximize your probability of ranking." }
+      { q: "Do you guarantee a #1 ranking?", a: "No reputable agency can guarantee a #1 spot due to Google's proprietary algorithm. However, we guarantee the work itself: proven, white-hat strategies that maximise your chances of ranking." }
     ],
     testimonial: {
       quote: "Within 4 months, our organic traffic tripled. We stopped relying solely on paid ads because the inbound leads from Google were highly qualified.",
@@ -217,9 +217,9 @@ export const services = [
     color: "from-red-500 to-rose-400",
     mediaImage: "/images/gallery/service_web_static.webp",
     metrics: [
-      { label: "Engagement Rate", value: "+150%" },
-      { label: "Follower Growth", value: "Organic" },
-      { label: "Brand Reach", value: "Millions" }
+      { label: "Platforms", value: "Instagram, Facebook, LinkedIn" },
+      { label: "Content", value: "Posts, carousels & reels" },
+      { label: "Reporting", value: "Monthly" }
     ],
     faqs: [
       { q: "Which platforms do you manage?", a: "We specialize in Instagram, LinkedIn, X (Twitter), and TikTok, tailoring the content format specifically for each algorithm." },
@@ -243,9 +243,9 @@ export const services = [
     color: "from-cyan-500 to-blue-500",
     mediaImage: "/images/gallery/service_web_saas.webp",
     metrics: [
-      { label: "Target ROAS", value: "3x - 8x" },
-      { label: "CPA Reduction", value: "-40%" },
-      { label: "Tracking", value: "Server-Side" }
+      { label: "Channels", value: "Google + Meta" },
+      { label: "Tracking", value: "Conversions set up first" },
+      { label: "Optimisation", value: "Weekly" }
     ],
     faqs: [
       { q: "What is ROAS?", a: "Return on Ad Spend. If you spend $1,000 and generate $5,000 in revenue, your ROAS is 5x." },
@@ -274,9 +274,9 @@ export const services = [
     color: "from-green-400 to-emerald-600",
     mediaImage: "/images/gallery/service_app_ios.webp",
     metrics: [
-      { label: "Response Time", value: "< 2s" },
-      { label: "Resolution Rate", value: "85%" },
-      { label: "Availability", value: "24/7" }
+      { label: "Platform", value: "Official WhatsApp API" },
+      { label: "Availability", value: "24/7" },
+      { label: "Handover", value: "To your team" }
     ],
     faqs: [
       { q: "Will the AI hallucinate or give wrong info?", a: "No. We restrict the AI's knowledge base strictly to your company's data and documents. If it doesn't know the answer, it seamlessly hands the conversation over to a human agent." },
@@ -303,9 +303,9 @@ export const services = [
     color: "from-orange-400 to-red-500",
     mediaImage: "/images/gallery/service_app_android.webp",
     metrics: [
-      { label: "Manual Hours Saved", value: "400+" },
-      { label: "Data Accuracy", value: "100%" },
-      { label: "Systems Connected", value: "Limitless" }
+      { label: "Connects", value: "The apps you already use" },
+      { label: "Common wins", value: "Leads, invoices, reports" },
+      { label: "Rollout", value: "One workflow at a time" }
     ],
     faqs: [
       { q: "What software can you connect?", a: "If the software has an API, we can connect it. Common integrations include Salesforce, HubSpot, Stripe, Slack, Notion, and Google Workspace." },
@@ -331,9 +331,9 @@ export const services = [
     color: "from-blue-400 to-indigo-500",
     mediaImage: "/images/gallery/service_app_cross.webp",
     metrics: [
-      { label: "No-Show Reduction", value: "-60%" },
-      { label: "Booking Speed", value: "< 30s" },
-      { label: "Payments Processed", value: "Secure" }
+      { label: "Reminders", value: "WhatsApp or SMS" },
+      { label: "Payments", value: "Online & deposits" },
+      { label: "Fees", value: "No per-booking fees" }
     ],
     faqs: [
       { q: "Can clients reschedule automatically?", a: "Yes, clients receive unique links to manage or reschedule their appointments based on rules you define (e.g., no cancellations within 24 hours)." },
@@ -357,9 +357,9 @@ export const services = [
     color: "from-pink-400 to-rose-500",
     mediaImage: "/images/gallery/service_web_static.webp",
     metrics: [
-      { label: "Page Load Time", value: "< 1s" },
-      { label: "Conversion Rate", value: "+35%" },
-      { label: "Scalability", value: "Infinite" }
+      { label: "Platforms", value: "Shopify, WooCommerce or custom" },
+      { label: "Payments", value: "UPI, cards & COD" },
+      { label: "Built for", value: "Speed & SEO" }
     ],
     faqs: [
       { q: "What does 'Headless' mean?", a: "Headless means separating the frontend (what the user sees) from the backend (the database/Shopify). This allows us to build incredibly fast, custom user interfaces without the limitations of standard Shopify themes." },
@@ -385,9 +385,9 @@ export const services = [
     color: "from-purple-400 to-fuchsia-500",
     mediaImage: "/images/gallery/service_web_saas.webp",
     metrics: [
-      { label: "Operational Efficiency", value: "+80%" },
-      { label: "Data Security", value: "Enterprise" },
-      { label: "User Adoption", value: "High" }
+      { label: "Reports", value: "Real-time" },
+      { label: "Access", value: "Roles & permissions" },
+      { label: "Fees", value: "No per-user fees" }
     ],
     faqs: [
       { q: "Is this better than Salesforce?", a: "Salesforce is incredibly powerful but often bloated and expensive. A custom CRM gives you exactly what you need without the monthly per-user licensing fees." },

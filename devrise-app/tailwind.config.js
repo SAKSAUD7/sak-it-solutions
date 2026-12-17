@@ -12,8 +12,9 @@ export default {
         accent: '#f472b6'
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        heading: ['Syne', 'sans-serif'],
+        sans: ['Inter', 'Inter Fallback', 'system-ui', 'sans-serif'],
+        heading: ['Bricolage Grotesque', 'Bricolage Grotesque Fallback', 'system-ui', 'sans-serif'],
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
       }
     },
   },

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Send } from 'lucide-react';
 
 export const Panel = ({ className = '', children }) => (
-  <div className={`rounded-[2rem] border border-white/10 bg-card p-6 sm:p-8 ${className}`}>{children}</div>
+  <div className={`rounded-2xl sm:rounded-[2rem] border border-white/10 bg-card p-6 sm:p-8 ${className}`}>{children}</div>
 );
 
 export const Option = ({ active, onClick, icon, children }) => (
@@ -21,7 +21,7 @@ export const Option = ({ active, onClick, icon, children }) => (
 
 export const Field = ({ label, ...props }) => (
   <label className="block">
-    <span className="mb-1.5 block text-xs font-bold uppercase tracking-widest text-gray-500">{label}</span>
+    <span className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.12em] text-gray-500">{label}</span>
     {props.as === 'textarea' ? (
       <textarea {...props} as={undefined} rows={3} className="w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-base text-white placeholder-gray-600 outline-none focus:border-primary" />
     ) : (
@@ -58,8 +58,8 @@ export const ContactForm = ({ cta = 'Send on WhatsApp', note, extra = [], onSubm
 // The page title on each tool page, so it is the h1.
 export const ToolHeader = ({ eyebrow, title, accent, children }) => (
   <div className="mb-10 text-center md:mb-14">
-    <div className="mb-4 inline-block rounded-full border border-primary/30 bg-primary/10 px-4 py-1 text-xs font-bold uppercase tracking-wider text-primary">{eyebrow}</div>
-    <h1 className="font-heading text-4xl font-black uppercase tracking-tight sm:text-6xl">
+    <div className="mb-4 inline-block font-mono text-[11px] uppercase tracking-[0.14em] text-gray-500">{eyebrow}</div>
+    <h1 className="font-heading text-4xl font-bold tracking-tight sm:text-6xl">
       {title} <span className="text-gradient">{accent}</span>
     </h1>
     {children && <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-gray-400">{children}</p>}

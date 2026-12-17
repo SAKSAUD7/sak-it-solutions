@@ -1,14 +1,13 @@
 import { useState, useEffect } from 'react';
 import { m as motion } from 'framer-motion';
-import { MapPin, Phone, Send, MessageCircle } from 'lucide-react';
-import { MagneticButton } from '../components/ui/MagneticButton';
+import { Phone, Send, MessageCircle } from 'lucide-react';
 import { sendLead } from '../lib/leads';
 import { serviceLabel } from '../data/inquiry';
 import { ServiceFields } from '../components/forms/ServiceFields';
-import { logEvent } from '../lib/analytics';
 import { PageMeta } from '../components/PageMeta';
 import { PAGES } from '../data/seo';
 import { TeamContactCards, OfficeCard, ContactFaq } from '../components/contact/ContactExtras';
+import { PageHero, Button } from '../components/ui/kit';
 
 export const Contact = () => {
   useEffect(() => { window.scrollTo(0, 0); }, []);
@@ -36,142 +35,89 @@ export const Contact = () => {
     });
   };
 
+  const label = 'text-sm font-medium text-gray-300';
+  const field = 'w-full min-w-0 h-12 bg-white/[0.04] border border-white/10 rounded-xl px-4 text-white placeholder:text-gray-600 focus:outline-none focus:border-primary/60 transition-colors';
+
   return (
-    <motion.div
-      initial={false}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
-      className="min-h-screen pt-24 md:pt-32 pb-16 md:pb-20 px-6 relative overflow-hidden"
-      style={{ background: 'linear-gradient(135deg, var(--sec-a) 0%, var(--sec-b) 50%, var(--sec-a) 100%)' }}
-    >
+    <motion.div initial={false} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }} className="min-h-screen bg-background">
       <PageMeta {...PAGES.contact} />
 
-      {/* Background Effects */}
-      <div className="absolute top-[-10%] right-[-10%] w-[700px] h-[700px] bg-primary/15 rounded-full blur-[130px] pointer-events-none" />
-      <div className="absolute bottom-[-10%] left-[-10%] w-[700px] h-[700px] bg-blue-600/12 rounded-full blur-[130px] pointer-events-none" />
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(59,130,246,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(59,130,246,0.03)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto relative z-10">
-        
-        {/* Header */}
-        <div className="mb-12 md:mb-20">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mb-4 inline-block rounded-full border border-primary/30 bg-primary/10 px-4 py-1 text-xs font-bold uppercase tracking-wider text-primary"
-          >
-            Start a Project
-          </motion.div>
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="font-heading text-4xl sm:text-5xl md:text-7xl font-black mb-6 uppercase tracking-tight"
-          >
-            <span className="mb-5 block font-sans text-[11px] font-bold uppercase leading-normal tracking-[0.2em] text-gray-400 sm:text-xs">Contact 360DevRise · Frazer Town, Bangalore</span>
-            Build with <br /><span className="text-transparent" style={{ WebkitTextStroke: '2px var(--color-white)' }}>360DevRise</span>
-          </motion.h1>
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="text-xl text-gray-400 max-w-2xl leading-relaxed"
-          >
-            Whether it's a high-performance web app, a native mobile platform, or a growth marketing campaign — we are ready.
-          </motion.p>
+      <PageHero
+        align="left"
+        kicker="Contact 360DevRise · Frazer Town, Bangalore"
+        title="Let's build something useful"
+        intro="Tell us about your website, app or marketing project. We reply within 24 hours, usually much faster on WhatsApp."
+        className="!pb-8 md:!pb-12"
+      >
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <Button href="https://wa.me/917411091256" target="_blank" rel="noreferrer" data-track="Contact hero" variant="whatsapp">
+            <MessageCircle size={18} aria-hidden="true" /> WhatsApp +91 74110 91256
+          </Button>
+          <Button variant="secondary" href="tel:+917411091256" data-track="Contact hero">
+            <Phone size={16} aria-hidden="true" /> Call us
+          </Button>
         </div>
+      </PageHero>
 
-        <div className="grid lg:grid-cols-2 gap-12 md:gap-16">
-          
-          {/* Direct Contacts */}
-          <div className="space-y-8">
-            <h2 className="text-2xl font-heading font-bold uppercase mb-8">Direct Lines</h2>
-            
-            {/* Saud Card */}
-            <motion.div 
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.3 }}
-              className="group relative rounded-3xl border border-white/10 bg-gradient-to-br from-card to-card-2 p-8 overflow-hidden hover:border-primary/50 transition-all shadow-2xl"
-            >
-              <div className="absolute top-0 right-0 w-48 h-48 bg-primary/10 blur-[60px] rounded-full pointer-events-none" />
-              <div className="flex items-center gap-6 mb-6">
-                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-blue-500 flex items-center justify-center text-2xl font-bold text-white shadow-[0_0_25px_rgba(108,99,255,0.5)]">
-                  S
+      <section className="px-5 pb-14 sm:px-6 md:pb-24" aria-label="Contact options">
+        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
+
+          {/* Contact form: first on phones, right column on desktop */}
+          <div className="h-fit min-w-0 rounded-2xl border border-white/10 bg-card p-5 sm:p-8 lg:sticky lg:top-28 lg:order-last">
+            <h2 className="font-heading text-2xl font-semibold text-white">Send an enquiry</h2>
+            <p className="mt-1 mb-6 text-sm text-gray-400">Your message opens in WhatsApp, ready to send. We reply within 24 hours.</p>
+
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div className="space-y-1.5">
+                  <label htmlFor="contact-first" className={label}>First name</label>
+                  <input id="contact-first" required type="text" autoComplete="given-name" value={formData.firstName} onChange={set('firstName')} className={field} placeholder="Your first name" />
                 </div>
-                <div>
-                  <h3 className="text-2xl font-heading font-bold uppercase">Saud Ali Khan</h3>
-                  <p className="text-sm text-primary uppercase tracking-widest font-bold">CEO & Founder</p>
+                <div className="space-y-1.5">
+                  <label htmlFor="contact-last" className={label}>Last name</label>
+                  <input id="contact-last" required type="text" autoComplete="family-name" value={formData.lastName} onChange={set('lastName')} className={field} placeholder="Your last name" />
                 </div>
               </div>
-              <div className="space-y-4 mb-8">
-                <a href="tel:+917411091256" className="flex items-center gap-3 text-gray-300 hover:text-white transition-colors">
-                  <Phone size={18} className="text-gray-500" /> +91 7411091256
-                </a>
-                <div className="flex items-center gap-3 text-gray-300">
-                  <MapPin size={18} className="text-gray-500" /> Frazer Town, Bengaluru
+
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div className="space-y-1.5">
+                  <label htmlFor="contact-email" className={label}>Email</label>
+                  <input id="contact-email" required type="email" autoComplete="email" value={formData.email} onChange={set('email')} className={field} placeholder="you@company.com" />
+                </div>
+                <div className="space-y-1.5">
+                  <label htmlFor="contact-phone" className={label}>Phone / WhatsApp <span className="font-normal text-gray-500">(optional)</span></label>
+                  <input id="contact-phone" type="tel" autoComplete="tel" value={formData.phone} onChange={set('phone')} className={field} placeholder="+91 98765 43210" />
                 </div>
               </div>
-              <MagneticButton href="https://wa.me/917411091256" onClick={() => logEvent('Lead', 'WhatsApp Direct', 'Saud')} className="w-full rounded-2xl bg-[#25D366] text-white px-6 py-4 font-bold flex items-center justify-center gap-2 hover:bg-[#1ebd5a] transition-all shadow-lg">
-                <MessageCircle size={20} /> Message on WhatsApp
-              </MagneticButton>
-            </motion.div>
 
+              <ServiceFields value={formData} onChange={setFormData} idPrefix="contact" labelClass={label} fieldClass={field} />
+
+              <div className="space-y-1.5">
+                <label htmlFor="contact-details" className={label}>Project details</label>
+                <textarea id="contact-details" required rows={4} value={formData.details} onChange={set('details')} className={`${field} h-auto resize-none py-3`} placeholder="Your goals, the features you need and any deadlines" />
+              </div>
+
+              <Button type="submit" size="lg" className="w-full">
+                Send via WhatsApp <Send size={16} aria-hidden="true" />
+              </Button>
+            </form>
+          </div>
+
+          <div className="min-w-0 space-y-8">
+            <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-card p-5 sm:p-6">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary font-heading text-lg font-bold text-white">S</span>
+              <div className="min-w-0 flex-1">
+                <h2 className="font-heading text-lg font-semibold text-white">Saud Ali Khan</h2>
+                <p className="text-sm text-gray-500">Founder · replies personally</p>
+              </div>
+              <a href="tel:+917411091256" className="hidden text-sm text-gray-300 hover:text-white sm:block" data-track="Contact founder card">+91 74110 91256</a>
+            </div>
             <TeamContactCards />
             <OfficeCard />
           </div>
-
-          {/* Contact Form */}
-          <motion.div 
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.3 }}
-            className="h-fit lg:sticky lg:top-28 rounded-3xl border border-white/10 bg-gradient-to-br from-card to-card-2 p-8 lg:p-12 relative overflow-hidden"
-          >
-            <div className="absolute -top-20 -right-20 w-48 h-48 bg-primary/10 blur-[60px] rounded-full pointer-events-none" />
-            <h2 className="text-2xl font-heading font-bold uppercase mb-2">Send an Inquiry</h2>
-            <p className="text-gray-400 text-sm mb-8">Fill out the form below and we will get back to you within 24 hours.</p>
-            
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid sm:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <label htmlFor="contact-first" className="text-xs uppercase tracking-widest font-bold text-gray-500">First name</label>
-                  <input id="contact-first" required type="text" autoComplete="given-name" value={formData.firstName} onChange={set('firstName')} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-gray-600 focus:outline-none focus:border-primary/50 transition-colors" placeholder="John" />
-                </div>
-                <div className="space-y-2">
-                  <label htmlFor="contact-last" className="text-xs uppercase tracking-widest font-bold text-gray-500">Last name</label>
-                  <input id="contact-last" required type="text" autoComplete="family-name" value={formData.lastName} onChange={set('lastName')} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-gray-600 focus:outline-none focus:border-primary/50 transition-colors" placeholder="Doe" />
-                </div>
-              </div>
-
-              <div className="grid sm:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <label htmlFor="contact-email" className="text-xs uppercase tracking-widest font-bold text-gray-500">Email address</label>
-                  <input id="contact-email" required type="email" autoComplete="email" value={formData.email} onChange={set('email')} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-gray-600 focus:outline-none focus:border-primary/50 transition-colors" placeholder="john@company.com" />
-                </div>
-                <div className="space-y-2">
-                  <label htmlFor="contact-phone" className="text-xs uppercase tracking-widest font-bold text-gray-500">Phone / WhatsApp <span className="normal-case tracking-normal text-gray-600">(optional)</span></label>
-                  <input id="contact-phone" type="tel" autoComplete="tel" value={formData.phone} onChange={set('phone')} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-gray-600 focus:outline-none focus:border-primary/50 transition-colors" placeholder="+91 98765 43210" />
-                </div>
-              </div>
-
-              <ServiceFields value={formData} onChange={setFormData} idPrefix="contact" labelClass="text-xs uppercase tracking-widest font-bold text-gray-500" fieldClass="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-gray-600 focus:outline-none focus:border-primary/50 transition-colors" />
-
-              <div className="space-y-2">
-                <label htmlFor="contact-details" className="text-xs uppercase tracking-widest font-bold text-gray-500">Project details</label>
-                <textarea id="contact-details" required rows={4} value={formData.details} onChange={set('details')} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-gray-600 focus:outline-none focus:border-primary/50 transition-colors resize-none" placeholder="Tell us about your goals, features and any deadlines..." />
-              </div>
-
-              <button type="submit" className="w-full rounded-xl bg-white text-black px-6 py-4 font-bold text-sm uppercase tracking-widest hover:bg-gray-200 transition-all flex items-center justify-center gap-2 group">
-                Send inquiry via WhatsApp <Send size={16} className="group-hover:translate-x-1 transition-transform" />
-              </button>
-            </form>
-          </motion.div>
-
         </div>
         <ContactFaq />
-      </div>
+      </section>
     </motion.div>
   );
 };

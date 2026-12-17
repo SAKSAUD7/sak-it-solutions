@@ -77,7 +77,9 @@ async function buildScene(canvas, container, opts) {
     throw err;
   }
   const renderer = new THREE.WebGLRenderer({ canvas, context: gl, antialias: high });
-  let dpr = high ? Math.min(window.devicePixelRatio || 1, 1.5) : 1;
+  // Phones have dense screens: 1.5x keeps letters sharp; the adaptive quality
+  // loop drops to 1x if frames get slow.
+  let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   renderer.setPixelRatio(dpr);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -164,6 +166,9 @@ async function buildScene(canvas, container, opts) {
   await yieldToMain();
   if (opts.signal?.aborted) { renderer.dispose(); throw Object.assign(new Error('aborted'), { quiet: true }); }
   // ---------- fonts (use exactly what the DOM headline renders with) ----------
+  // Wait (briefly) for the web fonts, so the letter textures use them.
+  await Promise.race([document.fonts?.ready, new Promise((r) => setTimeout(r, 1500))]);
+  if (opts.signal?.aborted) { renderer.dispose(); throw Object.assign(new Error('aborted'), { quiet: true }); }
   const lineStyle = lines.map((el) => getComputedStyle(el));
   const family = lineStyle[0]?.fontFamily || 'sans-serif';
   const weight = lineStyle[0]?.fontWeight || '900';

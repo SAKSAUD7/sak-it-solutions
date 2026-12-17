@@ -15,7 +15,9 @@ function pickTier() {
 }
 
 // Mounts the Three.js hero. The engine is imported lazily, so `three` never blocks first paint.
-export const Hero3D = ({ sectionRef, onReveal, onFallback, onReady }) => {
+// settled: start in the finished state (no intro), used when the 3D scene
+// replaces an already-visible static hero on phones.
+export const Hero3D = ({ sectionRef, onReveal, onFallback, onReady, settled = false }) => {
   const ref = useRef(null);
   const navigate = useNavigate();
   const cb = useRef({ onReveal, onFallback, onReady, navigate });
@@ -60,7 +62,7 @@ export const Hero3D = ({ sectionRef, onReveal, onFallback, onReady }) => {
           sessionStorage.setItem(SEEN_KEY, '1');
         } catch { /* storage blocked: play the full intro */ }
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const startAt = seen ? 4 : 0;
+        const startAt = settled ? 6 : seen ? 4 : 0;
         const created = await createHeroScene(ref.current, {
           section: sectionRef.current,
           lines: [...sectionRef.current.querySelectorAll('[data-hero-line]')],
@@ -94,7 +96,7 @@ export const Hero3D = ({ sectionRef, onReveal, onFallback, onReady }) => {
       engine?.dispose();
       engine = null;
     };
-  }, [sectionRef]);
+  }, [sectionRef, settled]);
 
   return <div ref={ref} className="absolute inset-0 z-0" aria-hidden="true" />;
 };

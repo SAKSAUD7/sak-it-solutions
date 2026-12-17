@@ -87,7 +87,7 @@ export const RoiCalculator = () => {
 
         <div className="grid gap-6 lg:grid-cols-[1fr_440px]">
           <Panel>
-            <div className="mb-2 text-xs font-bold uppercase tracking-widest text-gray-500">Marketing channel</div>
+            <div className="mb-2 font-mono text-[11px] uppercase tracking-[0.12em] text-gray-500">Marketing channel</div>
             <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {roiChannels.map((c) => <Option key={c.id} active={channel.id === c.id} onClick={() => pickChannel(c)}>{c.label}</Option>)}
             </div>
@@ -106,14 +106,14 @@ export const RoiCalculator = () => {
                 </div>
               ))}
             </div>
-            <button type="button" onClick={() => setV(channel)} className="mt-8 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-white">
+            <button type="button" onClick={() => setV(channel)} className="mt-8 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-gray-500 hover:text-white">
               <RotateCcw size={13} /> Reset to example values
             </button>
           </Panel>
 
           <div className="space-y-6">
             <Panel>
-              <div className="text-xs font-bold uppercase tracking-widest text-gray-500">Estimated ROI (on profit)</div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-gray-500">Estimated ROI (on profit)</div>
               <div className={`mt-1 font-heading text-6xl font-black ${positive ? 'text-secondary' : 'text-red-400'}`}>{r.roi.toFixed(0)}%</div>
               <div className="mt-6 space-y-3">
                 {[['Revenue', r.revenue, 'from-secondary to-emerald-500'], ['Profit', r.profit, 'from-emerald-500 to-teal-500'], ['Marketing spend', r.spend, 'from-primary to-accent']].map(([label, val, grad]) => (
@@ -140,7 +140,7 @@ export const RoiCalculator = () => {
               </div>
             </Panel>
             <Panel className="border-primary/30 bg-gradient-to-br from-primary/15 to-card">
-              <h3 className="mb-2 font-heading text-xl font-bold uppercase text-white">Discuss these numbers</h3>
+              <h3 className="mb-2 font-heading text-xl font-bold text-white">Discuss these numbers</h3>
               <p className="mb-5 text-sm text-gray-400">We'll review your estimate and suggest how to improve it.</p>
               <ContactForm extra={['message']} onSubmit={(c) => sendLead({ source: TOOL, title: 'ROI Calculator Result', rows: [['Name', c.name], ['Phone', c.phone], ['Estimate', '\n' + summary], ['Message', c.message]] })} />
             </Panel>

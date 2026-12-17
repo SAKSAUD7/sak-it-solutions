@@ -101,17 +101,16 @@ export const SolutionBuilder3D = () => {
   return (
     <section
       id="build"
-      className="relative scroll-mt-24 overflow-hidden border-t border-white/5 px-6 py-16 md:py-32"
+      className="relative scroll-mt-24 overflow-hidden border-t border-white/5 px-6 py-14 md:py-24"
       style={{ background: 'linear-gradient(180deg, var(--sec-a) 0%, var(--sec-b) 50%, var(--sec-a) 100%)' }}
     >
-      <div className="pointer-events-none absolute left-1/4 top-1/3 h-[600px] w-[600px] rounded-full bg-primary/10 blur-[140px]" />
 
       <div className="relative z-10 mx-auto max-w-7xl">
         <div className="mb-12 text-center md:mb-16">
-          <div className="mb-4 inline-block rounded-full border border-primary/30 bg-primary/10 px-4 py-1 text-xs font-bold uppercase tracking-wider text-primary">
+          <div className="mb-4 inline-block font-mono text-[11px] uppercase tracking-[0.14em] text-gray-500">
             Interactive 3D Planner
           </div>
-          <h2 className="font-heading text-4xl font-black uppercase tracking-tight sm:text-6xl">
+          <h2 className="font-heading text-4xl font-bold tracking-tight sm:text-6xl">
             Build Your <span className="text-gradient">Project</span>
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-gray-400">
@@ -121,7 +120,7 @@ export const SolutionBuilder3D = () => {
 
         <div className="grid items-start gap-8 lg:grid-cols-[1fr_420px]">
           {/* 3D stage */}
-          <div className="rounded-[2rem] border border-white/10 bg-night">
+          <div className="rounded-2xl sm:rounded-[2rem] border border-white/10 bg-night">
             <div
               className="relative h-[430px] cursor-grab touch-pan-y select-none overflow-hidden active:cursor-grabbing sm:h-[500px]"
               style={{ perspective: 1400 }}
@@ -187,13 +186,13 @@ export const SolutionBuilder3D = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.2 }}
-                className="rounded-[2rem] border border-white/10 bg-card p-7"
+                className="rounded-2xl sm:rounded-[2rem] border border-white/10 bg-card p-7"
               >
                 <div className="mb-4 flex items-center gap-3">
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl text-white" style={{ background: `rgba(${focused.rgb},0.85)` }}>
                     {focused.service.icon}
                   </span>
-                  <h3 className="font-heading text-xl font-bold uppercase text-white">{focused.label}</h3>
+                  <h3 className="font-heading text-xl font-bold text-white">{focused.label}</h3>
                 </div>
                 <p className="mb-5 text-sm leading-relaxed text-gray-400">{focused.service.desc}</p>
                 <ul className="mb-5 space-y-2">
@@ -212,8 +211,8 @@ export const SolutionBuilder3D = () => {
               </motion.div>
             </AnimatePresence>
 
-            <form onSubmit={submit} className="rounded-[2rem] border border-primary/30 bg-gradient-to-br from-primary/15 to-card p-7">
-              <h3 className="mb-1 font-heading text-xl font-bold uppercase text-white">Get a quote for this plan</h3>
+            <form onSubmit={submit} className="rounded-2xl sm:rounded-[2rem] border border-primary/30 bg-gradient-to-br from-primary/15 to-card p-7">
+              <h3 className="mb-1 font-heading text-xl font-bold text-white">Get a quote for this plan</h3>
               <p className="mb-5 text-sm text-gray-400">
                 {chosen.length} {chosen.length === 1 ? 'block' : 'blocks'} selected. Websites usually take 2–4 weeks; apps and platforms 6–16 weeks.
               </p>

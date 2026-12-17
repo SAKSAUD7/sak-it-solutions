@@ -66,7 +66,7 @@ export const BookCall = () => {
         {sent ? (
           <Panel className="text-center">
             <CalendarCheck size={48} className="mx-auto mb-4 text-secondary" />
-            <h3 className="font-heading text-3xl font-black uppercase text-white">Request sent</h3>
+            <h3 className="font-heading text-3xl font-bold text-white">Request sent</h3>
             <p className="mx-auto mt-3 max-w-md text-gray-400">
               You asked for {fmtDay(day, { weekday: 'long', day: 'numeric', month: 'long' })} at {slot} IST. We'll confirm the slot on WhatsApp shortly — if WhatsApp didn't open, message us at +91 74110 91256.
             </p>
@@ -74,18 +74,18 @@ export const BookCall = () => {
         ) : (
           <form onSubmit={submit} className="grid gap-6 lg:grid-cols-[1fr_400px]">
             <Panel>
-              <h3 className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gray-500"><CalendarCheck size={14} /> Choose a day</h3>
+              <h3 className="mb-4 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-gray-500"><CalendarCheck size={14} /> Choose a day</h3>
               <div className="-mx-2 flex gap-2 overflow-x-auto px-2 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {days.map((d) => (
                   <button key={d} type="button" onClick={() => { setDay(d); setSlot(''); track(TOOL, 'Pick day'); }} aria-pressed={d === day}
                     className={`flex w-20 flex-shrink-0 flex-col items-center rounded-2xl border py-3 transition-all ${d === day ? 'border-primary bg-primary/15 text-white' : 'border-white/10 text-gray-400 hover:text-white'}`}>
                     <span className="text-[11px] font-bold uppercase">{fmtDay(d, { weekday: 'short' })}</span>
-                    <span className="font-heading text-2xl font-black">{fmtDay(d, { day: 'numeric' })}</span>
+                    <span className="font-heading text-2xl font-bold">{fmtDay(d, { day: 'numeric' })}</span>
                     <span className="text-[11px]">{fmtDay(d, { month: 'short' })}</span>
                   </button>
                 ))}
               </div>
-              <h3 className="mb-4 mt-8 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gray-500"><Clock size={14} /> Choose a time (IST)</h3>
+              <h3 className="mb-4 mt-8 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-gray-500"><Clock size={14} /> Choose a time (IST)</h3>
               {available.length ? (
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                   {available.map((s) => (

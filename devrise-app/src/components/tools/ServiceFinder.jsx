@@ -82,7 +82,7 @@ export const ServiceFinder = () => {
           {!done ? (
             <motion.div key={step} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }} transition={{ duration: 0.25 }}>
               <Panel>
-                <div className="mb-2 text-xs font-bold uppercase tracking-widest text-gray-500">Question {step + 1} of {finderSteps.length}</div>
+                <div className="mb-2 font-mono text-[11px] uppercase tracking-[0.12em] text-gray-500">Question {step + 1} of {finderSteps.length}</div>
                 <h3 className="mb-6 font-heading text-2xl font-bold text-white sm:text-3xl">{current.title}</h3>
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {current.options.map((o) => (
@@ -91,7 +91,7 @@ export const ServiceFinder = () => {
                 </div>
                 {current.key === 'need' && (answers.need || []).includes('other') && (
                   <label className="mt-5 block">
-                    <span className="mb-1.5 block text-xs font-bold uppercase tracking-widest text-gray-500">Tell us what you need</span>
+                    <span className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.12em] text-gray-500">Tell us what you need</span>
                     <input
                       type="text"
                       autoFocus
@@ -119,7 +119,7 @@ export const ServiceFinder = () => {
             <motion.div key="result" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="grid gap-6 lg:grid-cols-[1fr_380px]">
               <div className="space-y-6">
                 <Panel>
-                  <h3 className="mb-5 font-heading text-2xl font-bold uppercase text-white">Recommended for you</h3>
+                  <h3 className="mb-5 font-heading text-2xl font-bold text-white">Recommended for you</h3>
                   {result.services.length === 0 && (
                     <p className="text-sm text-gray-400">Your project is a bit different from our standard services, which is exactly what a free call is for. Send your answers and we will suggest the right approach.</p>
                   )}
@@ -140,7 +140,7 @@ export const ServiceFinder = () => {
                 </Panel>
                 {result.projects.length > 0 && (
                   <Panel>
-                    <h3 className="mb-5 font-heading text-xl font-bold uppercase text-white">Projects like yours</h3>
+                    <h3 className="mb-5 font-heading text-xl font-bold text-white">Projects like yours</h3>
                     <div className="grid gap-4 sm:grid-cols-2">
                       {result.projects.map((p) => (
                         <Link key={p.id} to={`/projects/${p.id}`} className="group overflow-hidden rounded-2xl border border-white/10">
@@ -153,7 +153,7 @@ export const ServiceFinder = () => {
                 )}
               </div>
               <Panel className="h-fit border-primary/30 bg-gradient-to-br from-primary/15 to-card">
-                <h3 className="mb-2 font-heading text-xl font-bold uppercase text-white">Next step: free strategy call</h3>
+                <h3 className="mb-2 font-heading text-xl font-bold text-white">Next step: free strategy call</h3>
                 <p className="mb-5 text-sm text-gray-400">Send your answers and we'll reply on WhatsApp with a plan, timeline and quote.</p>
                 <ContactForm
                   extra={['message']}
@@ -163,7 +163,7 @@ export const ServiceFinder = () => {
                     ['Situation', labelOf('situation')], ['Budget & timeline', labelOf('plan')], ['Recommended', result.services.map((s) => s.title).join(', ') || 'To discuss'], ['Message', c.message],
                   ] })}
                 />
-                <button type="button" onClick={restart} className="mt-5 flex w-full items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-white">
+                <button type="button" onClick={restart} className="mt-5 flex w-full items-center justify-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-gray-500 hover:text-white">
                   <RotateCcw size={13} /> Start again
                 </button>
               </Panel>

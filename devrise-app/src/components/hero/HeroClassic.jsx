@@ -3,7 +3,7 @@
 // use the same classes, so the first paint and the React render are identical:
 // no flash when React takes over, and LCP is the first paint.
 // Pure markup only: no hooks, no framer-motion (animations are CSS, see index.css).
-import { HERO_H1_CLASS, HERO_SUBTITLE, HERO_SUBTITLE_CLASS, HERO_CTA_CLASS, HERO_CONTENT_CLASS, HERO_SECTION_CLASS, HERO_BADGE_CLASS } from './heroClasses';
+import { HERO_H1_CLASS, HERO_SUBTITLE, HERO_SUBTITLE_CLASS, HERO_CTA_CLASS, HERO_CTA2_CLASS, HERO_CONTENT_CLASS, HERO_SECTION_CLASS, HERO_BADGE_CLASS } from './heroClasses';
 
 
 export const HeroBackdrop = () => (
@@ -22,26 +22,34 @@ export const HeroBackdrop = () => (
 
 export const HeroBadgeContent = () => (
   <>
-    <span className="h-2 w-2 animate-pulse rounded-full bg-green-500" /> 360DevRise · Web &amp; App Development · Bangalore
+    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-green-500" /> <span className="max-[380px]:hidden">360DevRise · </span>Web &amp; App Development · Bangalore
   </>
 );
 
 export const HeroLines = () => (
   <>
-    <span data-hero-line="0" className="block">We Build</span>
-    <span data-hero-line="1" className="block text-white drop-shadow-2xl">Digital</span>
-    <span data-hero-line="2" className="block text-transparent" style={{ WebkitTextStroke: '2px var(--color-white)' }}>Futures</span>
+    <span data-hero-line="0" className="block">Build.</span>
+    <span data-hero-line="1" className="block text-white">Launch.</span>
+    <span data-hero-line="2" className="block text-transparent" style={{ WebkitTextStroke: '2px var(--color-white)' }}>Grow.</span>
   </>
 );
 
-const MARQUEE = ['360 DEVRISE', 'ENTERPRISE WEB', 'NATIVE APPS', 'SEO & MARKETING'];
+const MARQUEE = ['360DevRise', 'Websites', 'Mobile apps', 'SEO & ads', 'AI automation'];
 export const HeroMarquee = () => (
-  <div className="absolute bottom-0 z-10 w-full overflow-hidden border-y border-white/10 bg-black/50 py-4 backdrop-blur-md" aria-hidden="true">
-    <div className="hero-marquee flex w-max gap-10 whitespace-nowrap text-2xl font-black uppercase tracking-widest text-transparent" style={{ WebkitTextStroke: '1px rgba(255,255,255,0.5)' }}>
-      {[...MARQUEE, ...MARQUEE].map((m, i) => (
-        <span key={i} className="flex gap-10"><span>{m}</span><span className="text-white">•</span></span>
+  <div className="absolute bottom-0 z-10 w-full overflow-hidden border-t border-white/10 bg-black/40 py-3 backdrop-blur-md" aria-hidden="true">
+    <div className="hero-marquee flex w-max gap-8 whitespace-nowrap font-mono text-xs uppercase tracking-[0.2em] text-gray-400 sm:text-sm">
+      {[...MARQUEE, ...MARQUEE, ...MARQUEE, ...MARQUEE].map((m, i) => (
+        <span key={i} className="flex gap-8"><span>{m}</span><span className="text-primary">/</span></span>
       ))}
     </div>
+  </div>
+);
+
+// Primary action plus "See our work"; the React hero passes a button that opens the quote form.
+export const HeroActions = ({ primary, secondary }) => (
+  <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
+    {primary}
+    {secondary || <a href="/work" className={HERO_CTA2_CLASS}>See our work</a>}
   </div>
 );
 
@@ -55,9 +63,7 @@ export const HeroStatic = () => (
         <HeroLines />
       </h1>
       <p className={HERO_SUBTITLE_CLASS}>{HERO_SUBTITLE}</p>
-      <div className="flex flex-wrap items-center justify-center gap-6">
-        <a href="/contact" className={HERO_CTA_CLASS}><span className="relative z-10">Start a Project</span></a>
-      </div>
+      <HeroActions primary={<a href="/contact" className={HERO_CTA_CLASS}>Start a project</a>} />
     </div>
     <HeroMarquee />
   </section>

@@ -87,7 +87,7 @@ export const ProjectEstimator = () => {
           {!done ? (
             <motion.div key={step} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }} transition={{ duration: 0.25 }}>
               <Panel>
-                <div className="mb-2 text-xs font-bold uppercase tracking-widest text-gray-500">Step {step + 1} of {steps.length}</div>
+                <div className="mb-2 font-mono text-[11px] uppercase tracking-[0.12em] text-gray-500">Step {step + 1} of {steps.length}</div>
                 <h3 className="mb-6 font-heading text-2xl font-bold text-white sm:text-3xl">{s.title}</h3>
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {s.options.map((o) => <Option key={o.id} icon={o.icon} active={[].concat(a[s.key] || []).includes(o.id)} onClick={() => choose(o)}>{o.label}</Option>)}
@@ -108,17 +108,17 @@ export const ProjectEstimator = () => {
               <Panel>
                 <div className="flex flex-wrap items-end gap-6">
                   <div>
-                    <div className="text-xs font-bold uppercase tracking-widest text-gray-500">Complexity</div>
-                    <div className="font-heading text-5xl font-black" style={{ color: e.tier.color }}>{e.tier.label}</div>
+                    <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-gray-500">Complexity</div>
+                    <div className="font-heading text-4xl font-bold" style={{ color: e.tier.color }}>{e.tier.label}</div>
                   </div>
                   <div>
-                    <div className="text-xs font-bold uppercase tracking-widest text-gray-500">Estimated timeline</div>
-                    <div className="font-heading text-5xl font-black text-white">{e.weeks[0]}–{e.weeks[1]} <span className="text-2xl text-gray-400">weeks</span></div>
+                    <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-gray-500">Estimated timeline</div>
+                    <div className="font-heading text-4xl font-bold text-white">{e.weeks[0]}–{e.weeks[1]} <span className="text-2xl text-gray-400">weeks</span></div>
                   </div>
                   {e.price && (
                     <div>
-                      <div className="text-xs font-bold uppercase tracking-widest text-gray-500">Estimated range</div>
-                      <div className="font-heading text-3xl font-black text-white">{inr(e.price[0])}–{inr(e.price[1])}</div>
+                      <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-gray-500">Estimated range</div>
+                      <div className="font-heading text-3xl font-bold text-white">{inr(e.price[0])}–{inr(e.price[1])}</div>
                     </div>
                   )}
                 </div>
@@ -129,13 +129,13 @@ export const ProjectEstimator = () => {
                     {e.lowBudget && <p><strong className="text-white">Budget check:</strong> projects at this complexity usually need a larger budget than the one selected. We can suggest a smaller first version (MVP) that fits it.</p>}
                   </div>
                 )}
-                <h4 className="mb-3 mt-8 text-xs font-bold uppercase tracking-widest text-gray-500">Requirement summary</h4>
+                <h4 className="mb-3 mt-8 font-mono text-[11px] uppercase tracking-[0.12em] text-gray-500">Requirement summary</h4>
                 <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
                   {requirements.filter(([, v]) => v).map(([k, v]) => (
                     <div key={k} className="flex justify-between gap-3 border-b border-white/5 py-1.5"><dt className="text-gray-500">{k}</dt><dd className="text-right font-semibold text-white">{v}</dd></div>
                   ))}
                 </dl>
-                <h4 className="mb-3 mt-8 text-xs font-bold uppercase tracking-widest text-gray-500">Recommended next steps</h4>
+                <h4 className="mb-3 mt-8 font-mono text-[11px] uppercase tracking-[0.12em] text-gray-500">Recommended next steps</h4>
                 <ol className="list-decimal space-y-1.5 pl-5 text-sm text-gray-300">
                   <li>30-minute discovery call to confirm scope and priorities.</li>
                   <li>Written proposal with fixed quote, milestones and timeline.</li>
@@ -144,13 +144,13 @@ export const ProjectEstimator = () => {
                 <p className="mt-6 text-xs text-gray-500">Preliminary estimate, subject to technical discovery. Final pricing is confirmed in a written proposal.</p>
               </Panel>
               <Panel className="h-fit border-primary/30 bg-gradient-to-br from-primary/15 to-card">
-                <h3 className="mb-2 font-heading text-xl font-bold uppercase text-white">Get your detailed proposal</h3>
+                <h3 className="mb-2 font-heading text-xl font-bold text-white">Get your detailed proposal</h3>
                 <p className="mb-5 text-sm text-gray-400">We'll send a fixed quote and plan on WhatsApp.</p>
                 <ContactForm extra={['email', 'company', 'message']} onSubmit={(c) => sendLead({ source: TOOL, title: 'Project Estimate Request', rows: [
                   ['Name', c.name], ['Phone', c.phone], ['Email', c.email], ['Company', c.company], ...requirements, ['Message', c.message],
                   ['Complexity', e.tier.label], ['Timeline', `${e.weeks[0]}–${e.weeks[1]} weeks`],
                 ] })} />
-                <button type="button" onClick={() => { setStep(0); setA({ features: [], integrations: [] }); setDate(''); }} className="mt-5 w-full text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-white">Start again</button>
+                <button type="button" onClick={() => { setStep(0); setA({ features: [], integrations: [] }); setDate(''); }} className="mt-5 w-full font-mono text-[11px] uppercase tracking-[0.12em] text-gray-500 hover:text-white">Start again</button>
               </Panel>
             </motion.div>
           )}

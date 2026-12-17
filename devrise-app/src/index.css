@@ -1,6 +1,40 @@
 @import "tailwindcss";
 @config "../tailwind.config.js";
 
+/* Self-hosted variable fonts (latin), preloaded in index.html.
+   Bricolage Grotesque for headings, Inter for text. The "Fallback" faces are
+   local fonts resized to the same metrics, so the swap does not shift layout. */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('/fonts/bricolage-grotesque.woff2') format('woff2-variations'), url('/fonts/bricolage-grotesque.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter.woff2') format('woff2-variations'), url('/fonts/inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Helvetica'), local('Roboto');
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque Fallback';
+  src: local('Arial'), local('Helvetica'), local('Roboto');
+  size-adjust: 104%;
+  ascent-override: 92%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
 /* Night mode (default). Surfaces are named tokens so day mode can swap them.
    Slightly lighter dark greys so small text passes WCAG contrast on near-black. */
 @theme {
@@ -129,13 +163,20 @@ html.light .logo-stage {
 
 @layer base {
   body {
-    @apply bg-background text-gray-200 antialiased overflow-x-hidden;
+    @apply bg-background text-gray-200 antialiased overflow-x-hidden font-sans;
+    font-feature-settings: 'cv11', 'ss01';
+    text-rendering: optimizeLegibility;
   }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p, li, dd { text-wrap: pretty; }
+  /* Headings: tight, sentence case, set in Bricolage Grotesque. */
+  .font-heading { letter-spacing: -0.025em; }
+  :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; border-radius: 6px; }
 }
 
 @layer utilities {
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-accent to-secondary;
+    @apply text-primary;
   }
   .bg-gradient-custom {
     @apply bg-gradient-to-br from-card-hi to-card border border-white/5;
@@ -158,7 +199,7 @@ html.light .logo-stage {
   background: var(--color-background);
 }
 ::-webkit-scrollbar-thumb {
-  background: #6c63ff;
+  background: rgb(127 127 140 / .45);
   border-radius: 4px;
 }
 

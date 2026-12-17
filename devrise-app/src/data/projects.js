@@ -97,7 +97,7 @@ Users can access specialized AI bots for diverse tasks ranging from trading card
     id: "stravion-construction",
     title: "Stravion Construction",
     category: "Full Stack",
-    short: "A world-class, cinematic, and highly responsive luxury construction platform built with GSAP and React.",
+    short: "A cinematic, fully responsive website for a luxury construction company, built with React and GSAP.",
     description: `Stravion Construction Group required a premium digital presence that reflected their high-end, Midlands-based construction services. This project involved building a cinematic single-page application with advanced GSAP animations, a custom preloader, and smooth Lenis scrolling.
 
 The result is a highly responsive, luxury digital experience designed to instantly build trust and drive high-value client inquiries. Every interaction is carefully choreographed to deliver a true "wow" factor while maintaining perfect performance.`,
@@ -279,10 +279,10 @@ Every Lorry Receipt (LR) and invoice is digitally generated, stored, and tracked
     id: "physio-care",
     title: "PhysioCare Mobile App",
     category: "Mobile",
-    short: "HIPAA-compliant React Native platform connecting patients with certified physiotherapists for home visits.",
+    short: "A React Native app connecting patients with certified physiotherapists for home visits, with secure patient records.",
     description: `PhysioCare is a transformative mobile-first healthcare platform that redefines how physiotherapy services are delivered. By connecting patients with certified physiotherapists for home visits, it bridges the gap between clinical care and patient convenience.
 
-Built with React Native and Expo, the app delivers a native-grade experience on both iOS and Android. The backend, powered by Supabase (PostgreSQL), ensures HIPAA-compliant data security and real-time synchronization of appointment status.`,
+Built with React Native and Expo, the app delivers a native-grade experience on both iOS and Android. The backend, powered by Supabase (PostgreSQL), provides secure, access-controlled patient data and real-time synchronisation of appointment status.`,
     features: [
       "Secure Role-Based Ecosystem (Patient, Doctor, Admin)",
       "Seamless Home Appointment Booking & Scheduling",
